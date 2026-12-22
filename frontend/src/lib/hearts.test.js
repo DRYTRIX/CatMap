@@ -7,7 +7,7 @@ vi.mock("../api", () => ({
   importHearts: vi.fn(async () => ({ imported: 0, skipped: 0 })),
 }));
 
-import { getFavorites, isFavorite, onFavoritesChanged, removeFavorite, toggleFavorite } from "./favorites";
+import { getFavorites, isFavorite, onFavoritesChanged, removeFavorite, toggleFavorite } from "./hearts";
 import { addHeart, removeHeart } from "../api";
 
 describe("favorites/hearts", () => {

@@ -43,11 +43,7 @@ export function isFavorite(id) {
   return readCache().has(id);
 }
 
-export function isHearted(id) {
-  return isFavorite(id);
-}
-
-export async function syncHeartsFromServer() {
+async function syncHeartsFromServer() {
   try {
     // Matches the backend's max page size so the local cache (used for
     // heart-state checks app-wide, not just the Favorites list) stays complete.
@@ -137,6 +133,3 @@ export async function migrateFavoritesToHearts() {
   localStorage.setItem(MIGRATED_KEY, "1");
   await syncHeartsFromServer();
 }
-
-// Back-compat alias used by older imports.
-export { toggleFavorite as toggleHeart };

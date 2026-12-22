@@ -13,7 +13,7 @@ import {
   unwatchTarget,
   watchTarget,
 } from "../api";
-import { isFavorite, toggleFavorite } from "../lib/favorites";
+import { isFavorite, toggleFavorite } from "../lib/hearts";
 import { timeAgo } from "../lib/time";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
 import { catIcon } from "../lib/markers";
