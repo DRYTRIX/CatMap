@@ -52,10 +52,8 @@ def get_stats_detail(
     ).all()
     by_day = Counter(c.date() for c in created)
     today = datetime.now(UTC).date()
-    series = [
-        {"date": (today - timedelta(days=i)).isoformat(), "count": by_day.get(today - timedelta(days=i), 0)}
-        for i in range(days - 1, -1, -1)
-    ]
+    days_back = (today - timedelta(days=i) for i in range(days - 1, -1, -1))
+    series = [{"date": d.isoformat(), "count": by_day.get(d, 0)} for d in days_back]
 
     return {
         "total_cats": count(active),

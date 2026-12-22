@@ -477,7 +477,8 @@ def suggest_merge(
 
     from ..user_notifications import notify_inbox_and_push
 
-    for cat, approved in ((from_cat, suggestion.from_approved), (into_cat, suggestion.into_approved)):
+    approvals = ((from_cat, suggestion.from_approved), (into_cat, suggestion.into_approved))
+    for cat, approved in approvals:
         if approved or cat.creator_token == ident.device_token:
             continue
         other = into_cat if cat is from_cat else from_cat

@@ -19,12 +19,21 @@ updates:
       frontend-dependencies:
         patterns:
           - "*"
+    ignore:
+      # react-leaflet-cluster 4.x bundles leaflet.markercluster 1.x; the direct
+      # dependency only supplies its CSS and must stay on the same major.
+      - dependency-name: "leaflet.markercluster"
+        update-types: ["version-update:semver-major"]
 
   # Backend Docker image
   - package-ecosystem: "docker"
     directory: "/backend"
     schedule:
       interval: "weekly"
+    ignore:
+      # onnxruntime publishes no Python 3.15 wheels yet; lift once it does.
+      - dependency-name: "python"
+        versions: [">=3.15"]
 
   # Frontend Docker image
   - package-ecosystem: "docker"

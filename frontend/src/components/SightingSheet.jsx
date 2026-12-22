@@ -30,7 +30,7 @@ import { shareSighting } from "../lib/share";
 import { sightingShareUrl } from "../lib/publicUrl";
 import { getConfirmedSet, markConfirmed, markCreated } from "../deviceToken";
 import { timeAgo } from "../lib/time";
-import { isFavorite, toggleFavorite } from "../lib/favorites";
+import { isFavorite, toggleFavorite } from "../lib/hearts";
 import Modal from "./Modal";
 import Lightbox from "./Lightbox";
 import EditSightingModal from "./EditSightingModal";

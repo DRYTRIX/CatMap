@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from .database import get_db
 from .deps import device_token, optional_device_token
-from .models import BlockedToken, User, UserDevice, UserSession
+from .models import BlockedToken, User, UserSession
 from .security import hash_token
 
 
@@ -33,12 +33,6 @@ class Identity:
     def user_id(self) -> str | None:
         return self.user.id if self.user else None
 
-    @property
-    def rate_key(self) -> str:
-        return f"usr:{self.user.id}" if self.user else f"tok:{self.device_token}"
-
-    def owns_token(self, token: str | None) -> bool:
-        return bool(token and token in self.tokens)
 
 
 def _parse_bearer(authorization: str | None) -> str | None:
@@ -140,20 +134,3 @@ def require_user(ident: Identity = Depends(writable_identity)) -> Identity:
     if ident.user is None:
         raise HTTPException(status_code=401, detail="Sign in required.")
     return ident
-
-
-def device_tokens_for_user(db: Session, user_id: str) -> list[str]:
-    return list(
-        db.execute(
-            select(UserDevice.device_token).where(UserDevice.user_id == user_id)
-        ).scalars().all()
-    )
-
-
-def user_for_device_token(db: Session, token: str) -> User | None:
-    row = db.execute(
-        select(UserDevice).where(UserDevice.device_token == token)
-    ).scalar_one_or_none()
-    if row is None:
-        return None
-    return db.get(User, row.user_id)

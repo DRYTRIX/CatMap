@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { assetUrl, fetchSighting } from "../api";
-import { getFavorites, onFavoritesChanged, removeFavorite } from "../lib/favorites";
+import { getFavorites, onFavoritesChanged, removeFavorite } from "../lib/hearts";
 import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
 
