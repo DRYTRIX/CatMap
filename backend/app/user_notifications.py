@@ -657,19 +657,6 @@ def notify_nearby_sighting(
         db.close()
 
 
-def notify_nearby_missing_cat(
-    *, sighting_id: str, lat: float, lng: float, description: str
-) -> None:
-    """Backward-compatible alias for missing-cat nearby alerts."""
-    notify_nearby_sighting(
-        sighting_id=sighting_id,
-        lat=lat,
-        lng=lng,
-        description=description,
-        kind="missing",
-    )
-
-
 def mark_notifications_read(
     db: Session, tokens: frozenset[str] | set[str] | str, ids: list[str] | None
 ) -> int:

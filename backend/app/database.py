@@ -73,10 +73,3 @@ def run_migrations() -> None:
         command.stamp(cfg, "0001")
 
     command.upgrade(cfg, "head")
-
-
-def init_db() -> None:
-    """Backward-compatible alias used by tests."""
-    from . import models  # noqa: F401
-
-    Base.metadata.create_all(bind=engine)
