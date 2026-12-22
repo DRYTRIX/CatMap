@@ -6,6 +6,7 @@ android {
       targetCompatibility JavaVersion.VERSION_21
   }
 }
+
 dependencies {
     implementation project(':capacitor-app')
     implementation project(':capacitor-camera')

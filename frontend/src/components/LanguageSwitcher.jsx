@@ -45,7 +45,9 @@ export default function LanguageSwitcher() {
       <button
         type="button"
         className="icon-btn lang-switcher-btn"
-        aria-label={t("footer.language")}
+        // The accessible name must contain the visible language code so
+        // voice-control users can activate the button by what they see.
+        aria-label={`${t("footer.language")}: ${current.toUpperCase()}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
