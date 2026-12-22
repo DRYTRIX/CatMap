@@ -32,10 +32,14 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Native API host is configurable via `VITE_API_BASE_NATIVE`.
 - Docker Python/Node images aligned with CI (3.12 / 20).
 - CORS no longer allows every `*.onrender.com` origin by default.
+- Sentry error reporting works with sentry-sdk 3 (the removed `send_default_pii` option crashed startup when `SENTRY_DSN` was set); user info, cookies and request bodies are still never sent.
+- The language switcher's accessible name includes its visible language code, so voice-control users can activate it.
 
 ### Changed
 - Privacy policy documents contact fields, comments, watches, push/FCM, and Sentry.
 - de / fr / nl locales catch up with English (watches, private tips, onboarding).
+- Mobile apps move to Capacitor 9: Android now needs 8.0+ (minSdk 26) and targets SDK 37 (AGP 9.4, Gradle 9); iOS boots from a SwiftUI app entry point.
+- Dependency refresh: FastAPI 0.165, SQLAlchemy 2.1.9, Pillow 13, sentry-sdk 3, firebase 13, i18next 27, vite-plugin-pwa 2, and more. CI now tests the backend on Python 3.14, matching the Docker image.
 
 ## [1.0.0] - 2026-08-13
 
