@@ -36,13 +36,25 @@ settings = get_settings()
 configure_logging(settings.log_level)
 logger = logging.getLogger("catmap")
 
-if settings.sentry_dsn:
+
+def init_sentry(dsn: str) -> None:
+    """Initialise Sentry error reporting without collecting personal data."""
     sentry_sdk.init(
-        dsn=settings.sentry_dsn,
+        dsn=dsn,
         environment=settings.sentry_environment,
         traces_sample_rate=settings.sentry_traces_sample_rate,
-        send_default_pii=False,
+        # Equivalent of the pre-3.0 ``send_default_pii=False``: never ship user
+        # identity, cookies or request bodies (photos, locations) to Sentry.
+        data_collection={
+            "user_info": False,
+            "cookies": {"mode": "off"},
+            "http_bodies": [],
+        },
     )
+
+
+if settings.sentry_dsn:
+    init_sentry(settings.sentry_dsn)
 
 
 @asynccontextmanager
