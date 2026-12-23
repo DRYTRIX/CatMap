@@ -6,6 +6,9 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Share cat profiles: a Share button (also for the owner) and `/c/{id}` links with a preview ("Luna is missing — can you help?" and the newest photo) in chat apps and social media.
+- Active filters are shown on the map ("2 filters on", one tap to clear). Filters are remembered between visits, so the map no longer looks emptier without explanation; the empty-area message also says when filters hide cats.
+- Swipe a bottom sheet down from its top to close it, as with native sheets. The handle is hidden for mouse users, who can't drag it.
 - Push notifications and emails arrive in the recipient's language (en/nl/fr/de), using the same wording as the in-app inbox: each device remembers the app language (`X-CatMap-Language` header, `POST /preferences/language`) and each account stores one (migration 0022). Verification, password-reset, password-changed and weekly-digest emails are translated too; anything without a known language stays English.
 - "Directions" on every sighting: walking directions in Apple Maps (Apple devices) or Google Maps (everything else).
 - The map reopens where you last left it, without asking for your location again. First-time visitors who don't share a location see the area where most cats are instead of a world map.
@@ -30,6 +33,10 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Postgres service in CI; i18n completeness test; Playwright coverage for confirm/report, missing-cat, and share pages.
 
 ### Fixed
+- Cat profiles showed the raw colour value ("orange") in every language and a trailing " · "; traits are translated and joined properly, and the buttons match the sighting page.
+- The small maps on cat profiles and in comment tips hid the OpenStreetMap credit (their panel covers the footer); they show a small one now.
+- The empty cat directory explains how to create a named cat profile; the empty Watching screen pointed to a bell icon that is now an eye.
+- The privacy page lists the stored app language (for translated notifications) and the places saved by area watches.
 - Place search finds what you are typing and what is near you: "antw" now suggests Antwerp first when you look at Belgium (it suggested a town in Malaysia). Search uses Photon (komoot), which is built for type-ahead, prefers places near the map centre and uses English, French or German names to match the app. Nominatim's usage policy forbids type-ahead search, so it is now only used for street names of pinned locations. The privacy page lists Photon.
 - Add-a-cat flow: the location step shows the pin as a street name ("Near Kerkstraat, Ghent") instead of raw coordinates, and the small map's credit no longer takes up a line at full text size. A photo where no cat is detected showed a red "✗ No cat detected" although posting still works (it goes to moderator review); it is now an amber hint that says so.
 - The "couldn't refresh the map" banner was squeezed into an oval on phones (its Retry button stuck out in Dutch and German); it now uses the full width, is announced to screen readers, and no longer comes with a duplicate red toast that covered the sighting buttons.
