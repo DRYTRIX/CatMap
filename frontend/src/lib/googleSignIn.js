@@ -27,8 +27,12 @@ function loadGoogleIdentityServices() {
   return gisPromise;
 }
 
-/** Render a Google Sign-In button into `container` and call onCredential with the ID token. */
-export async function signInWithGoogleWeb(container, clientId, onCredential) {
+/**
+ * Render a Google Sign-In button into `container` and call onCredential with
+ * the ID token. `locale` keeps the button in the app's language; without it
+ * Google guesses from the browser or location.
+ */
+export async function signInWithGoogleWeb(container, clientId, onCredential, locale) {
   if (!clientId || !container) return;
   const accounts = await loadGoogleIdentityServices();
   accounts.initialize({
@@ -43,6 +47,7 @@ export async function signInWithGoogleWeb(container, clientId, onCredential) {
     size: "large",
     width: Math.min(320, container.clientWidth || 280),
     text: "continue_with",
+    ...(locale ? { locale } : {}),
   });
 }
 
