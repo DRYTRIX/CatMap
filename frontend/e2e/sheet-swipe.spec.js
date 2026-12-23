@@ -3,12 +3,15 @@ import { dismissOnboarding, mockEmptyListApis } from "./helpers";
 
 test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 760 } });
 
-/** Synthesize a vertical one-finger drag inside the dialog. */
-async function swipe(page, fromY, toY) {
+/** Synthesize a one-finger drag, offsets relative to the dialog's current top. */
+async function swipe(page, fromOffset, toOffset) {
   await page.evaluate(
-    ([fromY, toY]) => {
+    ([fromOffset, toOffset]) => {
       const el = document.querySelector('[role="dialog"]');
-      const x = el.getBoundingClientRect().left + 40;
+      const rect = el.getBoundingClientRect();
+      const x = rect.left + 40;
+      const fromY = rect.top + fromOffset;
+      const toY = rect.top + toOffset;
       const at = (y) => new Touch({ identifier: 1, target: el, clientX: x, clientY: y });
       const fire = (type, y) =>
         el.dispatchEvent(
@@ -23,7 +26,7 @@ async function swipe(page, fromY, toY) {
       for (let i = 1; i <= 8; i++) fire("touchmove", fromY + ((toY - fromY) * i) / 8);
       fire("touchend", toY);
     },
-    [fromY, toY],
+    [fromOffset, toOffset],
   );
 }
 
@@ -33,19 +36,20 @@ test("a sheet closes with a downward swipe from its top, but not from its conten
   await dismissOnboarding(page);
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  const top = (await dialog.boundingBox()).y;
+  // Let the slide-in animation finish so the sheet is where the touch lands.
+  await dialog.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
 
   // A short drag snaps back.
-  await swipe(page, top + 20, top + 60);
+  await swipe(page, 20, 60);
   await page.waitForTimeout(300);
   await expect(dialog).toBeVisible();
 
   // Dragging from the middle of the content does nothing (that's scrolling).
-  await swipe(page, top + 250, top + 500);
+  await swipe(page, 250, 500);
   await page.waitForTimeout(300);
   await expect(dialog).toBeVisible();
 
   // A long drag from the handle closes it.
-  await swipe(page, top + 20, top + 260);
+  await swipe(page, 20, 260);
   await expect(dialog).toBeHidden();
 });
