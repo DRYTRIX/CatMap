@@ -138,6 +138,14 @@ summary:focus-visible {
 .btn:active {
   transform: scale(0.97);
 }
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  text-decoration: none;
+  font-family: inherit;
+}
 .btn-primary {
   background: var(--amber-grad);
   color: #fff;
@@ -1488,13 +1496,21 @@ input[type="range"] {
 }
 .sheet-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 14px;
 }
 .sheet-actions .btn {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   padding: 10px 8px;
   font-size: 14px;
+  text-align: center;
 }
 .sheet-actions .btn.is-favorite {
   color: var(--danger);
