@@ -28,6 +28,7 @@ import SimilarSheet from "./SimilarSheet";
 const PosterModal = lazy(() => import("./PosterModal"));
 import { track } from "../analytics";
 import { shareSighting } from "../lib/share";
+import { directionsUrl } from "../lib/directions";
 import { sightingShareUrl } from "../lib/publicUrl";
 import { getConfirmedSet, markConfirmed, markCreated } from "../deviceToken";
 import { timeAgo } from "../lib/time";
@@ -41,6 +42,7 @@ import { useToast } from "./Toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faShare,
+  faDiamondTurnRight,
   faFlag,
   faTrash,
   faPen,
@@ -541,6 +543,17 @@ export default function SightingSheet({
             <button className="btn btn-ghost" onClick={onShare} disabled={busy}>
               <FontAwesomeIcon icon={faShare} /> {t("sighting.share")}
             </button>
+            {data.lat != null && data.lng != null && (
+              <a
+                className="btn btn-ghost"
+                href={directionsUrl(data.lat, data.lng)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("sighting_directions")}
+              >
+                <FontAwesomeIcon icon={faDiamondTurnRight} /> {t("sighting.directions")}
+              </a>
+            )}
             {isMissing && (
               <button
                 className="btn btn-ghost"
