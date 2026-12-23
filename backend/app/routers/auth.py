@@ -215,7 +215,10 @@ def reset_password(
 
 
 @router.post("/password/change", response_model=MessageOut)
+# Each call runs Argon2 hashing/verification: cap it like login.
+@limiter.limit(settings.rate_limit_auth)
 def change_password(
+    request: Request,
     current_password: str | None = Form(None),
     new_password: str = Form(...),
     ident: Identity = Depends(require_user),
@@ -232,7 +235,10 @@ def change_password(
 
 
 @router.post("/email/set-password", response_model=MessageOut)
+# Each call runs Argon2 hashing/verification: cap it like login.
+@limiter.limit(settings.rate_limit_auth)
 def set_password(
+    request: Request,
     password: str = Form(...),
     ident: Identity = Depends(require_user),
     db: Session = Depends(get_db),
@@ -334,7 +340,10 @@ def export_account(
 
 
 @router.delete("/account", response_model=MessageOut)
+# Each call runs Argon2 hashing/verification: cap it like login.
+@limiter.limit(settings.rate_limit_auth)
 def delete_account(
+    request: Request,
     delete_content: bool = Form(False),
     ident: Identity = Depends(require_user),
     db: Session = Depends(get_db),

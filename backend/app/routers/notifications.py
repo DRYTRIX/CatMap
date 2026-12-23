@@ -1,6 +1,6 @@
 """User notification inbox and push subscription management."""
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Query
+from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -9,6 +9,7 @@ from ..database import get_db
 from ..deps import no_cache
 from ..identity import Identity, identity, writable_identity
 from ..models import Notification, PushSubscription
+from ..ratelimit import limiter
 from ..schemas import NotificationOut, PushAlertPrefs, PushSubscribeResult, UnreadCountResult
 from ..user_notifications import mark_notifications_read, unread_count
 
@@ -120,7 +121,9 @@ def get_alert_prefs(
 
 
 @router.post("/push/subscribe", response_model=PushSubscribeResult)
+@limiter.shared_limit(settings.rate_limit_mutate, scope="mutate")
 def subscribe_push(
+    request: Request,
     platform: str = Form(...),
     subscription: str = Form(...),
     alert_lat: float | None = Form(None),
