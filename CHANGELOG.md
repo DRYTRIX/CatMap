@@ -25,6 +25,11 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Postgres service in CI; i18n completeness test; Playwright coverage for confirm/report, missing-cat, and share pages.
 
 ### Fixed
+- Closing a sighting opened from a shared link (or pressing back) no longer leaves CatMap: the map is placed underneath the link in history. Shared links also centre the map on the cat instead of the visitor's own location.
+- The add-sighting location picker opens on the area the main map shows instead of a world map, and follows a pin that arrives after it opened.
+- Sighting addresses read "Near Sint-Michielsstraat, Ghent" in the user's language instead of the full multilingual Nominatim chain, and never include a house number.
+- Correct singular/plural counts ("1 cat worldwide", "Filtrer (1 actif)") in all four languages, with locale number formatting.
+- Password change, set-password and account deletion are rate-limited like login (each call runs Argon2), and push subscription shares the write limit.
 - `GET /sightings/mine`, `/watches`, and `/hearts` accept `limit`/`offset` instead of silently truncating at a hardcoded cap.
 - Bounding boxes that cross the antimeridian (Pacific / 180°) are accepted.
 - Cat search uses the map center for proximity ranking.

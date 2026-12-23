@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 import { defaultIcon } from "../leafletIcon";
@@ -16,13 +16,27 @@ function ClickCapture({ onPick }) {
   return null;
 }
 
-export default function LocationPicker({ value, onChange }) {
+const WORLD_VIEW = { lat: 20, lng: 0, zoom: 2 };
+
+/**
+ * `fallbackView` ({lat, lng, zoom}) is where to open when there is no pin yet,
+ * typically the main map's view, so users start from the area they browse.
+ */
+export default function LocationPicker({ value, onChange, fallbackView = null }) {
   const { t } = useTranslation();
   const toast = useToast();
   const [map, setMap] = useState(null);
   const [locating, setLocating] = useState(false);
-  const center = value || { lat: 20, lng: 0 };
-  const zoom = value ? 13 : 2;
+  const start = value ? { ...value, zoom: 13 } : fallbackView || WORLD_VIEW;
+
+  // MapContainer only reads center/zoom on mount: follow a pin that is set
+  // later (device location arriving, "Add one here") when it is off-screen.
+  useEffect(() => {
+    if (!map || !value) return;
+    if (!map.getBounds().contains([value.lat, value.lng])) {
+      map.setView([value.lat, value.lng], Math.max(map.getZoom(), 13));
+    }
+  }, [map, value]);
 
   function useMyLocation() {
     setLocating(true);
@@ -59,8 +73,8 @@ export default function LocationPicker({ value, onChange }) {
       </div>
       <div className="picker-map">
         <MapContainer
-          center={[center.lat, center.lng]}
-          zoom={zoom}
+          center={[start.lat, start.lng]}
+          zoom={start.zoom}
           style={{ height: "100%", width: "100%" }}
           ref={setMap}
         >

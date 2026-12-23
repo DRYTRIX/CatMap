@@ -59,3 +59,33 @@ def test_mutate_rate_limited(client):
     finally:
         limiter.enabled = False
         limiter.reset()
+
+
+def test_password_change_rate_limited(client):
+    """Each attempt runs Argon2, so guessing the current password through a
+    session is capped like login (RATE_LIMIT_AUTH, 20/hour by default)."""
+    signup = client.post(
+        "/api/auth/signup",
+        data={"email": "limit@example.com", "password": "password123", "name": "Lim"},
+        headers={"X-Device-Token": "pw-limited"},
+    )
+    assert signup.status_code == 201
+    headers = {
+        "X-Device-Token": "pw-limited",
+        "Authorization": f"Bearer {signup.json()['session_token']}",
+    }
+    limiter.enabled = True
+    try:
+        statuses = [
+            client.post(
+                "/api/auth/password/change",
+                data={"current_password": f"wrong-{i}", "new_password": "new-password-1"},
+                headers=headers,
+            ).status_code
+            for i in range(21)
+        ]
+        assert statuses[:20] == [400] * 20
+        assert statuses[20] == 429
+    finally:
+        limiter.enabled = False
+        limiter.reset()

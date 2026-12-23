@@ -25,8 +25,10 @@
     "addCatShort": "Ajouter",
     "donate": "Faire un don",
     "toggleTheme": "Changer de thème",
-    "inView": "{{count}} visibles",
-    "worldwide": "{{count}} chats dans le monde",
+    "inView_one": "{{count, number}} visible",
+    "inView_other": "{{count, number}} visibles",
+    "worldwide_one": "{{count, number}} chat dans le monde",
+    "worldwide_other": "{{count, number}} chats dans le monde",
     "pendingUploads": "Téléversements en attente"
   },
   "footer": {
@@ -46,7 +48,8 @@
     "zoomOut": "Zoom arrière",
     "locate": "Centrer sur ma position",
     "filter": "Filtrer les chats",
-    "filterActive": "Filtrer les chats ({{count}} actifs)",
+    "filterActive_one": "Filtrer les chats ({{count}} actif)",
+    "filterActive_other": "Filtrer les chats ({{count}} actifs)",
     "listView": "Passer en liste",
     "mapView": "Passer en carte",
     "favorites": "Favoris",
@@ -64,7 +67,8 @@
     "locateDenied": "L'accès à la position est bloqué. Autorisez-le dans les réglages du navigateur ou de l'appareil, ou choisissez un point sur la carte.",
     "locateTimeout": "La demande de position a expiré. Réessayez.",
     "locateUnavailable": "Votre position n'est pas disponible pour le moment.",
-    "clusterCount": "{{count}} chats dans cette zone"
+    "clusterCount_one": "{{count}} chat dans cette zone",
+    "clusterCount_other": "{{count}} chats dans cette zone"
   },
   "connectivity": {
     "offline": "Vous êtes hors ligne — les modifications peuvent ne pas être enregistrées.",
@@ -582,7 +586,8 @@
     "earTipped": "Oreille coupée",
     "stray": "Errants",
     "perDay": "Nouveaux signalements par jour",
-    "perDayLabel": "{{count}} nouveaux signalements ces {{days}} derniers jours",
+    "perDayLabel_one": "{{count}} nouveau signalement ces {{days}} derniers jours",
+    "perDayLabel_other": "{{count}} nouveaux signalements ces {{days}} derniers jours",
     "perDayEmpty": "Aucun nouveau signalement ces {{days}} derniers jours.",
     "export": "Exporter les données",
     "exportHint": "Télécharger les signalements publics (sans données personnelles).",

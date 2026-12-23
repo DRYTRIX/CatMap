@@ -25,8 +25,10 @@
     "addCatShort": "Hinzufügen",
     "donate": "Spenden",
     "toggleTheme": "Design wechseln",
-    "inView": "{{count}} sichtbar",
-    "worldwide": "{{count}} Katzen weltweit",
+    "inView_one": "{{count, number}} sichtbar",
+    "inView_other": "{{count, number}} sichtbar",
+    "worldwide_one": "{{count, number}} Katze weltweit",
+    "worldwide_other": "{{count, number}} Katzen weltweit",
     "pendingUploads": "Ausstehende Uploads"
   },
   "footer": {
@@ -46,7 +48,8 @@
     "zoomOut": "Herauszoomen",
     "locate": "Auf meinen Standort zentrieren",
     "filter": "Katzen filtern",
-    "filterActive": "Katzen filtern ({{count}} aktiv)",
+    "filterActive_one": "Katzen filtern ({{count}} aktiv)",
+    "filterActive_other": "Katzen filtern ({{count}} aktiv)",
     "listView": "Zur Listenansicht",
     "mapView": "Zur Kartenansicht",
     "favorites": "Favoriten",
@@ -64,7 +67,8 @@
     "locateDenied": "Standortzugriff ist blockiert. Erlaube ihn in den Browser- oder Geräteeinstellungen oder wähle einen Punkt auf der Karte.",
     "locateTimeout": "Zeitüberschreitung bei der Standortabfrage. Bitte erneut versuchen.",
     "locateUnavailable": "Dein Standort ist gerade nicht verfügbar.",
-    "clusterCount": "{{count}} Katzen in diesem Gebiet"
+    "clusterCount_one": "{{count}} Katze in diesem Gebiet",
+    "clusterCount_other": "{{count}} Katzen in diesem Gebiet"
   },
   "connectivity": {
     "offline": "Du bist offline — Änderungen werden möglicherweise nicht gespeichert.",
@@ -582,7 +586,8 @@
     "earTipped": "Ohrspitze",
     "stray": "Streuner",
     "perDay": "Neue Sichtungen pro Tag",
-    "perDayLabel": "{{count}} neue Sichtungen in den letzten {{days}} Tagen",
+    "perDayLabel_one": "{{count}} neue Sichtung in den letzten {{days}} Tagen",
+    "perDayLabel_other": "{{count}} neue Sichtungen in den letzten {{days}} Tagen",
     "perDayEmpty": "Keine neuen Sichtungen in den letzten {{days}} Tagen.",
     "export": "Daten exportieren",
     "exportHint": "Öffentliche Sichtungen herunterladen (keine persönlichen Daten).",

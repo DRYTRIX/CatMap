@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   assetUrl,
@@ -64,8 +64,11 @@ const MAX_PHOTOS = 6;
  * Props: id, onClose, onChanged (called after edit/delete/gone/auto-hide so the
  * map refreshes).
  */
-export default function SightingSheet({ id, onClose, onChanged, onCatSelect }) {
-  const { t } = useTranslation();
+export default function SightingSheet({ id, onClose, onChanged, onCatSelect, onLoaded }) {
+  const { t, i18n } = useTranslation();
+  // Kept in a ref so the load effect below only re-runs when `id` changes.
+  const onLoadedRef = useRef(onLoaded);
+  onLoadedRef.current = onLoaded;
   const toast = useToast();
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -108,6 +111,7 @@ export default function SightingSheet({ id, onClose, onChanged, onCatSelect }) {
       .then((d) => {
         if (!active) return;
         setData(d);
+        onLoadedRef.current?.(d);
         setWatching(Boolean(d.watching));
         setFavorite(Boolean(d.hearted) || isFavorite(id));
         setHeartsCount(Number(d.hearts_count) || 0);
@@ -126,14 +130,14 @@ export default function SightingSheet({ id, onClose, onChanged, onCatSelect }) {
     let active = true;
     setAddress(null);
     const ctrl = new AbortController();
-    reverseGeocode(data.lat, data.lng, ctrl.signal)
+    reverseGeocode(data.lat, data.lng, ctrl.signal, i18n.resolvedLanguage)
       .then((place) => active && setAddress(place))
       .catch(() => {});
     return () => {
       active = false;
       ctrl.abort();
     };
-  }, [data?.lat, data?.lng]);
+  }, [data?.lat, data?.lng, i18n.resolvedLanguage]);
 
   async function onToggleWatch() {
     setBusy(true);

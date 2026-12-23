@@ -66,6 +66,7 @@ export default function MapView({
   onCountChange,
   onSelect,
   onAddHere,
+  locateOnStart = true,
 }) {
   const [dots, setDots] = useState([]);
   const [clusters, setClusters] = useState([]);
@@ -186,7 +187,7 @@ export default function MapView({
         }}
       >
         <TileLayer {...OSM_TILE_PROPS} />
-        <GeolocateOnce />
+        {locateOnStart && <GeolocateOnce />}
         <BoundsWatcher
           onChange={(bbox, zoom) => {
             viewRef.current = { bbox, zoom };
