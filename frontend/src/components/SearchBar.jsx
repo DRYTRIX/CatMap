@@ -7,7 +7,7 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 
 /** Combined place + cat search. Flies the map or opens a sighting. */
 export default function SearchBar({ map, onSelectSighting }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [open, setOpen] = useState(false);
@@ -34,7 +34,11 @@ export default function SearchBar({ map, onSelectSighting }) {
       try {
         const [places, cats] = await Promise.all([
           q.length >= 3
-            ? geocode(q, controller.signal).catch(() => [])
+            ? geocode(q, controller.signal, {
+                lat: map?.getCenter().lat,
+                lng: map?.getCenter().lng,
+                lang: i18n.resolvedLanguage,
+              }).catch(() => [])
             : Promise.resolve([]),
           fetchRecent(
             {

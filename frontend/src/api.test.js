@@ -111,3 +111,42 @@ describe("api", () => {
     document.documentElement.lang = "en";
   });
 });
+
+describe("place search (Photon)", () => {
+  it("maps Photon features to the UI shape and biases to the map", async () => {
+    const { geocode, photonToPlace } = await import("./api");
+    const feature = {
+      geometry: { coordinates: [4.4, 51.22] },
+      properties: {
+        osm_type: "R",
+        osm_id: 59518,
+        name: "Antwerp",
+        state: "Antwerp",
+        country: "Belgium",
+        extent: [4.21, 51.37, 4.5, 51.14],
+      },
+    };
+    expect(photonToPlace(feature)).toEqual({
+      place_id: "R59518",
+      display_name: "Antwerp, Belgium",
+      lat: 51.22,
+      lon: 4.4,
+      boundingbox: [51.14, 51.37, 4.21, 4.5],
+    });
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(
+        new Response(JSON.stringify({ features: [feature, feature] }), { status: 200 }),
+      );
+    const results = await geocode("antw", undefined, { lat: 51.2, lng: 4.42, lang: "nl" });
+    const url = fetchMock.mock.calls[0][0];
+    expect(url).toContain("photon.komoot.io/api/");
+    expect(url).toContain("q=antw");
+    expect(url).toContain("lat=51.2000");
+    expect(url).toContain("lon=4.4200");
+    expect(url).not.toContain("lang="); // Photon has no Dutch: local names
+    expect(results).toHaveLength(1); // duplicates collapsed
+    fetchMock.mockRestore();
+  });
+});
