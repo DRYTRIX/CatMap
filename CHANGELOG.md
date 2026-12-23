@@ -6,6 +6,9 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Push notifications and emails arrive in the recipient's language (en/nl/fr/de), using the same wording as the in-app inbox: each device remembers the app language (`X-CatMap-Language` header, `POST /preferences/language`) and each account stores one (migration 0022). Verification, password-reset, password-changed and weekly-digest emails are translated too; anything without a known language stays English.
+- "Directions" on every sighting: walking directions in Apple Maps (Apple devices) or Google Maps (everything else).
+- The map reopens where you last left it, without asking for your location again. First-time visitors who don't share a location see the area where most cats are instead of a world map.
 - Missing-cat posts list every sighting within 3 km since the cat went missing ("Spotted nearby since it went missing"), newest first with distances, for owners and helpers (`GET /sightings/{id}/nearby-since`).
 - Missing-cat owners are alerted automatically when someone posts a sighting within 3 km of their active report (last 90 days), in the inbox, by push and by email. No area watch needed. Owners get this specific alert (for their nearest report) instead of the generic "cat near you" one.
 - Moderation upgrades: every audit-log entry can carry a reason and a self-declared moderator name (`reason` query param, `X-Admin-Label` header); cat-profile reports (`POST /cats/{id}/report`) and an admin cat list (`GET /admin/cats`); admin force-merge (`POST /admin/cats/{id}/merge`); bulk hide/unhide/delete (`POST /admin/sightings/bulk`); matching admin UI (migration 0021).
@@ -27,6 +30,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Postgres service in CI; i18n completeness test; Playwright coverage for confirm/report, missing-cat, and share pages.
 
 ### Fixed
+- The sighting action buttons overflowed on narrow phones, pushing some (such as "Add photos") off-screen; they now wrap onto two rows.
+- Dependabot: `css-what` and `domutils` (pulled in by `@capacitor/assets`) are overridden to patched versions.
 - The notification inbox is shown in the user's language (it showed the server's English text), with plural forms and locale-formatted distances, and each notification now shows when it arrived.
 - Relative times ("3 hours ago") follow the app's language instead of the browser's.
 - A shared link to a removed or hidden sighting showed raw JSON (`{"detail": ...}`); it is now a small `noindex` 404 page that opens the app, which explains the cat is no longer listed.
