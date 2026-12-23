@@ -8,9 +8,16 @@ from ..config import get_settings
 from ..database import get_db
 from ..deps import no_cache
 from ..identity import Identity, identity, writable_identity
-from ..models import Notification, PushSubscription
+from ..models import Notification, PushSubscription, User
+from ..notification_text import normalize_language, request_language
 from ..ratelimit import limiter
-from ..schemas import NotificationOut, PushAlertPrefs, PushSubscribeResult, UnreadCountResult
+from ..schemas import (
+    MessageOut,
+    NotificationOut,
+    PushAlertPrefs,
+    PushSubscribeResult,
+    UnreadCountResult,
+)
 from ..user_notifications import mark_notifications_read, unread_count
 
 router = APIRouter(tags=["notifications"])
@@ -152,8 +159,10 @@ def subscribe_push(
         )
     ).scalar_one_or_none()
 
+    language = request_language(request.headers)
     if existing:
         existing.platform = plat
+        existing.language = language or existing.language
         existing.alert_lat = alert_lat
         existing.alert_lng = alert_lng
         existing.alert_radius_km = alert_radius_km
@@ -164,6 +173,7 @@ def subscribe_push(
         device_token=ident.device_token,
         platform=plat,
         subscription=sub_text,
+        language=language,
         alert_lat=alert_lat,
         alert_lng=alert_lng,
         alert_radius_km=alert_radius_km,
@@ -191,3 +201,30 @@ def unsubscribe_push(
         db.delete(row)
         db.commit()
     return {"removed": bool(row)}
+
+
+@router.post("/preferences/language", response_model=MessageOut)
+@limiter.shared_limit(settings.rate_limit_mutate, scope="mutate")
+def set_language(
+    request: Request,
+    language: str = Form(...),
+    ident: Identity = Depends(identity),
+    db: Session = Depends(get_db),
+) -> MessageOut:
+    """Remember the app language for push (this device) and email (account).
+
+    The app calls this when the language changes, so alerts arrive in it.
+    """
+    lang = normalize_language(language)
+    if lang is None:
+        raise HTTPException(status_code=400, detail="Unsupported language.")
+    for sub in db.scalars(
+        select(PushSubscription).where(PushSubscription.device_token == ident.device_token)
+    ):
+        sub.language = lang
+    if ident.user is not None:
+        user = db.get(User, ident.user.id)
+        if user is not None:
+            user.language = lang
+    db.commit()
+    return MessageOut(ok=True)

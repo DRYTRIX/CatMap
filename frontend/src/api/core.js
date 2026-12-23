@@ -31,8 +31,12 @@ export function clearSessionOnUnauthorized(handler) {
 
 export function authHeaders() {
   const session = getSessionToken();
+  // The app language (mirrored on <html lang> by i18n) lets the server send
+  // push and email in it.
+  const language = typeof document !== "undefined" ? document.documentElement.lang : "";
   return {
     "X-Device-Token": getDeviceToken(),
+    ...(language ? { "X-CatMap-Language": language } : {}),
     ...(session ? { Authorization: `Bearer ${session}` } : {}),
   };
 }

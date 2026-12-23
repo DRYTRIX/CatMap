@@ -1,0 +1,314 @@
+{
+  "types": {
+    "en": {
+      "sighting_confirmed": {
+        "title": "Someone confirmed your sighting",
+        "body": "Your cat sighting was just confirmed on CatMap."
+      },
+      "watch_confirmed": {
+        "title": "Watched cat confirmed",
+        "body": "A cat you're watching was just confirmed."
+      },
+      "private_tip": {
+        "title": "Private tip about your missing cat",
+        "body": "Someone sent you a private tip."
+      },
+      "comment_posted": {
+        "title": "New comment on your sighting",
+        "titleMissing": "New tip on a missing cat",
+        "body": "Someone left a tip — open CatMap to read it."
+      },
+      "sighting_approved": {
+        "title": "Your sighting was approved",
+        "body": "It's now live on the map."
+      },
+      "sighting_hidden": {
+        "title": "Your sighting was hidden",
+        "body": "A moderator hid your post. Contact support if this was a mistake."
+      },
+      "photo_added": {
+        "title": "New photo on your sighting",
+        "body_one": "{{count}} new photo was added to your sighting.",
+        "body_other": "{{count}} new photos were added to your sighting."
+      },
+      "sighting_found": {
+        "title": "Missing cat marked as found",
+        "body": "Good news — the owner marked this missing cat as found."
+      },
+      "sighting_gone": {
+        "title": "Sighting marked as gone",
+        "body": "The poster marked this cat as no longer there."
+      },
+      "comment_hidden": {
+        "title": "Your comment was hidden",
+        "body": "Enough reports were filed — your comment is no longer visible."
+      },
+      "missing_nearby": {
+        "title": "Missing cat near you",
+        "body": "A cat was reported missing nearby."
+      },
+      "sighting_nearby": {
+        "title": "Cat sighted near you",
+        "body": "Someone spotted a cat nearby."
+      },
+      "missing_reminder": {
+        "title": "Still missing?",
+        "body": "Is your cat still missing? Update or close the post.",
+        "bodyNamed": "Is {{name}} still missing? Update or close the post."
+      },
+      "cat_merge_suggested": {
+        "title": "Same cat?",
+        "body": "Someone thinks {{name}} and {{other}} are the same cat.",
+        "yourCat": "your cat",
+        "anotherProfile": "another profile"
+      },
+      "missing_match": {
+        "title": "Cat spotted near your missing cat",
+        "titleNamed": "Cat spotted near where {{name}} went missing",
+        "body": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be your cat?",
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be {{name}}?"
+      }
+    },
+    "nl": {
+      "sighting_confirmed": {
+        "title": "Iemand heeft je melding bevestigd",
+        "body": "Je kattenmelding is zojuist bevestigd op CatMap."
+      },
+      "watch_confirmed": {
+        "title": "Gevolgde kat bevestigd",
+        "body": "Een kat die je volgt is zojuist bevestigd."
+      },
+      "private_tip": {
+        "title": "Privétip over je vermiste kat",
+        "body": "Iemand heeft je een privétip gestuurd."
+      },
+      "comment_posted": {
+        "title": "Nieuwe reactie op je melding",
+        "titleMissing": "Nieuwe tip over een vermiste kat",
+        "body": "Iemand heeft een tip achtergelaten — open CatMap om die te lezen."
+      },
+      "sighting_approved": {
+        "title": "Je melding is goedgekeurd",
+        "body": "Ze staat nu op de kaart."
+      },
+      "sighting_hidden": {
+        "title": "Je melding is verborgen",
+        "body": "Een moderator heeft je bericht verborgen. Neem contact op als dit een vergissing is."
+      },
+      "photo_added": {
+        "title": "Nieuwe foto bij je melding",
+        "body_one": "Er is {{count}} nieuwe foto aan je melding toegevoegd.",
+        "body_other": "Er zijn {{count}} nieuwe foto's aan je melding toegevoegd."
+      },
+      "sighting_found": {
+        "title": "Vermiste kat teruggevonden",
+        "body": "Goed nieuws — de eigenaar heeft deze vermiste kat als gevonden gemarkeerd."
+      },
+      "sighting_gone": {
+        "title": "Melding gemarkeerd als weg",
+        "body": "De melder heeft aangegeven dat deze kat er niet meer is."
+      },
+      "comment_hidden": {
+        "title": "Je reactie is verborgen",
+        "body": "Er zijn genoeg meldingen binnengekomen — je reactie is niet meer zichtbaar."
+      },
+      "missing_nearby": {
+        "title": "Vermiste kat in je buurt",
+        "body": "Er is een kat vermist in je buurt."
+      },
+      "sighting_nearby": {
+        "title": "Kat gezien in je buurt",
+        "body": "Iemand heeft een kat gezien in je buurt."
+      },
+      "missing_reminder": {
+        "title": "Nog steeds vermist?",
+        "body": "Is je kat nog steeds vermist? Werk je bericht bij of sluit het af.",
+        "bodyNamed": "Is {{name}} nog steeds vermist? Werk je bericht bij of sluit het af."
+      },
+      "cat_merge_suggested": {
+        "title": "Dezelfde kat?",
+        "body": "Iemand denkt dat {{name}} en {{other}} dezelfde kat zijn.",
+        "yourCat": "je kat",
+        "anotherProfile": "een ander profiel"
+      },
+      "missing_match": {
+        "title": "Kat gezien bij je vermiste kat",
+        "titleNamed": "Kat gezien waar {{name}} vermist raakte",
+        "body": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het je kat kunnen zijn?",
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het {{name}} kunnen zijn?"
+      }
+    },
+    "de": {
+      "sighting_confirmed": {
+        "title": "Jemand hat deine Sichtung bestätigt",
+        "body": "Deine Katzensichtung wurde gerade auf CatMap bestätigt."
+      },
+      "watch_confirmed": {
+        "title": "Beobachtete Katze bestätigt",
+        "body": "Eine Katze, der du folgst, wurde gerade bestätigt."
+      },
+      "private_tip": {
+        "title": "Privater Hinweis zu deiner vermissten Katze",
+        "body": "Jemand hat dir einen privaten Hinweis geschickt."
+      },
+      "comment_posted": {
+        "title": "Neuer Kommentar zu deiner Sichtung",
+        "titleMissing": "Neuer Hinweis zu einer vermissten Katze",
+        "body": "Jemand hat einen Hinweis hinterlassen — öffne CatMap, um ihn zu lesen."
+      },
+      "sighting_approved": {
+        "title": "Deine Sichtung wurde freigegeben",
+        "body": "Sie ist jetzt auf der Karte."
+      },
+      "sighting_hidden": {
+        "title": "Deine Sichtung wurde ausgeblendet",
+        "body": "Ein Moderator hat deinen Beitrag ausgeblendet. Melde dich, falls das ein Fehler war."
+      },
+      "photo_added": {
+        "title": "Neues Foto zu deiner Sichtung",
+        "body_one": "{{count}} neues Foto wurde zu deiner Sichtung hinzugefügt.",
+        "body_other": "{{count}} neue Fotos wurden zu deiner Sichtung hinzugefügt."
+      },
+      "sighting_found": {
+        "title": "Vermisste Katze gefunden",
+        "body": "Gute Nachrichten — die Besitzerin oder der Besitzer hat diese Katze als gefunden markiert."
+      },
+      "sighting_gone": {
+        "title": "Sichtung als weg markiert",
+        "body": "Die Person, die sie gemeldet hat, sagt, dass die Katze nicht mehr da ist."
+      },
+      "comment_hidden": {
+        "title": "Dein Kommentar wurde ausgeblendet",
+        "body": "Es gingen genug Meldungen ein — dein Kommentar ist nicht mehr sichtbar."
+      },
+      "missing_nearby": {
+        "title": "Vermisste Katze in deiner Nähe",
+        "body": "In deiner Nähe wird eine Katze vermisst."
+      },
+      "sighting_nearby": {
+        "title": "Katze in deiner Nähe gesichtet",
+        "body": "Jemand hat in deiner Nähe eine Katze gesehen."
+      },
+      "missing_reminder": {
+        "title": "Noch vermisst?",
+        "body": "Wird deine Katze noch vermisst? Aktualisiere oder schließe den Beitrag.",
+        "bodyNamed": "Wird {{name}} noch vermisst? Aktualisiere oder schließe den Beitrag."
+      },
+      "cat_merge_suggested": {
+        "title": "Dieselbe Katze?",
+        "body": "Jemand glaubt, dass {{name}} und {{other}} dieselbe Katze sind.",
+        "yourCat": "deine Katze",
+        "anotherProfile": "ein anderes Profil"
+      },
+      "missing_match": {
+        "title": "Katze nahe deiner vermissten Katze gesehen",
+        "titleNamed": "Katze gesehen, wo {{name}} verschwunden ist",
+        "body": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es deine Katze sein?",
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es {{name}} sein?"
+      }
+    },
+    "fr": {
+      "sighting_confirmed": {
+        "title": "Quelqu'un a confirmé votre signalement",
+        "body": "Votre signalement de chat vient d'être confirmé sur CatMap."
+      },
+      "watch_confirmed": {
+        "title": "Chat suivi confirmé",
+        "body": "Un chat que vous suivez vient d'être confirmé."
+      },
+      "private_tip": {
+        "title": "Indice privé sur votre chat disparu",
+        "body": "Quelqu'un vous a envoyé un indice privé."
+      },
+      "comment_posted": {
+        "title": "Nouveau commentaire sur votre signalement",
+        "titleMissing": "Nouvel indice sur un chat disparu",
+        "body": "Quelqu'un a laissé un indice — ouvrez CatMap pour le lire."
+      },
+      "sighting_approved": {
+        "title": "Votre signalement a été approuvé",
+        "body": "Il est maintenant visible sur la carte."
+      },
+      "sighting_hidden": {
+        "title": "Votre signalement a été masqué",
+        "body": "Un modérateur a masqué votre publication. Contactez-nous s'il s'agit d'une erreur."
+      },
+      "photo_added": {
+        "title": "Nouvelle photo sur votre signalement",
+        "body_one": "{{count}} nouvelle photo a été ajoutée à votre signalement.",
+        "body_other": "{{count}} nouvelles photos ont été ajoutées à votre signalement."
+      },
+      "sighting_found": {
+        "title": "Chat disparu retrouvé",
+        "body": "Bonne nouvelle — le propriétaire a indiqué que ce chat a été retrouvé."
+      },
+      "sighting_gone": {
+        "title": "Signalement marqué comme parti",
+        "body": "L'auteur indique que ce chat n'est plus là."
+      },
+      "comment_hidden": {
+        "title": "Votre commentaire a été masqué",
+        "body": "Suffisamment de signalements ont été reçus — votre commentaire n'est plus visible."
+      },
+      "missing_nearby": {
+        "title": "Chat disparu près de chez vous",
+        "body": "Un chat a été signalé disparu près de chez vous."
+      },
+      "sighting_nearby": {
+        "title": "Chat aperçu près de chez vous",
+        "body": "Quelqu'un a aperçu un chat près de chez vous."
+      },
+      "missing_reminder": {
+        "title": "Toujours disparu ?",
+        "body": "Votre chat est-il toujours disparu ? Mettez à jour ou clôturez la publication.",
+        "bodyNamed": "{{name}} est-il toujours disparu ? Mettez à jour ou clôturez la publication."
+      },
+      "cat_merge_suggested": {
+        "title": "Le même chat ?",
+        "body": "Quelqu'un pense que {{name}} et {{other}} sont le même chat.",
+        "yourCat": "votre chat",
+        "anotherProfile": "un autre profil"
+      },
+      "missing_match": {
+        "title": "Chat aperçu près de votre chat disparu",
+        "titleNamed": "Chat aperçu là où {{name}} a disparu",
+        "body": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce votre chat ?",
+        "bodyNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce {{name}} ?"
+      }
+    }
+  },
+  "email": {
+    "en": {
+      "greeting": "Hi {{name}},",
+      "greetingAnon": "Hi,",
+      "open": "Open in CatMap",
+      "openLabel": "Open",
+      "unsubscribe": "Unsubscribe",
+      "unsubscribeSuffix": "from these emails."
+    },
+    "nl": {
+      "greeting": "Hoi {{name}},",
+      "greetingAnon": "Hoi,",
+      "open": "Openen in CatMap",
+      "openLabel": "Openen",
+      "unsubscribe": "Afmelden",
+      "unsubscribeSuffix": "voor deze e-mails."
+    },
+    "de": {
+      "greeting": "Hallo {{name}},",
+      "greetingAnon": "Hallo,",
+      "open": "In CatMap öffnen",
+      "openLabel": "Öffnen",
+      "unsubscribe": "Abmelden",
+      "unsubscribeSuffix": "von diesen E-Mails."
+    },
+    "fr": {
+      "greeting": "Bonjour {{name}},",
+      "greetingAnon": "Bonjour,",
+      "open": "Ouvrir dans CatMap",
+      "openLabel": "Ouvrir",
+      "unsubscribe": "Se désabonner",
+      "unsubscribeSuffix": "de ces e-mails."
+    }
+  }
+}
