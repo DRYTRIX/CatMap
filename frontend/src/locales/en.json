@@ -22,6 +22,7 @@
   "header": {
     "brand": "CatMap",
     "addCat": "Add cat",
+    "addCatShort": "Add",
     "donate": "Donate",
     "toggleTheme": "Toggle theme",
     "inView": "{{count}} in view",
@@ -582,6 +583,7 @@
     "stray": "Stray",
     "perDay": "New sightings per day",
     "perDayLabel": "{{count}} new sightings in the last {{days}} days",
+    "perDayEmpty": "No new sightings in the last {{days}} days.",
     "export": "Export data",
     "exportHint": "Download public sightings (no personal details).",
     "exportArea": "Area",

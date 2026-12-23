@@ -22,6 +22,7 @@
   "header": {
     "brand": "CatMap",
     "addCat": "Kat toevoegen",
+    "addCatShort": "Toevoegen",
     "donate": "Doneren",
     "toggleTheme": "Thema wisselen",
     "inView": "{{count}} in beeld",
@@ -582,6 +583,7 @@
     "stray": "Zwerfkat",
     "perDay": "Nieuwe meldingen per dag",
     "perDayLabel": "{{count}} nieuwe meldingen in de afgelopen {{days}} dagen",
+    "perDayEmpty": "Geen nieuwe meldingen in de afgelopen {{days}} dagen.",
     "export": "Gegevens exporteren",
     "exportHint": "Download openbare meldingen (zonder persoonlijke gegevens).",
     "exportArea": "Gebied",

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { assetUrl } from "../api";
 import { timeAgo } from "../lib/time";
+import { sightingTitle } from "../lib/sightingTitle";
 
 /**
  * Scrollable feed of sightings in the current map view, as an alternative to
@@ -43,7 +44,7 @@ export default function SightingList({
                   {t("sighting.missingBadge")}
                 </span>
               )}
-              {d.description || (d.kind === "missing" ? t("sighting.titleMissing") : t("common.catSighting"))}
+              {sightingTitle(d, t)}
             </p>
             <p className="sighting-list-meta">
               🐱 {timeAgo(d.created_at)} · {t("common.confirmations", { count: d.confirmations_count })}

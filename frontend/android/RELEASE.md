@@ -50,7 +50,7 @@ Add GitHub repository secrets:
 | `ANDROID_KEYSTORE_PASSWORD` | Keystore password from `keystore.properties` |
 | `ANDROID_KEY_ALIAS` | Key alias (default: `catmap`) |
 | `ANDROID_KEY_PASSWORD` | Key password from `keystore.properties` |
-| `ANDROID_GOOGLE_SERVICES_JSON` | Full contents of `frontend/android/app/google-services.json` (Firebase; required for FCM) |
+| `ANDROID_GOOGLE_SERVICES_JSON` | Full contents of `frontend/android/app/google-services.json` (Firebase; required for FCM and native Google sign-in) |
 
 #### Play App Signing
 

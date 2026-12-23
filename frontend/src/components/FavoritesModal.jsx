@@ -6,6 +6,7 @@ import { assetUrl, fetchSighting } from "../api";
 import { getFavorites, onFavoritesChanged, removeFavorite } from "../lib/hearts";
 import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
+import { sightingTitle } from "../lib/sightingTitle";
 
 /**
  * Bottom sheet listing the sightings saved to favorites (localStorage).
@@ -81,7 +82,7 @@ export default function FavoritesModal({ onClose, onSelect }) {
                 loading="lazy"
               />
               <div className="sighting-list-body">
-                <p className="sighting-list-desc">{d.description || t("common.catSighting")}</p>
+                <p className="sighting-list-desc">{sightingTitle(d, t)}</p>
                 <p className="sighting-list-meta">
                   🐱 {timeAgo(d.created_at)} · {t("common.confirmations", { count: d.confirmations_count })}
                 </p>

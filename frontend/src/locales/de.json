@@ -22,6 +22,7 @@
   "header": {
     "brand": "CatMap",
     "addCat": "Katze hinzufügen",
+    "addCatShort": "Hinzufügen",
     "donate": "Spenden",
     "toggleTheme": "Design wechseln",
     "inView": "{{count}} sichtbar",
@@ -582,6 +583,7 @@
     "stray": "Streuner",
     "perDay": "Neue Sichtungen pro Tag",
     "perDayLabel": "{{count}} neue Sichtungen in den letzten {{days}} Tagen",
+    "perDayEmpty": "Keine neuen Sichtungen in den letzten {{days}} Tagen.",
     "export": "Daten exportieren",
     "exportHint": "Öffentliche Sichtungen herunterladen (keine persönlichen Daten).",
     "exportArea": "Bereich",

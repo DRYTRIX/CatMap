@@ -34,6 +34,12 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - CORS no longer allows every `*.onrender.com` origin by default.
 - Sentry error reporting works with sentry-sdk 3 (the removed `send_default_pii` option crashed startup when `SENTRY_DSN` was set); user info, cookies and request bodies are still never sent.
 - The language switcher's accessible name includes its visible language code, so voice-control users can activate it.
+- "Sign in with Google" works on the website again: the Content Security Policy blocked Google's sign-in script and button frame.
+- Native Google sign-in in the Android and iOS apps: the Firebase auth plugin was never registered (it sat in `optionalDependencies`, which Capacitor ignores) and the Google provider was not configured.
+- The header fits phones and tablets in every language; "Add cat" was cut off on most phones (Donate goes icon-only and "Add cat" shortens on small screens). Donate and Add cat keep an accessible name when their labels are hidden.
+- Lists and map markers show a cat's name when it has one, instead of only the description or a generic "Missing cat".
+- The statistics chart says when there were no new sightings instead of showing an empty box.
+- The search fields in Recent sightings, the cat directory and "Same cat?" share the app's input styling and have accessible labels.
 
 ### Changed
 - Privacy policy documents contact fields, comments, watches, push/FCM, and Sentry.

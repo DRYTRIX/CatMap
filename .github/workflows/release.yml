@@ -116,6 +116,17 @@ jobs:
           printf '%s\n' "$GOOGLE_SERVICES_JSON" > frontend/android/app/google-services.json
           # Sanity-check it looks like Firebase config (do not print the file).
           python3 -c "import json,sys; d=json.load(open('frontend/android/app/google-services.json')); assert 'project_info' in d and 'client' in d"
+          # Native Google sign-in needs the project's web OAuth client (client_type 3);
+          # without it the plugin asks Google for a token with a placeholder ID.
+          python3 - <<'PY'
+          import json
+          d = json.load(open("frontend/android/app/google-services.json"))
+          types = {o.get("client_type") for c in d["client"] for o in c.get("oauth_client", [])}
+          if 3 not in types:
+              print("::warning::google-services.json has no web OAuth client, so native Google "
+                    "sign-in will fail. Enable Google in Firebase Authentication, add the upload "
+                    "and Play app-signing SHA fingerprints, and update ANDROID_GOOGLE_SERVICES_JSON.")
+          PY
 
       - name: Configure Android signing
         env:
@@ -197,6 +208,30 @@ jobs:
           # Sanity-check it looks like Firebase iOS config (do not print the file).
           plutil -lint frontend/ios/App/App/GoogleService-Info.plist
           python3 -c "import pathlib; t=pathlib.Path('frontend/ios/App/App/GoogleService-Info.plist').read_text(); assert 'GOOGLE_APP_ID' in t and 'BUNDLE_ID' in t"
+
+      - name: Register Google sign-in URL scheme
+        # GoogleSignIn returns to the app through the reversed iOS client ID, which
+        # lives in the (secret) GoogleService-Info.plist, so add it at build time.
+        working-directory: frontend/ios/App/App
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          with open("GoogleService-Info.plist", "rb") as f:
+              scheme = plistlib.load(f).get("REVERSED_CLIENT_ID")
+          if not scheme:
+              print("::warning::GoogleService-Info.plist has no REVERSED_CLIENT_ID, so native "
+                    "Google sign-in will fail. Enable Google in Firebase Authentication and "
+                    "update IOS_GOOGLE_SERVICE_INFO_PLIST.")
+              raise SystemExit(0)
+          with open("Info.plist", "rb") as f:
+              info = plistlib.load(f)
+          url_types = info.setdefault("CFBundleURLTypes", [])
+          if not any(scheme in t.get("CFBundleURLSchemes", []) for t in url_types):
+              url_types.append({"CFBundleURLName": "google-sign-in", "CFBundleURLSchemes": [scheme]})
+          with open("Info.plist", "wb") as f:
+              plistlib.dump(info, f)
+          PY
+          plutil -lint Info.plist
 
       - name: Stage App Store Connect API key
         id: asc_key

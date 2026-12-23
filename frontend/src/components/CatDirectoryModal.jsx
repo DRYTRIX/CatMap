@@ -99,6 +99,7 @@ export default function CatDirectoryModal({ onClose, onSelect }) {
         type="search"
         className="recent-feed-search"
         placeholder={t("catDirectory.searchPlaceholder")}
+        aria-label={t("catDirectory.searchPlaceholder")}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
