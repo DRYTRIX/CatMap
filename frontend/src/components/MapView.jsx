@@ -15,6 +15,7 @@ const MarkerClusterGroup =
 import { DOTS_PAGE_SIZE, fetchClusters, fetchDots } from "../api";
 import { useDebouncedCallback } from "../hooks/useDebouncedCallback";
 import { getPosition } from "../lib/geolocate";
+import { busiestBounds, loadSavedView, saveView, WORLD_VIEW } from "../lib/mapView";
 import { catIcon, clusterIcon, serverClusterIcon } from "../lib/markers";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
 import SightingList from "./SightingList";
@@ -25,10 +26,14 @@ import { sightingTitle } from "../lib/sightingTitle";
 // drops dots); at or above it we fetch exact dots and cluster them client-side.
 const CLUSTER_ZOOM = 12;
 
-function BoundsWatcher({ onChange }) {
+function BoundsWatcher({ onChange, onUserMove }) {
   const map = useMapEvents({
-    moveend: () => emit(),
+    moveend: () => {
+      emit();
+      saveView(map.getCenter(), map.getZoom());
+    },
     zoomend: () => emit(),
+    dragstart: () => onUserMove?.(),
   });
   function emit() {
     const b = map.getBounds();
@@ -48,13 +53,16 @@ function BoundsWatcher({ onChange }) {
 
 // One-shot geolocate on first load to center on the user. Defined at module
 // scope so it isn't remounted (and re-triggered) on every MapView render.
-function GeolocateOnce() {
+function GeolocateOnce({ onLocated }) {
   const map = useMap();
   useEffect(() => {
     getPosition({ highAccuracy: false })
-      .then((pos) => map.setView([pos.coords.latitude, pos.coords.longitude], 13))
+      .then((pos) => {
+        onLocated?.();
+        map.setView([pos.coords.latitude, pos.coords.longitude], 13);
+      })
       .catch(() => {});
-  }, [map]);
+  }, [map]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 
@@ -77,6 +85,10 @@ export default function MapView({
   const abortRef = useRef(null);
   const mapRef = useRef(null);
   const loadErrorShownRef = useRef(false);
+  // Returning visitors reopen where they left off; first-timers get located,
+  // or failing that, shown where most cats are (see busiestBounds).
+  const [savedView] = useState(() => (locateOnStart ? loadSavedView() : null));
+  const autoFitRef = useRef(locateOnStart && !savedView);
   const toast = useToast();
   const { t } = useTranslation();
 
@@ -91,6 +103,14 @@ export default function MapView({
         // into server-side clusters when zoomed out so no dots are dropped.
         if (viewMode !== "list" && zoom < CLUSTER_ZOOM) {
           const data = await fetchClusters(bbox, zoom, filters, controller.signal);
+          if (autoFitRef.current) {
+            autoFitRef.current = false;
+            const bounds = busiestBounds(data);
+            if (bounds && mapRef.current) {
+              // The move reloads for the new view; show what we have meanwhile.
+              mapRef.current.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
+            }
+          }
           setClusters(data);
           setDots([]);
           onCountChange?.(data.reduce((sum, c) => sum + c.count, 0));
@@ -175,8 +195,8 @@ export default function MapView({
   return (
     <>
       <MapContainer
-        center={[20, 0]}
-        zoom={3}
+        center={(savedView || WORLD_VIEW).center}
+        zoom={(savedView || WORLD_VIEW).zoom}
         worldCopyJump
         zoomControl={false}
         attributionControl={false}
@@ -187,8 +207,11 @@ export default function MapView({
         }}
       >
         <TileLayer {...OSM_TILE_PROPS} />
-        {locateOnStart && <GeolocateOnce />}
+        {locateOnStart && !savedView && (
+          <GeolocateOnce onLocated={() => (autoFitRef.current = false)} />
+        )}
         <BoundsWatcher
+          onUserMove={() => (autoFitRef.current = false)}
           onChange={(bbox, zoom) => {
             viewRef.current = { bbox, zoom };
             debouncedLoad(bbox, zoom);
