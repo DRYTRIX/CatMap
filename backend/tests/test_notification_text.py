@@ -126,3 +126,78 @@ def test_email_chrome_is_translated():
     kwargs = send.call_args.kwargs
     assert kwargs["text"].startswith("Hoi Ada,")
     assert "Openen in CatMap" in kwargs["html"] and "Afmelden" in kwargs["html"]
+
+
+def test_account_emails_are_translated():
+    from app.email import (
+        send_password_changed_email,
+        send_password_reset_email,
+        send_verification_email,
+    )
+
+    with patch("app.email.send_email", return_value=True) as send:
+        send_verification_email(to="x@example.com", name="Ada", raw_token="abc", language="fr")
+        fr = send.call_args.kwargs
+        send_password_reset_email(to="x@example.com", name=None, raw_token="r1", language="nl")
+        nl = send.call_args.kwargs
+        send_password_changed_email(to="x@example.com", name="Ada")
+        en = send.call_args.kwargs
+
+    assert fr["subject"] == "Confirmez votre adresse e-mail CatMap"
+    assert "/?verify=abc" in fr["text"] and "Confirmer l&#x27;adresse e-mail" in fr["html"]
+    assert nl["subject"] == "Stel je CatMap-wachtwoord opnieuw in"
+    assert nl["text"].startswith("Hoi,") and "/?reset=r1" in nl["html"]
+    assert en["subject"] == "Your CatMap password was changed"
+    assert en["text"].startswith("Hi Ada,")
+
+
+def test_signup_and_reset_emails_follow_the_app_language(client):
+    with patch("app.auth_service.send_verification_email", return_value=True) as verify:
+        res = client.post(
+            "/api/auth/signup",
+            headers=_h("signup-nl-0001", "nl"),
+            data={"email": "nl@example.com", "password": "password123"},
+        )
+    assert res.status_code == 201
+    assert verify.call_args.kwargs["language"] == "nl"
+
+    # The account's language wins over whatever the reset page is shown in.
+    with patch("app.auth_service.send_password_reset_email", return_value=True) as reset:
+        client.post(
+            "/api/auth/password/forgot",
+            headers=_h("other-device-01", "fr"),
+            data={"email": "nl@example.com"},
+        )
+    assert reset.call_args.kwargs["language"] == "nl"
+
+
+def test_weekly_digest_in_the_account_language(client):
+    from app.user_notifications import send_weekly_digest
+
+    res = client.post(
+        "/api/auth/signup",
+        headers=_h("digest-fr-0001", "fr"),
+        data={"email": "fr@example.com", "password": "password123"},
+    )
+    assert res.status_code == 201
+    session = db.SessionLocal()
+    user = session.query(User).filter_by(email="fr@example.com").one()
+    user.email_verified_at = datetime.now(UTC)
+    user.email_digest = True
+    session.commit()
+    session.close()
+    client.post(
+        "/api/watches/areas",
+        headers=_h("digest-fr-0001"),
+        data={"lat": 40.0, "lng": -3.0, "radius_km": 5, "label": "Maison"},
+    )
+    create_sighting(client, "poster-fr-0002", lat=40.01, lng=-3.0, description="")
+    create_sighting(client, "poster-fr-0003", lat=40.0, lng=-3.01, kind="missing")
+
+    with patch("app.user_notifications.send_notification_email", return_value=True) as mail:
+        assert send_weekly_digest() == 1
+    kwargs = mail.call_args.kwargs
+    assert kwargs["title"] == "Votre résumé CatMap de la semaine"
+    assert kwargs["language"] == "fr"
+    assert "Maison: 2 nouveaux (1 disparu)" in kwargs["body"]
+    assert "Signalement de chat" in kwargs["body"]

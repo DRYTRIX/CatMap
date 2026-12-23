@@ -67,8 +67,12 @@ def _plural_key(lang: str, count: int) -> str:
 
 
 def email_chrome(lang: str | None, key: str, **params: Any) -> str:
+    """Fixed email wording; ``count=`` picks the ``key_one`` / ``key_other`` form."""
     language = normalize_language(lang) or "en"
-    return _interpolate(EMAIL_CHROME[language][key], language, params)
+    strings = EMAIL_CHROME[language]
+    if "count" in params:
+        key = f"{key}_{_plural_key(language, int(params['count']))}"
+    return _interpolate(strings.get(key) or EMAIL_CHROME["en"][key], language, params)
 
 
 def _clean(value: Any) -> str:

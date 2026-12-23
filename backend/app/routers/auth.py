@@ -86,8 +86,8 @@ def signup(
         password=password,
         name=name,
         device_token=ident.device_token,
+        language=request_language(request.headers),
     )
-    _remember_language(db, request, user.id)
     user = _reload_user(db, user.id)
     return _session_out(
         user, session_token, device_claimed=claimed, device_claim_reason=reason
@@ -213,7 +213,7 @@ def forgot_password(
     email: str = Form(...),
     db: Session = Depends(get_db),
 ) -> Response:
-    auth_service.forgot_password(db, email=email)
+    auth_service.forgot_password(db, email=email, language=request_language(request.headers))
     return Response(status_code=204)
 
 

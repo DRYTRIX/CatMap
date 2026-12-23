@@ -245,6 +245,7 @@ def signup(
     password: str,
     name: str | None,
     device_token: str,
+    language: str | None = None,
 ) -> tuple[User, str, bool, str | None]:
     email = validate_email(email)
     password = validate_password(password)
@@ -257,6 +258,7 @@ def signup(
         email=email,
         password_hash=hash_password(password),
         name=clean_name,
+        language=language,
     )
     db.add(user)
     db.flush()
@@ -268,7 +270,9 @@ def signup(
     db.refresh(user)
 
     try:
-        send_verification_email(to=user.email, name=user.name, raw_token=verify_raw)
+        send_verification_email(
+            to=user.email, name=user.name, raw_token=verify_raw, language=user.language
+        )
     except Exception:
         logger.exception("verification email failed")
 
@@ -417,10 +421,12 @@ def resend_verification(db: Session, user: User) -> None:
         return
     raw = _create_email_token(db, user.id, PURPOSE_VERIFY, timedelta(hours=24))
     db.commit()
-    send_verification_email(to=user.email, name=user.name, raw_token=raw)
+    send_verification_email(
+        to=user.email, name=user.name, raw_token=raw, language=user.language
+    )
 
 
-def forgot_password(db: Session, *, email: str) -> None:
+def forgot_password(db: Session, *, email: str, language: str | None = None) -> None:
     email = validate_email(email)
     user = db.execute(select(User).where(User.email == email)).scalar_one_or_none()
     # Always succeed from the caller's perspective.
@@ -428,7 +434,9 @@ def forgot_password(db: Session, *, email: str) -> None:
         return
     raw = _create_email_token(db, user.id, PURPOSE_RESET, timedelta(hours=1))
     db.commit()
-    send_password_reset_email(to=user.email, name=user.name, raw_token=raw)
+    send_password_reset_email(
+        to=user.email, name=user.name, raw_token=raw, language=user.language or language
+    )
 
 
 def reset_password(db: Session, *, raw_token: str, password: str) -> User:
@@ -440,7 +448,7 @@ def reset_password(db: Session, *, raw_token: str, password: str) -> User:
     revoke_all_sessions(db, user.id)
     db.commit()
     db.refresh(user)
-    send_password_changed_email(to=user.email, name=user.name)
+    send_password_changed_email(to=user.email, name=user.name, language=user.language)
     return user
 
 
@@ -457,7 +465,7 @@ def change_password(
             raise HTTPException(status_code=400, detail="Current password is incorrect.")
     user.password_hash = hash_password(new_password)
     db.commit()
-    send_password_changed_email(to=user.email, name=user.name)
+    send_password_changed_email(to=user.email, name=user.name, language=user.language)
 
 
 def unlink_google(db: Session, user: User) -> None:

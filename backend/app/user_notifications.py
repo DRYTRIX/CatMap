@@ -22,7 +22,7 @@ from .models import (
     UserDevice,
     Watch,
 )
-from .notification_text import render_notification
+from .notification_text import email_chrome, render_notification
 from .push import submit_push
 
 logger = logging.getLogger(__name__)
@@ -937,6 +937,7 @@ def send_weekly_digest(now: datetime | None = None) -> int:
                 .order_by(Sighting.created_at.desc())
             ).all()
 
+            lang = user.language
             lines: list[str] = []
             for w in watches:
                 near = [
@@ -946,23 +947,25 @@ def send_weekly_digest(now: datetime | None = None) -> int:
                     continue
                 missing = sum(1 for r in near if r.kind == "missing")
                 name = w.label or f"{w.lat:.2f}, {w.lng:.2f}"
-                line = f"{name}: {len(near)} new"
+                line = f"{name}: {email_chrome(lang, 'digestNew', count=len(near))}"
                 if missing:
-                    line += f" ({missing} missing)"
+                    line += f" ({email_chrome(lang, 'digestMissing', count=missing)})"
                 lines.append(line)
                 for r in near[:DIGEST_MAX_LISTED]:
-                    lines.append(f"  - {(r.description or 'Cat sighting').strip()[:80]}")
+                    label = (r.description or "").strip() or email_chrome(lang, "digestUntitled")
+                    lines.append(f"  - {label[:80]}")
             if not lines:
                 continue
 
             ok = send_notification_email(
                 to=user.email,
                 name=user.name,
-                title="Your weekly CatMap digest",
+                title=email_chrome(lang, "digestSubject"),
                 body="\n".join(lines),
                 url="/",
                 unsubscribe_token=user.unsubscribe_token,
                 category="digest",
+                language=lang,
             )
             if ok:
                 user.last_digest_at = now
