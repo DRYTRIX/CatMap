@@ -28,3 +28,31 @@ export async function shareSighting({ title, url, file }) {
 
   throw new Error("share_unavailable");
 }
+
+/**
+ * Share a link, attaching a photo when the platform allows it, and fall back
+ * to copying the link. Returns the method used, "copied", "manual" (the caller
+ * should show the URL), or null when the user cancelled the share sheet.
+ */
+export async function shareLink({ title, url, photoUrl, fileName = "cat.jpg" }) {
+  let file;
+  if (photoUrl) {
+    try {
+      const blob = await (await fetch(photoUrl)).blob();
+      file = new File([blob], fileName, { type: blob.type || "image/jpeg" });
+    } catch {
+      /* share link/title only */
+    }
+  }
+  try {
+    return await shareSighting({ title, url, file });
+  } catch (e) {
+    if (e?.name === "AbortError") return null;
+    try {
+      await navigator.clipboard.writeText(url);
+      return "copied";
+    } catch {
+      return "manual";
+    }
+  }
+}

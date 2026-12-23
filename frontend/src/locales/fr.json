@@ -316,7 +316,10 @@
     "unlinkSuccess": "Observation dissociée de ce profil.",
     "report": "Signaler le profil",
     "reported": "Merci — un modérateur va regarder.",
-    "alreadyReported": "Vous avez déjà signalé ce profil."
+    "alreadyReported": "Vous avez déjà signalé ce profil.",
+    "shareTitle": "{{name}} sur CatMap",
+    "shareTitleMissing": "{{name}} a disparu — pouvez-vous aider ?",
+    "shareUnnamed": "Ce chat"
   },
   "comments": {
     "title": "Commentaires",

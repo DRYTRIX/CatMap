@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..database import get_db
-from ..models import Sighting
+from ..models import Cat, Sighting
 
 router = APIRouter(tags=["share"])
 settings = get_settings()
@@ -50,42 +50,66 @@ def _share_title(sighting: Sighting) -> str:
 
 def _share_html(sighting: Sighting) -> str:
     site = _site_base()
-    sighting_id = sighting.id
-    title = _share_title(sighting)
-    description = _share_description(sighting)
-    share_url = f"{site}/s/{sighting_id}"
-    app_url = f"/?s={sighting_id}"
-    image_url = f"{site}/api/sightings/{sighting_id}/thumbnail"
+    return _page_html(
+        title=_share_title(sighting),
+        description=_share_description(sighting),
+        share_url=f"{site}/s/{sighting.id}",
+        app_url=f"/?s={sighting.id}",
+        image_url=f"{site}/api/sightings/{sighting.id}/thumbnail",
+        link_text="Open this cat sighting in CatMap",
+    )
 
-    esc_title = html.escape(title)
-    esc_desc = html.escape(description)
-    esc_share = html.escape(share_url)
-    esc_image = html.escape(image_url)
-    esc_app = html.escape(app_url)
 
+def _page_html(
+    *, title: str, description: str, share_url: str, app_url: str, image_url: str, link_text: str
+) -> str:
+    esc = html.escape
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>{esc_title}</title>
-  <meta name="description" content="{esc_desc}" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CatMap" />
-  <meta property="og:title" content="{esc_title}" />
-  <meta property="og:description" content="{esc_desc}" />
-  <meta property="og:url" content="{esc_share}" />
-  <meta property="og:image" content="{esc_image}" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(description)}" />
+  <meta property="og:url" content="{esc(share_url)}" />
+  <meta property="og:image" content="{esc(image_url)}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{esc_title}" />
-  <meta name="twitter:description" content="{esc_desc}" />
-  <meta name="twitter:image" content="{esc_image}" />
-  <meta http-equiv="refresh" content="0;url={esc_app}" />
-  <link rel="canonical" href="{esc_share}" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(description)}" />
+  <meta name="twitter:image" content="{esc(image_url)}" />
+  <meta http-equiv="refresh" content="0;url={esc(app_url)}" />
+  <link rel="canonical" href="{esc(share_url)}" />
 </head>
 <body>
-  <p><a href="{esc_app}">Open this cat sighting in CatMap</a></p>
+  <p><a href="{esc(app_url)}">{esc(link_text)}</a></p>
 </body>
 </html>"""
+
+
+def _cat_share_html(cat: Cat, sightings: list[Sighting]) -> str:
+    site = _site_base()
+    name = (cat.name or "").strip()
+    latest = sightings[-1]  # oldest first
+    missing = any(s.kind == "missing" and s.status == "active" for s in sightings)
+    count = len(sightings)
+    times = "once" if count == 1 else f"{count} times"
+    if missing:
+        title = f"{name or 'A cat'} is missing — can you help?"
+        description = f"{name or 'This cat'} has been reported missing on CatMap. Seen {times}."
+    else:
+        title = f"{name or 'A neighbourhood cat'} on CatMap"
+        description = f"{name or 'This cat'} has been spotted {times} on CatMap."
+    return _page_html(
+        title=title,
+        description=description,
+        share_url=f"{site}/c/{cat.id}",
+        app_url=f"/?c={cat.id}",
+        image_url=f"{site}/api/sightings/{latest.id}/thumbnail",
+        link_text="Open this cat in CatMap",
+    )
 
 
 def _gone_html(app_url: str) -> str:
@@ -122,3 +146,17 @@ def share_page(sighting_id: str, db: Session = Depends(get_db)) -> HTMLResponse:
         return HTMLResponse(content=_gone_html(f"/?s={sighting_id}"), status_code=404)
 
     return HTMLResponse(content=_share_html(sighting))
+
+
+@router.get("/c/{cat_id}", response_class=HTMLResponse)
+def cat_share_page(cat_id: str, db: Session = Depends(get_db)) -> HTMLResponse:
+    """Share landing page for a cat profile (OG tags; redirects humans to the SPA)."""
+    from .cats import _active_sightings
+
+    if not _UUID_RE.match(cat_id):
+        return HTMLResponse(content=_gone_html("/"), status_code=404)
+    cat = db.get(Cat, cat_id)
+    sightings = _active_sightings(db, cat_id) if cat is not None else []
+    if not sightings:
+        return HTMLResponse(content=_gone_html(f"/?c={cat_id}"), status_code=404)
+    return HTMLResponse(content=_cat_share_html(cat, sightings))

@@ -316,7 +316,10 @@
     "unlinkSuccess": "Sichtung von diesem Profil getrennt.",
     "report": "Profil melden",
     "reported": "Danke – ein Moderator schaut es sich an.",
-    "alreadyReported": "Du hast dieses Profil bereits gemeldet."
+    "alreadyReported": "Du hast dieses Profil bereits gemeldet.",
+    "shareTitle": "{{name}} auf CatMap",
+    "shareTitleMissing": "{{name}} wird vermisst — kannst du helfen?",
+    "shareUnnamed": "Diese Katze"
   },
   "comments": {
     "title": "Kommentare",

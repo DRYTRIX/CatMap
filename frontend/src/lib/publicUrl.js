@@ -11,3 +11,7 @@ export function publicSiteUrl() {
 export function sightingShareUrl(id) {
   return `${publicSiteUrl()}/s/${id}`;
 }
+
+export function catShareUrl(id) {
+  return `${publicSiteUrl()}/c/${id}`;
+}

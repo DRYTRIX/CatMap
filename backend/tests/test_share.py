@@ -48,3 +48,32 @@ def test_share_page_hidden(client):
         )
 
     assert client.get(f"/s/{sighting_id}").status_code == 404
+
+
+def test_cat_share_page(client):
+    token = "device-cat-share"
+    s1 = create_sighting(client, token, description="first").json()
+    s2 = create_sighting(client, token, description="second").json()
+    cat = client.post(
+        "/api/cats",
+        headers={"X-Device-Token": token},
+        data={"sighting_ids": f"{s1['id']},{s2['id']}", "name": "Ginger <b>"},
+    ).json()
+
+    page = client.get(f"/c/{cat['id']}")
+    assert page.status_code == 200
+    body = page.text
+    assert "Ginger &lt;b&gt; on CatMap" in body  # escaped
+    assert "spotted 2 times" in body
+    # Newest sighting's photo is the preview image.
+    assert f"/api/sightings/{s2['id']}/thumbnail" in body
+    assert f'content="0;url=/?c={cat["id"]}"' in body
+
+
+def test_cat_share_page_unknown_cat_opens_the_app(client):
+    missing = "00000000-0000-4000-8000-000000000001"
+    res = client.get(f"/c/{missing}")
+    assert res.status_code == 404
+    assert res.headers["content-type"].startswith("text/html")
+    assert f"/?c={missing}" in res.text
+    assert client.get("/c/nope").status_code == 404

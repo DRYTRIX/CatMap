@@ -8,10 +8,10 @@ import { CacheableResponsePlugin } from "workbox-cacheable-response";
 precacheAndRoute(self.__WB_MANIFEST);
 
 // Offline app shell: serve the precached index.html for SPA navigations. The
-// API and server-rendered share pages (/s/:id) must still hit the network.
+// API and server-rendered share pages (/s/:id, /c/:id) must still hit the network.
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL("/index.html"), {
-    denylist: [/^\/api\//, /^\/s\//],
+    denylist: [/^\/api\//, /^\/[sc]\//],
   })
 );
 
