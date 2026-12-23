@@ -3,7 +3,7 @@
 import html
 import re
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 
@@ -88,14 +88,37 @@ def _share_html(sighting: Sighting) -> str:
 </html>"""
 
 
+def _gone_html(app_url: str) -> str:
+    """Landing page for a link whose sighting was removed or hidden.
+
+    Still a 404 (so crawlers drop it), but people who tap an old shared link
+    are sent into the app, which explains in their language that the cat is
+    no longer listed, instead of seeing a raw JSON error.
+    """
+    esc_app = html.escape(app_url)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sighting not found · CatMap</title>
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0;url={esc_app}" />
+</head>
+<body>
+  <p>This cat sighting is no longer on CatMap. <a href="{esc_app}">Open the map</a></p>
+</body>
+</html>"""
+
+
 @router.get("/s/{sighting_id}", response_class=HTMLResponse)
 def share_page(sighting_id: str, db: Session = Depends(get_db)) -> HTMLResponse:
     """HTML share landing page with OG tags; redirects humans to the SPA."""
     if not _UUID_RE.match(sighting_id):
-        raise HTTPException(status_code=404, detail="Sighting not found.")
+        return HTMLResponse(content=_gone_html("/"), status_code=404)
 
     sighting = db.get(Sighting, sighting_id)
     if sighting is None or sighting.status not in ("active", "found"):
-        raise HTTPException(status_code=404, detail="Sighting not found.")
+        # The app shows its own translated "not found" for this id.
+        return HTMLResponse(content=_gone_html(f"/?s={sighting_id}"), status_code=404)
 
     return HTMLResponse(content=_share_html(sighting))

@@ -28,6 +28,9 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - The notification inbox is shown in the user's language (it showed the server's English text), with plural forms and locale-formatted distances, and each notification now shows when it arrived.
 - Relative times ("3 hours ago") follow the app's language instead of the browser's.
+- A shared link to a removed or hidden sighting showed raw JSON (`{"detail": ...}`); it is now a small `noindex` 404 page that opens the app, which explains the cat is no longer listed.
+- `manifest.webmanifest` is served as `application/manifest+json` instead of `application/octet-stream`.
+- The "Continue with Google" button follows the app's language instead of Google's guess from the browser or location.
 - The nightly database backup workflow never ran: it used `secrets` in a step `if:`, which GitHub rejects, so the whole file was invalid (and showed as a failed run on every push). The S3 check now happens in the step itself.
 - Closing a sighting opened from a shared link (or pressing back) no longer leaves CatMap: the map is placed underneath the link in history. Shared links also centre the map on the cat instead of the visitor's own location.
 - The add-sighting location picker opens on the area the main map shows instead of a world map, and follows a pin that arrives after it opened.
@@ -51,6 +54,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The search fields in Recent sightings, the cat directory and "Same cat?" share the app's input styling and have accessible labels.
 
 ### Changed
+- Smaller first load on the website (about 1,055 KB to 769 KB of JavaScript): the Capacitor geolocation plugin is loaded only inside the native app, and only the visitor's language is downloaded (English stays bundled as the fallback). The first paint is already in the right language.
 - Privacy policy documents contact fields, comments, watches, push/FCM, and Sentry.
 - de / fr / nl locales catch up with English (watches, private tips, onboarding).
 - Mobile apps move to Capacitor 9: Android now needs 8.0+ (minSdk 26) and targets SDK 37 (AGP 9.4, Gradle 9); iOS boots from a SwiftUI app entry point.
