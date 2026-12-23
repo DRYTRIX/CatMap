@@ -160,7 +160,7 @@
     "reqCatDetected": "Kat gedetecteerd",
     "reqCatReview": "Mogelijke kat — wordt na plaatsing beoordeeld",
     "reqCatPending": "Foto wordt na plaatsing beoordeeld",
-    "reqNoCat": "Geen kat gedetecteerd",
+    "reqNoCat": "Geen kat herkend — probeer een duidelijkere foto, of plaats hem en een moderator kijkt ernaar",
     "location": "Locatie",
     "locationMissing": "Laatst bekende of thuislocatie",
     "locationMissingHint": "Plaats de pin waar de kat voor het laatst is gezien, of bij jullie thuis.",

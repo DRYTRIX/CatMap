@@ -160,7 +160,7 @@
     "reqCatDetected": "Cat detected",
     "reqCatReview": "Possible cat — will be reviewed after posting",
     "reqCatPending": "Photo will be reviewed after posting",
-    "reqNoCat": "No cat detected",
+    "reqNoCat": "No cat spotted — try a clearer photo, or post it and a moderator will check it",
     "location": "Location",
     "locationMissing": "Last known or home location",
     "locationMissingHint": "Pin where the cat was last seen, or their home if you prefer.",
