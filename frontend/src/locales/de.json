@@ -678,5 +678,11 @@
     "pending": "Jemand glaubt, diese Katze ist dieselbe wie {{name}}.",
     "accept": "Zusammenführen",
     "reject": "Ablehnen"
+  },
+  "missingNearby": {
+    "title": "In der Nähe gesehen, seit sie vermisst wird",
+    "empty": "Seitdem noch keine Sichtungen im Umkreis von 3 km.",
+    "emptyMine": "Noch keine Sichtungen im Umkreis von 3 km. Wir benachrichtigen dich, sobald es eine gibt.",
+    "distance": "{{distance, number(maximumFractionDigits: 1)}} km entfernt"
   }
 }

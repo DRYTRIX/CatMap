@@ -455,6 +455,7 @@ function AppShell() {
           onChanged={() => setRefreshKey((k) => k + 1)}
           onCatSelect={openCat}
           onLoaded={revealOnMap}
+          onSightingSelect={openSighting}
         />
       )}
 

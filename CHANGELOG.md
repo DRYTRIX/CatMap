@@ -6,6 +6,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Missing-cat posts list every sighting within 3 km since the cat went missing ("Spotted nearby since it went missing"), newest first with distances, for owners and helpers (`GET /sightings/{id}/nearby-since`).
 - Missing-cat owners are alerted automatically when someone posts a sighting within 3 km of their active report (last 90 days), in the inbox, by push and by email. No area watch needed. Owners get this specific alert (for their nearest report) instead of the generic "cat near you" one.
 - Moderation upgrades: every audit-log entry can carry a reason and a self-declared moderator name (`reason` query param, `X-Admin-Label` header); cat-profile reports (`POST /cats/{id}/report`) and an admin cat list (`GET /admin/cats`); admin force-merge (`POST /admin/cats/{id}/merge`); bulk hide/unhide/delete (`POST /admin/sightings/bulk`); matching admin UI (migration 0021).
 - Area watches (`POST /watches/areas`, up to 5 per identity): alerts for new cats near a place without needing push, shown in the Watching screen. Optional weekly email digest of new cats in watched areas (`POST /admin/jobs/weekly-digest`, opt-in preference, migration 0020).

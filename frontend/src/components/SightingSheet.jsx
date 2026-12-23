@@ -20,6 +20,7 @@ import {
 import CommentThread from "./CommentThread";
 import SightingPhotos from "./SightingPhotos";
 import MissingCard from "./MissingCard";
+import MissingNearby from "./MissingNearby";
 import ReportSheet from "./ReportSheet";
 import SimilarSheet from "./SimilarSheet";
 // Lazy-loaded: pulls jspdf / html-to-image / qrcode / map compositor out of the
@@ -64,7 +65,14 @@ const MAX_PHOTOS = 6;
  * Props: id, onClose, onChanged (called after edit/delete/gone/auto-hide so the
  * map refreshes).
  */
-export default function SightingSheet({ id, onClose, onChanged, onCatSelect, onLoaded }) {
+export default function SightingSheet({
+  id,
+  onClose,
+  onChanged,
+  onCatSelect,
+  onLoaded,
+  onSightingSelect,
+}) {
   const { t, i18n } = useTranslation();
   // Kept in a ref so the load effect below only re-runs when `id` changes.
   const onLoadedRef = useRef(onLoaded);
@@ -428,8 +436,13 @@ export default function SightingSheet({ id, onClose, onChanged, onCatSelect, onL
 
           {data.description && <p className="card-desc">{data.description}</p>}
 
+          {/* data.id, not id: for one render after switching sightings, `id`
+              is already the next one while `data` is still this one. */}
           {isMissing && (
-            <MissingCard data={data} sightingId={id} mine={mine} isFound={isFound} />
+            <MissingCard data={data} sightingId={data.id} mine={mine} isFound={isFound} />
+          )}
+          {isMissing && !isFound && (
+            <MissingNearby sightingId={data.id} mine={mine} onSelect={onSightingSelect} />
           )}
 
           {data.status === "pending" && (

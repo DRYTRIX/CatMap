@@ -678,5 +678,11 @@
     "pending": "Iemand denkt dat deze kat dezelfde is als {{name}}.",
     "accept": "Samenvoegen",
     "reject": "Afwijzen"
+  },
+  "missingNearby": {
+    "title": "Gezien in de buurt sinds de vermissing",
+    "empty": "Nog geen meldingen binnen 3 km sindsdien.",
+    "emptyMine": "Nog geen meldingen binnen 3 km. We laten het je weten zodra er een is.",
+    "distance": "{{distance, number(maximumFractionDigits: 1)}} km verderop"
   }
 }

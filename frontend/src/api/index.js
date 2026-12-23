@@ -70,6 +70,12 @@ export async function fetchSimilarSightings(id, signal) {
   return handle(res);
 }
 
+/** Sightings near a missing report since the cat went missing (with distance_km). */
+export async function fetchNearbySinceMissing(id, signal) {
+  const res = await fetch(`${API_BASE}/api/sightings/${id}/nearby-since`, { signal });
+  return handle(res);
+}
+
 export async function fetchCatProfile(id, signal) {
   const res = await fetch(`${API_BASE}/api/cats/${id}`, {
     headers: authHeaders(),

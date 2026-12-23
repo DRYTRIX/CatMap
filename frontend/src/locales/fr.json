@@ -678,5 +678,11 @@
     "pending": "Quelqu'un pense que ce chat est le même que {{name}}.",
     "accept": "Fusionner",
     "reject": "Refuser"
+  },
+  "missingNearby": {
+    "title": "Aperçu dans les environs depuis sa disparition",
+    "empty": "Aucune observation à moins de 3 km depuis.",
+    "emptyMine": "Aucune observation à moins de 3 km pour l'instant. Nous vous préviendrons dès qu'il y en aura une.",
+    "distance": "à {{distance, number(maximumFractionDigits: 1)}} km"
   }
 }
