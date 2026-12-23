@@ -771,22 +771,32 @@ a.btn {
 
 /* ---------- Empty hint ---------- */
 .empty-hint {
+  /* Auto-margin centring (not translateX) so long translations wrap at the
+     full map width instead of being squeezed to half of it. */
   position: absolute;
-  left: 50%;
+  left: 72px;
+  right: 72px;
   bottom: 20px;
-  transform: translateX(-50%);
+  width: fit-content;
+  max-width: 460px;
+  margin: 0 auto;
   z-index: 900;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  text-align: center;
   background: var(--ink-900);
   color: #fff;
   padding: 9px 16px;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-lg);
   font-size: 13px;
   box-shadow: var(--sh-2);
   animation: fade-up 0.4s var(--ease) both;
 }
 
 .empty-hint-cta {
-  margin-left: 10px;
   padding: 4px 12px;
   border: 0;
   border-radius: var(--r-pill);
@@ -795,6 +805,41 @@ a.btn {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Active-filter chip (top-left of the map). */
+.filters-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 900;
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--r-pill);
+  background: #b45309; /* amber-700: 5:1 with white text */
+  color: #fff;
+  box-shadow: var(--sh-2);
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  animation: fade-up 0.3s var(--ease) both;
+}
+.filters-chip button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.filters-chip-main {
+  padding: 7px 10px 7px 14px;
+}
+.filters-chip-clear {
+  padding: 7px 12px 7px 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+.filters-chip button:hover {
+  background: rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- Map load error banner ---------- */

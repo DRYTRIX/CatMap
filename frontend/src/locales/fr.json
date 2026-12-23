@@ -68,7 +68,11 @@
     "locateTimeout": "La demande de position a expiré. Réessayez.",
     "locateUnavailable": "Votre position n'est pas disponible pour le moment.",
     "clusterCount_one": "{{count}} chat dans cette zone",
-    "clusterCount_other": "{{count}} chats dans cette zone"
+    "clusterCount_other": "{{count}} chats dans cette zone",
+    "filtersOn_one": "{{count}} filtre actif",
+    "filtersOn_other": "{{count}} filtres actifs",
+    "clearFilters": "Effacer les filtres",
+    "emptyFiltered": "Aucun chat ne correspond à vos filtres ici."
   },
   "connectivity": {
     "offline": "Vous êtes hors ligne — les modifications peuvent ne pas être enregistrées.",

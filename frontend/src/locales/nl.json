@@ -68,7 +68,11 @@
     "locateTimeout": "Locatieverzoek verlopen. Probeer opnieuw.",
     "locateUnavailable": "Je locatie is nu niet beschikbaar.",
     "clusterCount_one": "{{count}} kat in dit gebied",
-    "clusterCount_other": "{{count}} katten in dit gebied"
+    "clusterCount_other": "{{count}} katten in dit gebied",
+    "filtersOn_one": "{{count}} filter actief",
+    "filtersOn_other": "{{count}} filters actief",
+    "clearFilters": "Filters wissen",
+    "emptyFiltered": "Geen katten die hier aan je filters voldoen."
   },
   "connectivity": {
     "offline": "Je bent offline — wijzigingen worden mogelijk niet opgeslagen.",

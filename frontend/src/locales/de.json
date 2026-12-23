@@ -68,7 +68,11 @@
     "locateTimeout": "Zeitüberschreitung bei der Standortabfrage. Bitte erneut versuchen.",
     "locateUnavailable": "Dein Standort ist gerade nicht verfügbar.",
     "clusterCount_one": "{{count}} Katze in diesem Gebiet",
-    "clusterCount_other": "{{count}} Katzen in diesem Gebiet"
+    "clusterCount_other": "{{count}} Katzen in diesem Gebiet",
+    "filtersOn_one": "{{count}} Filter aktiv",
+    "filtersOn_other": "{{count}} Filter aktiv",
+    "clearFilters": "Filter zurücksetzen",
+    "emptyFiltered": "Hier passen keine Katzen zu deinen Filtern."
   },
   "connectivity": {
     "offline": "Du bist offline — Änderungen werden möglicherweise nicht gespeichert.",
