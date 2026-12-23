@@ -77,5 +77,11 @@
     "workbox-precaching": "^7.4.1",
     "workbox-routing": "^7.4.1",
     "workbox-strategies": "^7.4.1"
+  },
+  "overrides": {
+    "css-select@4": {
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.0"
+    }
   }
 }
