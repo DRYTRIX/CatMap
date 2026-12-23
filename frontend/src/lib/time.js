@@ -1,4 +1,19 @@
-const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+// Format in the app's language (i18n mirrors it on <html lang>), not the
+// browser's: a Dutch UI in an English browser must not say "3 hours ago".
+const formatters = new Map();
+function relativeFormat() {
+  const lang = (typeof document !== "undefined" && document.documentElement.lang) || "en";
+  if (!formatters.has(lang)) {
+    let rtf;
+    try {
+      rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+    } catch {
+      rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+    }
+    formatters.set(lang, rtf);
+  }
+  return formatters.get(lang);
+}
 
 const UNITS = [
   ["year", 60 * 60 * 24 * 365],
@@ -15,8 +30,9 @@ export function timeAgo(isoString) {
   if (Number.isNaN(then)) return "";
   const diffSeconds = Math.round((then - Date.now()) / 1000); // negative = past
 
+  const rtf = relativeFormat();
   const abs = Math.abs(diffSeconds);
-  if (abs < 45) return "just now";
+  if (abs < 45) return rtf.format(0, "second"); // "now" / "nu" / "jetzt" / "maintenant"
 
   for (const [unit, secondsInUnit] of UNITS) {
     if (abs >= secondsInUnit) {
@@ -24,5 +40,5 @@ export function timeAgo(isoString) {
       return rtf.format(value, unit);
     }
   }
-  return "just now";
+  return rtf.format(0, "second");
 }

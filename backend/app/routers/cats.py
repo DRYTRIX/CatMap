@@ -491,7 +491,12 @@ def suggest_merge(
                 f"Someone thinks {cat.name or 'your cat'} and "
                 f"{other.name or 'another profile'} are the same cat."
             ),
-            payload={"cat_id": cat.id, "suggestion_id": suggestion_id},
+            payload={
+                "cat_id": cat.id,
+                "suggestion_id": suggestion_id,
+                "cat_name": cat.name,
+                "other_name": other.name,
+            },
             url=f"/?c={cat.id}",
         )
     return _suggestion_out(db, suggestion, ident)

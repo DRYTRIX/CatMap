@@ -103,7 +103,7 @@ export default function OfflineQueueModal({ onClose, onFlushed }) {
                 </p>
                 <p className="comment-meta">
                   {item.kind === "missing" ? t("sighting.missingBadge") : t("common.catSighting")}
-                  {item.queuedAt ? ` · ${new Date(item.queuedAt).toLocaleString()}` : ""}
+                  {item.queuedAt ? ` · ${new Date(item.queuedAt).toLocaleString(document.documentElement.lang || undefined)}` : ""}
                 </p>
 
                 {item.id === activeId && (

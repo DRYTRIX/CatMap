@@ -6,6 +6,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Missing-cat owners are alerted automatically when someone posts a sighting within 3 km of their active report (last 90 days), in the inbox, by push and by email. No area watch needed. Owners get this specific alert (for their nearest report) instead of the generic "cat near you" one.
 - Moderation upgrades: every audit-log entry can carry a reason and a self-declared moderator name (`reason` query param, `X-Admin-Label` header); cat-profile reports (`POST /cats/{id}/report`) and an admin cat list (`GET /admin/cats`); admin force-merge (`POST /admin/cats/{id}/merge`); bulk hide/unhide/delete (`POST /admin/sightings/bulk`); matching admin UI (migration 0021).
 - Area watches (`POST /watches/areas`, up to 5 per identity): alerts for new cats near a place without needing push, shown in the Watching screen. Optional weekly email digest of new cats in watched areas (`POST /admin/jobs/weekly-digest`, opt-in preference, migration 0020).
 - "Same cat?" duplicate handling: suggest that another cat profile is the same cat (`POST /cats/{id}/merge-suggestions`); once both owners approve, sightings, hearts and watches are merged into one profile (migration 0019).
@@ -25,6 +26,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Postgres service in CI; i18n completeness test; Playwright coverage for confirm/report, missing-cat, and share pages.
 
 ### Fixed
+- The notification inbox is shown in the user's language (it showed the server's English text), with plural forms and locale-formatted distances, and each notification now shows when it arrived.
+- Relative times ("3 hours ago") follow the app's language instead of the browser's.
 - The nightly database backup workflow never ran: it used `secrets` in a step `if:`, which GitHub rejects, so the whole file was invalid (and showed as a failed run on every push). The S3 check now happens in the step itself.
 - Closing a sighting opened from a shared link (or pressing back) no longer leaves CatMap: the map is placed underneath the link in history. Shared links also centre the map on the cat instead of the visitor's own location.
 - The add-sighting location picker opens on the area the main map shows instead of a world map, and follows a pin that arrives after it opened.

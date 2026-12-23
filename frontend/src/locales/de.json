@@ -185,7 +185,7 @@
     "postMissing": "Vermisste Katze posten",
     "pendingReview": "Deine Sichtung wird geprüft. Wir schauen bald rein!",
     "success": "Katze zur Karte hinzugefügt! 🐱",
-    "missingSuccess": "Vermisste Katze gepostet — Nachbarn können mithelfen! 🐱",
+    "missingSuccess": "Vermisste Katze gemeldet. Wir benachrichtigen dich hier, sobald jemand im Umkreis von 3 km eine Katze sieht. 🐱",
     "catName": "Name der Katze",
     "catNamePlaceholder": "Whiskers, Luna…",
     "contact": "So erreichst du uns",
@@ -339,7 +339,76 @@
     "title": "Benachrichtigungen",
     "empty": "Noch keine Benachrichtigungen.",
     "loadError": "Benachrichtigungen konnten nicht geladen werden.",
-    "markAllRead": "Alle als gelesen markieren"
+    "markAllRead": "Alle als gelesen markieren",
+    "types": {
+      "sighting_confirmed": {
+        "title": "Jemand hat deine Sichtung bestätigt",
+        "body": "Deine Katzensichtung wurde gerade auf CatMap bestätigt."
+      },
+      "watch_confirmed": {
+        "title": "Beobachtete Katze bestätigt",
+        "body": "Eine Katze, der du folgst, wurde gerade bestätigt."
+      },
+      "private_tip": {
+        "title": "Privater Hinweis zu deiner vermissten Katze",
+        "body": "Jemand hat dir einen privaten Hinweis geschickt."
+      },
+      "comment_posted": {
+        "title": "Neuer Kommentar zu deiner Sichtung",
+        "titleMissing": "Neuer Hinweis zu einer vermissten Katze",
+        "body": "Jemand hat einen Hinweis hinterlassen — öffne CatMap, um ihn zu lesen."
+      },
+      "sighting_approved": {
+        "title": "Deine Sichtung wurde freigegeben",
+        "body": "Sie ist jetzt auf der Karte."
+      },
+      "sighting_hidden": {
+        "title": "Deine Sichtung wurde ausgeblendet",
+        "body": "Ein Moderator hat deinen Beitrag ausgeblendet. Melde dich, falls das ein Fehler war."
+      },
+      "photo_added": {
+        "title": "Neues Foto zu deiner Sichtung",
+        "body_one": "{{count}} neues Foto wurde zu deiner Sichtung hinzugefügt.",
+        "body_other": "{{count}} neue Fotos wurden zu deiner Sichtung hinzugefügt."
+      },
+      "sighting_found": {
+        "title": "Vermisste Katze gefunden",
+        "body": "Gute Nachrichten — die Besitzerin oder der Besitzer hat diese Katze als gefunden markiert."
+      },
+      "sighting_gone": {
+        "title": "Sichtung als weg markiert",
+        "body": "Die Person, die sie gemeldet hat, sagt, dass die Katze nicht mehr da ist."
+      },
+      "comment_hidden": {
+        "title": "Dein Kommentar wurde ausgeblendet",
+        "body": "Es gingen genug Meldungen ein — dein Kommentar ist nicht mehr sichtbar."
+      },
+      "missing_nearby": {
+        "title": "Vermisste Katze in deiner Nähe",
+        "body": "In deiner Nähe wird eine Katze vermisst."
+      },
+      "sighting_nearby": {
+        "title": "Katze in deiner Nähe gesichtet",
+        "body": "Jemand hat in deiner Nähe eine Katze gesehen."
+      },
+      "missing_reminder": {
+        "title": "Noch vermisst?",
+        "body": "Wird deine Katze noch vermisst? Aktualisiere oder schließe den Beitrag.",
+        "bodyNamed": "Wird {{name}} noch vermisst? Aktualisiere oder schließe den Beitrag."
+      },
+      "cat_merge_suggested": {
+        "title": "Dieselbe Katze?",
+        "body": "Jemand glaubt, dass {{name}} und {{other}} dieselbe Katze sind.",
+        "yourCat": "deine Katze",
+        "anotherProfile": "ein anderes Profil"
+      },
+      "missing_match": {
+        "title": "Katze nahe deiner vermissten Katze gesehen",
+        "titleNamed": "Katze gesehen, wo {{name}} verschwunden ist",
+        "body": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es deine Katze sein?",
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es {{name}} sein?"
+      }
+    }
   },
   "settings": {
     "title": "Einstellungen",
