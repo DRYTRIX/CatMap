@@ -807,6 +807,41 @@ a.btn {
   cursor: pointer;
 }
 
+/* Active-filter chip (top-left of the map). */
+.filters-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 900;
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--r-pill);
+  background: #b45309; /* amber-700: 5:1 with white text */
+  color: #fff;
+  box-shadow: var(--sh-2);
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  animation: fade-up 0.3s var(--ease) both;
+}
+.filters-chip button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.filters-chip-main {
+  padding: 7px 10px 7px 14px;
+}
+.filters-chip-clear {
+  padding: 7px 12px 7px 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+.filters-chip button:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
 /* ---------- Map load error banner ---------- */
 /* Persistent (not just a toast) retry affordance for a failed sightings
    fetch, so stale pins aren't the only feedback the user gets. */
@@ -2586,39 +2621,4 @@ input[type="range"] {
 .missing-nearby .sighting-list {
   max-height: 260px;
   overflow-y: auto;
-}
-
-/* Active-filter chip (top-left of the map). */
-.filters-chip {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 900;
-  display: flex;
-  align-items: stretch;
-  border-radius: var(--r-pill);
-  background: #b45309; /* amber-700: 5:1 with white text */
-  color: #fff;
-  box-shadow: var(--sh-2);
-  overflow: hidden;
-  font-size: 13px;
-  font-weight: 700;
-  animation: fade-up 0.3s var(--ease) both;
-}
-.filters-chip button {
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.filters-chip-main {
-  padding: 7px 10px 7px 14px;
-}
-.filters-chip-clear {
-  padding: 7px 12px 7px 8px;
-  border-left: 1px solid rgba(255, 255, 255, 0.35) !important;
-}
-.filters-chip button:hover {
-  background: rgba(0, 0, 0, 0.08);
 }
