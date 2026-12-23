@@ -12,6 +12,7 @@ from ..config import get_settings
 from ..database import get_db
 from ..identity import Identity, require_user, writable_identity
 from ..models import User
+from ..notification_text import request_language
 from ..ratelimit import limiter
 from ..schemas import AuthSessionOut, EmailPrefsOut, MessageOut, UserOut
 
@@ -58,6 +59,17 @@ def _session_out(
     )
 
 
+def _remember_language(db: Session, request: Request, user_id: str) -> None:
+    """Keep the account's email language in step with the app it signs in from."""
+    lang = request_language(request.headers)
+    if lang is None:
+        return
+    user = db.get(User, user_id)
+    if user is not None and user.language != lang:
+        user.language = lang
+        db.commit()
+
+
 @router.post("/signup", response_model=AuthSessionOut, status_code=201)
 @limiter.limit(settings.rate_limit_auth)
 def signup(
@@ -75,6 +87,7 @@ def signup(
         name=name,
         device_token=ident.device_token,
     )
+    _remember_language(db, request, user.id)
     user = _reload_user(db, user.id)
     return _session_out(
         user, session_token, device_claimed=claimed, device_claim_reason=reason
@@ -96,6 +109,7 @@ def login(
         password=password,
         device_token=ident.device_token,
     )
+    _remember_language(db, request, user.id)
     user = _reload_user(db, user.id)
     return _session_out(
         user, session_token, device_claimed=claimed, device_claim_reason=reason
@@ -115,6 +129,7 @@ def login_google(
         id_token_raw=id_token,
         device_token=ident.device_token,
     )
+    _remember_language(db, request, user.id)
     user = _reload_user(db, user.id)
     return _session_out(
         user, session_token, device_claimed=claimed, device_claim_reason=reason

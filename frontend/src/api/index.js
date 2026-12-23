@@ -734,3 +734,27 @@ export async function importHearts({ sightingIds = [], catIds = [] } = {}) {
   return handle(res);
 }
 
+
+// ---- Language for push and email ----
+
+const LANGUAGE_SYNCED_KEY = "catmap_language_synced";
+
+/**
+ * Tell the server which language this device uses, so push and email arrive
+ * in it. Only once per language change, and only for devices that already
+ * have an identity (nothing to update for a first-time visitor).
+ */
+export async function syncLanguagePreference(language) {
+  try {
+    if (!language || !localStorage.getItem("catmap_device_token")) return;
+    if (localStorage.getItem(LANGUAGE_SYNCED_KEY) === language) return;
+    const res = await fetch(`${API_BASE}/api/preferences/language`, {
+      method: "POST",
+      headers: authHeaders(),
+      body: formBody({ language }),
+    });
+    if (res.ok) localStorage.setItem(LANGUAGE_SYNCED_KEY, language);
+  } catch {
+    /* offline or storage unavailable: retried on the next start */
+  }
+}

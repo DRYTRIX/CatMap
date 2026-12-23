@@ -6,6 +6,7 @@ import {
   fetchStats,
   reverseGeocode,
   shortPlace,
+  syncLanguagePreference,
 } from "./api";
 
 describe("api", () => {
@@ -88,5 +89,25 @@ describe("api", () => {
 
     fetch.mockResolvedValue({ ok: false, status: 429, json: async () => ({}) });
     await expect(reverseGeocode(0, 0)).resolves.toBeNull();
+  });
+
+  it("syncLanguagePreference posts once per language, only for known devices", async () => {
+    fetch.mockResolvedValue({ ok: true });
+    await syncLanguagePreference("nl");
+    expect(fetch).not.toHaveBeenCalled(); // first-time visitor: nothing to update
+
+    localStorage.setItem("catmap_device_token", "device-1");
+    document.documentElement.lang = "nl";
+    await syncLanguagePreference("nl");
+    await syncLanguagePreference("nl");
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const [url, init] = fetch.mock.calls[0];
+    expect(url).toContain("/api/preferences/language");
+    expect(init.body.get("language")).toBe("nl");
+    expect(init.headers["X-CatMap-Language"]).toBe("nl");
+
+    await syncLanguagePreference("fr");
+    expect(fetch).toHaveBeenCalledTimes(2);
+    document.documentElement.lang = "en";
   });
 });

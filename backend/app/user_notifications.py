@@ -22,6 +22,7 @@ from .models import (
     UserDevice,
     Watch,
 )
+from .notification_text import render_notification
 from .push import submit_push
 
 logger = logging.getLogger(__name__)
@@ -138,14 +139,46 @@ def _create_notification(
     return note
 
 
-def _dispatch_push(recipient_token: str, title: str, body: str, url: str | None = None) -> None:
+def _localized(
+    ntype: str | None, payload: dict | None, language: str | None, title: str, body: str
+) -> tuple[str, str]:
+    """Title/body in the recipient's language; the stored English otherwise."""
+    if ntype:
+        rendered = render_notification(ntype, payload, language)
+        if rendered is not None:
+            return rendered
+    return title, body
+
+
+def _note_payload(db: Session, notification_id: str | None) -> dict | None:
+    if not notification_id:
+        return None
+    note = db.get(Notification, notification_id)
+    if note is None:
+        return None
+    try:
+        return json.loads(note.payload_json or "{}")
+    except ValueError:
+        return None
+
+
+def _dispatch_push(
+    recipient_token: str,
+    title: str,
+    body: str,
+    url: str | None = None,
+    *,
+    ntype: str | None = None,
+    payload: dict | None = None,
+) -> None:
     db = _session()
     try:
         subs = db.execute(
             select(PushSubscription).where(PushSubscription.device_token == recipient_token)
         ).scalars().all()
         for sub in subs:
-            submit_push(sub, title=title, body=body, url=url)
+            sub_title, sub_body = _localized(ntype, payload, sub.language, title, body)
+            submit_push(sub, title=sub_title, body=sub_body, url=url)
     except Exception:
         logger.exception("push dispatch failed for token prefix=%s", recipient_token[:8])
     finally:
@@ -204,6 +237,7 @@ def _dispatch_email(
     url: str | None,
     sighting_id: str | None,
     notification_id: str | None,
+    payload: dict | None = None,
 ) -> None:
     db = _session()
     try:
@@ -215,14 +249,18 @@ def _dispatch_email(
         ):
             return
         category = EMAIL_CATEGORY.get(ntype, "activity")
+        if payload is None:
+            payload = _note_payload(db, notification_id)
+        email_title, email_body = _localized(ntype, payload, user.language, title, body)
         sent = send_notification_email(
             to=user.email,
             name=user.name,
-            title=title,
-            body=body,
+            title=email_title,
+            body=email_body,
             url=url,
             unsubscribe_token=user.unsubscribe_token,
             category=category,
+            language=user.language,
         )
         if sent and notification_id:
             note = db.get(Notification, notification_id)
@@ -246,7 +284,14 @@ def _dispatch_channels(
     sighting_id: str | None = None,
     notification_id: str | None = None,
 ) -> None:
-    _dispatch_push(recipient_token, title, body, url=url)
+    payload = None
+    if notification_id:
+        db = _session()
+        try:
+            payload = _note_payload(db, notification_id)
+        finally:
+            db.close()
+    _dispatch_push(recipient_token, title, body, url=url, ntype=ntype, payload=payload)
     _dispatch_email(
         recipient_token=recipient_token,
         ntype=ntype,
@@ -255,6 +300,7 @@ def _dispatch_channels(
         url=url,
         sighting_id=sighting_id,
         notification_id=notification_id,
+        payload=payload,
     )
 
 
@@ -669,6 +715,7 @@ def notify_nearby_sighting(
         )
         desc = (description or "").strip()[:120] or default_body
         ntype = "missing_nearby" if kind == "missing" else "sighting_nearby"
+        nearby_payload = {"kind": kind, "description": (description or "").strip()[:120]}
 
         note_ids: list[tuple[str, str]] = []
         notified: set[str] = set()
@@ -695,7 +742,10 @@ def notify_nearby_sighting(
                 )
                 note_ids.append((sub.device_token, note.id))
                 notified.add(sub.device_token)
-                submit_push(sub, title=title, body=desc, url=f"/?s={sighting_id}")
+                push_title, push_body = _localized(
+                    ntype, nearby_payload, sub.language, title, desc
+                )
+                submit_push(sub, title=push_title, body=push_body, url=f"/?s={sighting_id}")
 
         # Area watches: work without a push subscription (inbox + email), and
         # never double-notify a device already alerted through its push area.
@@ -727,7 +777,9 @@ def notify_nearby_sighting(
 
         db.commit()
         for token in area_pushes:
-            _dispatch_push(token, title, desc, url=f"/?s={sighting_id}")
+            _dispatch_push(
+                token, title, desc, url=f"/?s={sighting_id}", ntype=ntype, payload=nearby_payload
+            )
         for token, note_id in note_ids:
             _dispatch_email(
                 recipient_token=token,

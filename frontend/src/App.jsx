@@ -10,7 +10,7 @@ import InstallPrompt from "./components/InstallPrompt";
 import OnboardingHint from "./components/OnboardingHint";
 import IdentityBackupBanner from "./components/IdentityBackupBanner";
 import { ToastProvider, useToast } from "./components/Toast";
-import { fetchUnreadCount } from "./api";
+import { fetchUnreadCount, syncLanguagePreference } from "./api";
 
 // Modals/sheets are only mounted when opened — code-split them so they stay out
 // of the initial bundle.
@@ -57,7 +57,7 @@ const SCREENS = new Set([
 ]);
 
 function AppShell() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const [adding, setAdding] = useState(false);
   const [addAt, setAddAt] = useState(null); // pre-filled pin from the empty-map CTA
@@ -250,6 +250,12 @@ function AppShell() {
     migrateFavoritesToHearts().catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Push and email follow the app language: tell the server whenever it
+  // changes (and once for devices that subscribed before this existed).
+  useEffect(() => {
+    syncLanguagePreference(i18n.resolvedLanguage);
+  }, [i18n.resolvedLanguage]);
 
   // Online/offline feedback.
   useEffect(() => {

@@ -9,6 +9,7 @@ from urllib.parse import quote
 import httpx
 
 from .config import get_settings
+from .notification_text import email_chrome
 
 logger = logging.getLogger(__name__)
 
@@ -78,12 +79,13 @@ def unsubscribe_url(unsubscribe_token: str, category: str | None = None) -> str:
     return base
 
 
-def _wrap_html(body: str, unsub: str | None = None) -> str:
+def _wrap_html(body: str, unsub: str | None = None, language: str | None = None) -> str:
     footer = ""
     if unsub:
         footer = (
             f'<p style="color:#666;font-size:12px;margin-top:24px">'
-            f'<a href="{escape(unsub)}">Unsubscribe</a> from these emails.</p>'
+            f'<a href="{escape(unsub)}">{escape(email_chrome(language, "unsubscribe"))}</a> '
+            f"{escape(email_chrome(language, 'unsubscribeSuffix'))}</p>"
         )
     return (
         '<div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;'
@@ -152,24 +154,30 @@ def send_notification_email(
     url: str | None,
     unsubscribe_token: str,
     category: str,
+    language: str | None = None,
 ) -> bool:
     site = _site_url()
     link = f"{site}{url}" if url and url.startswith("/") else (url or site)
     unsub = unsubscribe_url(unsubscribe_token, category)
-    greeting = f"Hi {name}," if name else "Hi,"
+
+    def chrome(key: str, **params: str) -> str:
+        return email_chrome(language, key, **params)
+
+    greeting = chrome("greeting", name=name) if name else chrome("greetingAnon")
     text = (
         f"{greeting}\n\n"
         f"{title}\n"
         f"{body}\n\n"
-        f"Open: {link}\n\n"
-        f"Unsubscribe: {unsub}\n"
+        f"{chrome('openLabel')}: {link}\n\n"
+        f"{chrome('unsubscribe')}: {unsub}\n"
     )
     html = _wrap_html(
         f"<p>{escape(greeting)}</p>"
         f"<p><strong>{escape(title)}</strong></p>"
         f"<p>{escape(body).replace(chr(10), '<br>')}</p>"
-        f'<p><a href="{escape(link)}">Open in CatMap</a></p>',
+        f'<p><a href="{escape(link)}">{escape(chrome("open"))}</a></p>',
         unsub=unsub,
+        language=language,
     )
     return send_email(
         to=to,

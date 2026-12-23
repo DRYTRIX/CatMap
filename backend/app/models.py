@@ -312,6 +312,8 @@ class PushSubscription(Base):
     alert_lat: Mapped[float | None] = mapped_column(Float, nullable=True)
     alert_lng: Mapped[float | None] = mapped_column(Float, nullable=True)
     alert_radius_km: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # App language of the subscribing device (en/nl/de/fr); NULL = English.
+    language: Mapped[str | None] = mapped_column(String(8), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_now, nullable=False
     )
@@ -430,6 +432,8 @@ class User(Base):
     email_following: Mapped[bool] = mapped_column(default=True, nullable=False)
     email_nearby: Mapped[bool] = mapped_column(default=True, nullable=False)
     email_moderation: Mapped[bool] = mapped_column(default=True, nullable=False)
+    # Language for emails (last app language seen); NULL = English.
+    language: Mapped[str | None] = mapped_column(String(8), nullable=True)
     # Weekly summary of new cats in the user's watched areas. Opt-in.
     email_digest: Mapped[bool] = mapped_column(default=False, nullable=False)
     last_digest_at: Mapped[datetime | None] = mapped_column(
