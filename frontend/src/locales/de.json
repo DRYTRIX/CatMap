@@ -80,7 +80,7 @@
   },
   "watches": {
     "title": "Beobachtet",
-    "empty": "Du beobachtest noch nichts — tippe auf die Glocke bei einer Sichtung oder einem Katzenprofil, um ihr zu folgen.",
+    "empty": "Du beobachtest noch nichts — tippe bei einer Sichtung oder einem Katzenprofil auf „Beobachten“, um ihr zu folgen.",
     "loadError": "Deine beobachteten Einträge konnten nicht geladen werden.",
     "catProfile": "Katzenprofil",
     "areasTitle": "Beobachtete Gebiete",
@@ -103,7 +103,8 @@
     "empty": "Keine benannten Katzenprofile gefunden.",
     "loadError": "Katzenprofile konnten nicht geladen werden.",
     "sightingCount_one": "{{count}} Sichtung",
-    "sightingCount_other": "{{count}} Sichtungen"
+    "sightingCount_other": "{{count}} Sichtungen",
+    "emptyAll": "Noch keine Katzen mit Namen. Dieselbe Katze öfter gesehen? Öffne deine Sichtung, tippe auf „Gleiche Katze wie…“, um sie zu verknüpfen, und gib dem neuen Profil einen Namen."
   },
   "recentFeed": {
     "title": "Neueste Sichtungen",

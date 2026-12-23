@@ -121,7 +121,7 @@ export default function CatDirectoryModal({ onClose, onSelect }) {
       {error && <p className="error">{error}</p>}
 
       {items?.length === 0 && !error && (
-        <div className="sighting-list-empty">{t("catDirectory.empty")}</div>
+        <div className="sighting-list-empty">{t(debouncedQ || nearMe ? "catDirectory.empty" : "catDirectory.emptyAll")}</div>
       )}
 
       {items && items.length > 0 && (

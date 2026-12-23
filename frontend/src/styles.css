@@ -966,6 +966,14 @@ a.btn {
   background: var(--line);
   margin: 0 auto 10px;
 }
+/* The handle means "swipe down to close"; mouse users can't, so hide it. */
+@media (hover: hover) and (pointer: fine) {
+  .sheet-handle {
+    visibility: hidden;
+    height: 0;
+    margin-bottom: 4px;
+  }
+}
 .wizard-head {
   display: flex;
   align-items: center;
