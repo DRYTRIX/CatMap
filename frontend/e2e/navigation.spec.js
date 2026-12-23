@@ -96,3 +96,24 @@ test("Settings -> Report an issue switches screens without growing the back stac
   await page.goBack();
   await expect(page).toHaveURL(/^http:\/\/localhost:\d+\/$/);
 });
+
+test("closing a sighting opened from a shared link stays in the app", async ({ page }) => {
+  // Someone taps a shared link in another app: the sighting is the first page
+  // of this tab. Closing it must land on the map, not leave CatMap.
+  const sighting = sightingFixture();
+  await mockSightingApi(page, sighting);
+  await page.goto("about:blank");
+  await page.goto(`/?s=${sighting.id}`);
+  await dismissOnboarding(page);
+  await expect(page.getByRole("dialog")).toBeVisible();
+
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/^http:\/\/localhost:\d+\/$/);
+  await expect(page.getByRole("button", { name: "Add cat" })).toBeVisible();
+
+  // The shared sighting is still one step forward in history.
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`s=${sighting.id}`));
+  await expect(page.getByRole("dialog")).toBeVisible();
+});

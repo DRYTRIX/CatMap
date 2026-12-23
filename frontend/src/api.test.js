@@ -5,6 +5,7 @@ import {
   fetchSighting,
   fetchStats,
   reverseGeocode,
+  shortPlace,
 } from "./api";
 
 describe("api", () => {
@@ -58,6 +59,27 @@ describe("api", () => {
     expect(url).toContain("nominatim.openstreetmap.org/reverse");
     expect(url).toContain("lat=51.2");
     expect(url).toContain("lon=4.4");
+  });
+
+  it("reverseGeocode prefers a short street, town label in the requested language", async () => {
+    fetch.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        display_name: "12, Sint-Michielsstraat, Papegaai, Gent, Oost-Vlaanderen, 9000, België / Belgique / Belgien",
+        address: { house_number: "12", road: "Sint-Michielsstraat", suburb: "Papegaai", city: "Gent" },
+      }),
+    });
+    await expect(reverseGeocode(51.05, 3.72, undefined, "nl")).resolves.toBe("Sint-Michielsstraat, Gent");
+    expect(fetch.mock.calls[0][0]).toContain("accept-language=nl");
+  });
+
+  it("shortPlace never includes house numbers and falls back to wider areas", () => {
+    expect(shortPlace({ house_number: "4", road: "Main St", town: "Ely" })).toBe("Main St, Ely");
+    expect(shortPlace({ suburb: "Papegaai", city: "Gent" })).toBe("Papegaai, Gent");
+    expect(shortPlace({ village: "Oostkamp" })).toBe("Oostkamp");
+    expect(shortPlace({ state: "Vlaanderen" })).toBe("Vlaanderen");
+    expect(shortPlace({})).toBeNull();
+    expect(shortPlace(undefined)).toBeNull();
   });
 
   it("reverseGeocode returns null on failure instead of throwing", async () => {

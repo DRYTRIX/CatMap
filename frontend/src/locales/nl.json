@@ -25,8 +25,10 @@
     "addCatShort": "Toevoegen",
     "donate": "Doneren",
     "toggleTheme": "Thema wisselen",
-    "inView": "{{count}} in beeld",
-    "worldwide": "{{count}} katten wereldwijd",
+    "inView_one": "{{count, number}} in beeld",
+    "inView_other": "{{count, number}} in beeld",
+    "worldwide_one": "{{count, number}} kat wereldwijd",
+    "worldwide_other": "{{count, number}} katten wereldwijd",
     "pendingUploads": "Wachtende uploads"
   },
   "footer": {
@@ -46,7 +48,8 @@
     "zoomOut": "Uitzoomen",
     "locate": "Naar mijn locatie",
     "filter": "Katten filteren",
-    "filterActive": "Katten filteren ({{count}} actief)",
+    "filterActive_one": "Katten filteren ({{count}} actief)",
+    "filterActive_other": "Katten filteren ({{count}} actief)",
     "listView": "Naar lijstweergave",
     "mapView": "Naar kaartweergave",
     "favorites": "Favorieten",
@@ -64,7 +67,8 @@
     "locateDenied": "Locatietoegang is geblokkeerd. Sta het toe in je browser- of apparaatinstellingen, of kies een plek op de kaart.",
     "locateTimeout": "Locatieverzoek verlopen. Probeer opnieuw.",
     "locateUnavailable": "Je locatie is nu niet beschikbaar.",
-    "clusterCount": "{{count}} katten in dit gebied"
+    "clusterCount_one": "{{count}} kat in dit gebied",
+    "clusterCount_other": "{{count}} katten in dit gebied"
   },
   "connectivity": {
     "offline": "Je bent offline — wijzigingen worden mogelijk niet opgeslagen.",
@@ -582,7 +586,8 @@
     "earTipped": "Oortopje",
     "stray": "Zwerfkat",
     "perDay": "Nieuwe meldingen per dag",
-    "perDayLabel": "{{count}} nieuwe meldingen in de afgelopen {{days}} dagen",
+    "perDayLabel_one": "{{count}} nieuwe melding in de afgelopen {{days}} dagen",
+    "perDayLabel_other": "{{count}} nieuwe meldingen in de afgelopen {{days}} dagen",
     "perDayEmpty": "Geen nieuwe meldingen in de afgelopen {{days}} dagen.",
     "export": "Gegevens exporteren",
     "exportHint": "Download openbare meldingen (zonder persoonlijke gegevens).",

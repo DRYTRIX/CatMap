@@ -61,9 +61,18 @@ function AppShell() {
   const toast = useToast();
   const [adding, setAdding] = useState(false);
   const [addAt, setAddAt] = useState(null); // pre-filled pin from the empty-map CTA
+  // Main map view when the wizard opened: the location picker starts there
+  // (without a pin) instead of on a world map when the photo has no GPS.
+  const [addView, setAddView] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [count, setCount] = useState(null);
   const [mapReady, setMapReady] = useState(false);
+  // Opened on a shared sighting/cat link: show that place, not the user's own.
+  const [openedOnLink] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return /^\/s\/[^/]+\/?$/.test(window.location.pathname) || params.has("s") || params.has("c");
+  });
+  const pendingReveal = useRef(null);
   const [selectedId, setSelectedId] = useState(null);
   const [selectedCatId, setSelectedCatId] = useState(null);
   const [filters, setFilters] = useState(loadFilters);
@@ -227,8 +236,15 @@ function AppShell() {
     }
 
     if (pathMatch || id || catId || screenParam || verify || reset) {
+      // Landing on a deep link (often a shared link opened from another app):
+      // put the plain map underneath it in history, so closing the sheet or
+      // pressing back returns to the map instead of leaving CatMap.
+      const base = new URLSearchParams(params);
+      for (const key of ["s", "c", "screen"]) base.delete(key);
+      const baseQs = base.toString();
       const qs = params.toString();
-      window.history.replaceState({ catmapNav: true }, "", qs ? `/?${qs}` : "/");
+      window.history.replaceState(null, "", baseQs ? `/?${baseQs}` : "/");
+      window.history.pushState({ catmapNav: true }, "", qs ? `/?${qs}` : "/");
     }
 
     migrateFavoritesToHearts().catch(() => {});
@@ -300,8 +316,27 @@ function AppShell() {
     if (mapRef.current) mapRef.current.setView([sighting.lat, sighting.lng], 15);
   }
 
+  // Bring a sighting opened from a shared link (or anywhere off-screen) into
+  // view; lists already centre the map, so this is a no-op for them.
+  function revealOnMap(sighting) {
+    if (sighting?.lat == null || sighting?.lng == null) return;
+    const m = mapRef.current;
+    if (!m) {
+      pendingReveal.current = sighting; // applied once the map is ready
+      return;
+    }
+    if (!m.getBounds().contains([sighting.lat, sighting.lng])) {
+      m.setView([sighting.lat, sighting.lng], Math.max(m.getZoom(), 15));
+    }
+  }
+
   function openAdd() {
     track("add_sighting_start");
+    const m = mapRef.current;
+    if (m) {
+      const c = m.getCenter();
+      setAddView({ lat: c.lat, lng: c.lng, zoom: m.getZoom() });
+    }
     setAdding(true);
   }
 
@@ -318,6 +353,7 @@ function AppShell() {
   function closeAdd() {
     setAdding(false);
     setAddAt(null);
+    setAddView(null);
   }
 
   function locateMe() {
@@ -369,9 +405,15 @@ function AppShell() {
           onCountChange={setCount}
           onSelect={openSighting}
           onAddHere={openAddHere}
+          locateOnStart={!openedOnLink}
           onMapReady={(m) => {
             mapRef.current = m;
             if (m) setMapReady(true);
+            if (m && pendingReveal.current) {
+              const pending = pendingReveal.current;
+              pendingReveal.current = null;
+              revealOnMap(pending);
+            }
           }}
         />
         <MapControls
@@ -402,6 +444,7 @@ function AppShell() {
           onClose={closeAdd}
           onCreated={handleCreated}
           initialLocation={addAt}
+          initialView={addView}
         />
       )}
 
@@ -411,6 +454,7 @@ function AppShell() {
           onClose={closeScreen}
           onChanged={() => setRefreshKey((k) => k + 1)}
           onCatSelect={openCat}
+          onLoaded={revealOnMap}
         />
       )}
 

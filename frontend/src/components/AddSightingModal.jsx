@@ -86,7 +86,12 @@ function PhotoRequirementIcon({ status }) {
   return <FontAwesomeIcon icon={faCircle} className="photo-req-icon" aria-hidden="true" />;
 }
 
-export default function AddSightingModal({ onClose, onCreated, initialLocation = null }) {
+export default function AddSightingModal({
+  onClose,
+  onCreated,
+  initialLocation = null,
+  initialView = null,
+}) {
   const { t } = useTranslation();
   const toast = useToast();
   const submittedRef = useRef(false);
@@ -525,7 +530,7 @@ export default function AddSightingModal({ onClose, onCreated, initialLocation =
                     ? t("addSighting.gpsMobile")
                     : t("addSighting.gpsManual")}
           </p>
-          <LocationPicker value={location} onChange={setLocation} />
+          <LocationPicker value={location} onChange={setLocation} fallbackView={initialView} />
         </div>
       )}
 

@@ -85,3 +85,19 @@ def test_process_upload_applies_exif_orientation():
     main, _thumb, _mime = process_upload(raw, 1600, 320, max_pixels=50_000_000)
     width, height = Image.open(io.BytesIO(main)).size
     assert width < height
+
+
+def test_process_upload_strips_gps_and_all_metadata():
+    # Phone photos carry the GPS position they were taken at (often the
+    # poster's home). Stored photos and thumbnails must not leak it.
+    gps = {1: "N", 2: (_r(51), _r(3), _r(0)), 3: "E", 4: (_r(3), _r(43), _r(0))}
+    raw = _image_bytes(gps_ifd=gps, orientation=1)
+    assert extract_gps(raw) is not None  # sanity: the source does carry GPS
+
+    main, thumb, _mime = process_upload(raw, 1600, 320, max_pixels=50_000_000)
+
+    for stored in (main, thumb):
+        assert extract_gps(stored) is None
+        with Image.open(io.BytesIO(stored)) as img:
+            assert len(img.getexif()) == 0
+            assert "exif" not in img.info

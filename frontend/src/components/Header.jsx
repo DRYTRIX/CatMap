@@ -8,10 +8,6 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faPiggyBank, faSun, faMoon, faBell, faGear } from "@fortawesome/free-solid-svg-icons";
 
-function formatCount(n) {
-  return n.toLocaleString();
-}
-
 /** Solid site header: brand + counts, search, and the Add action. */
 export default function Header({
   count,
@@ -60,11 +56,11 @@ export default function Header({
         <h1 className="brand-name">{t("header.brand")}</h1>
         {globalTotal !== null && (
           <span className="brand-count brand-count-global">
-            {t("header.worldwide", { count: formatCount(globalTotal) })}
+            {t("header.worldwide", { count: globalTotal })}
           </span>
         )}
         {count !== null && (
-          <span className="brand-count">{t("header.inView", { count: formatCount(count) })}</span>
+          <span className="brand-count">{t("header.inView", { count })}</span>
         )}
       </div>
 

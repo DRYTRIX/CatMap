@@ -640,19 +640,36 @@ export async function geocode(query, signal) {
 }
 
 /**
- * Reverse-geocode coordinates to a human-readable place via Nominatim.
+ * Short "street, town" label from a Nominatim address. House numbers are left
+ * out on purpose: sightings are often posted from someone's home.
+ */
+export function shortPlace(address) {
+  if (!address) return null;
+  const street =
+    address.road || address.pedestrian || address.footway || address.path || address.square;
+  const area = address.neighbourhood || address.suburb || address.quarter;
+  const town =
+    address.city || address.town || address.village || address.hamlet || address.municipality;
+  const parts = [street || area, town || address.county || address.state].filter(Boolean);
+  return [...new Set(parts)].join(", ") || null;
+}
+
+/**
+ * Reverse-geocode coordinates to a short, readable place via Nominatim.
  * Best-effort: returns a display string or null (never throws for the caller
  * to have to handle). Respect the usage policy — call on demand only, never in
  * a loop over map dots.
  */
-export async function reverseGeocode(lat, lng, signal) {
+export async function reverseGeocode(lat, lng, signal, language) {
   const params = new URLSearchParams({
     lat: String(lat),
     lon: String(lng),
     format: "jsonv2",
-    zoom: "16",
-    addressdetails: "0",
+    zoom: "17",
+    addressdetails: "1",
   });
+  // Localized names ("Belgium") instead of every official language at once.
+  if (language) params.set("accept-language", language);
   try {
     const res = await fetch(
       `https://nominatim.openstreetmap.org/reverse?${params}`,
@@ -660,7 +677,7 @@ export async function reverseGeocode(lat, lng, signal) {
     );
     if (!res.ok) return null;
     const data = await res.json();
-    return data?.display_name || null;
+    return shortPlace(data?.address) || data?.display_name || null;
   } catch {
     return null;
   }
