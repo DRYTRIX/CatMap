@@ -49,6 +49,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The search fields in Recent sightings, the cat directory and "Same cat?" share the app's input styling and have accessible labels.
 
 ### Changed
+- Smaller first load on the website (about 1,055 KB to 769 KB of JavaScript): the Capacitor geolocation plugin is loaded only inside the native app, and only the visitor's language is downloaded (English stays bundled as the fallback). The first paint is already in the right language.
 - Privacy policy documents contact fields, comments, watches, push/FCM, and Sentry.
 - de / fr / nl locales catch up with English (watches, private tips, onboarding).
 - Mobile apps move to Capacitor 9: Android now needs 8.0+ (minSdk 26) and targets SDK 37 (AGP 9.4, Gradle 9); iOS boots from a SwiftUI app entry point.
