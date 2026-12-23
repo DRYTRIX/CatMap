@@ -15,10 +15,10 @@ test("confirm increments the count and report dialog is available", async ({ pag
 
   const dialog = page.getByRole("dialog").filter({ hasText: "Cat sighting" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(".count")).toHaveText("2");
+  await expect(dialog.locator(".count")).toHaveText("2 confirmations");
 
   await dialog.getByRole("button", { name: /still here/i }).click();
-  await expect(dialog.locator(".count")).toHaveText("3");
+  await expect(dialog.locator(".count")).toHaveText("3 confirmations");
   await expect(dialog.getByRole("button", { name: /confirmed/i })).toBeDisabled();
 
   await dialog.getByRole("button", { name: /^report$/i }).click();

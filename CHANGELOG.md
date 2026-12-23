@@ -30,6 +30,12 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Postgres service in CI; i18n completeness test; Playwright coverage for confirm/report, missing-cat, and share pages.
 
 ### Fixed
+- The "couldn't refresh the map" banner was squeezed into an oval on phones (its Retry button stuck out in Dutch and German); it now uses the full width, is announced to screen readers, and no longer comes with a duplicate red toast that covered the sighting buttons.
+- Opening a shared sighting on a wide screen left the map on the world view, because the cat was technically "in view"; it now zooms to the cat.
+- The confirmation counter next to "Still here? Confirm" was a bare number (including "0"); it now reads "3 confirmations" and is hidden at zero.
+- The phone footer is shorter (no wrapped analytics sentence or dangling "·" separators).
+- Watching uses an eye icon (nav item and Watch buttons), so it is no longer confused with the notifications bell when the bottom bar shows icons only.
+- Accessibility checks now also run in dark mode.
 - The sighting action buttons overflowed on narrow phones, pushing some (such as "Add photos") off-screen; they now wrap onto two rows.
 - Dependabot: `css-what` and `domutils` (pulled in by `@capacitor/assets`) are overridden to patched versions.
 - The notification inbox is shown in the user's language (it showed the server's English text), with plural forms and locale-formatted distances, and each notification now shows when it arrived.

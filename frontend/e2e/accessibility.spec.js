@@ -98,3 +98,51 @@ for (const [screen, label] of SCREENS) {
     expect(results.violations).toEqual([]);
   });
 }
+
+// Dark mode has its own palette: check contrast there too.
+test.describe("dark mode", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("home page has no detectable accessibility violations", async ({ page }) => {
+    await page.goto("/");
+    await dismissOnboarding(page);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByRole("button", { name: "Add cat" })).toBeVisible();
+
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("the sighting detail sheet has no detectable accessibility violations", async ({ page }) => {
+    const sighting = sightingFixture();
+    await mockSightingApi(page, sighting);
+    await page.goto(`/?s=${sighting.id}`);
+    await dismissOnboarding(page);
+    await expect(page.getByRole("dialog")).toBeVisible();
+
+    const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("the add-sighting modal has no detectable accessibility violations", async ({ page }) => {
+    await page.goto("/");
+    await dismissOnboarding(page);
+    await page.getByRole("button", { name: "Add cat" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+
+    const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  for (const screen of ["settings", "recent"]) {
+    test(`the ${screen} screen has no detectable accessibility violations`, async ({ page }) => {
+      await mockEmptyListApis(page);
+      await page.goto(`/?screen=${screen}`);
+      await dismissOnboarding(page);
+      await expect(page.getByRole("dialog")).toBeVisible();
+
+      const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+});

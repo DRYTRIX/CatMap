@@ -30,10 +30,11 @@ export default function Footer() {
           ·
         </span>
         <a href="/privacy.html">{t("footer.privacy")}</a>
-        <span className="site-footer-sep" aria-hidden="true">
+        {/* Hidden on phones: the consent banner and privacy page say the same. */}
+        <span className="site-footer-sep site-footer-wide" aria-hidden="true">
           ·
         </span>
-        <span className="site-footer-privacy">{t("footer.analytics")}</span>
+        <span className="site-footer-privacy site-footer-wide">{t("footer.analytics")}</span>
         <span className="site-footer-sep" aria-hidden="true">
           ·
         </span>

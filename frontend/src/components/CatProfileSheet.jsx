@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MapContainer, Marker, Polyline, TileLayer } from "react-leaflet";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBell, faBellSlash, faHeart as faHeartSolid, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faEye, faEyeSlash, faHeart as faHeartSolid, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import {
   assetUrl,
@@ -237,7 +237,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                 disabled={busy}
                 aria-pressed={watching}
               >
-                <FontAwesomeIcon icon={watching ? faBellSlash : faBell} />{" "}
+                <FontAwesomeIcon icon={watching ? faEyeSlash : faEye} />{" "}
                 {watching ? t("sighting.watching") : t("sighting.watch")}
               </button>
               <button type="button" className="btn btn-ghost" onClick={onReport} disabled={busy}>

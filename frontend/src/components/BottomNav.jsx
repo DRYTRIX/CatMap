@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClockRotateLeft, faHeart, faBell, faCat, faCompass } from "@fortawesome/free-solid-svg-icons";
+import { faClockRotateLeft, faHeart, faEye, faCat, faCompass } from "@fortawesome/free-solid-svg-icons";
 
 /**
  * Persistent bottom navigation for every content-browsing screen — recent
@@ -15,7 +15,7 @@ export default function BottomNav({ onRecent, onFavorites, onWatches, onMyCats, 
   const items = [
     { id: "recent", label: t("map.recent"), icon: faClockRotateLeft, onClick: onRecent },
     { id: "favorites", label: t("map.favorites"), icon: faHeart, onClick: onFavorites },
-    { id: "watches", label: t("watches.title"), icon: faBell, onClick: onWatches },
+    { id: "watches", label: t("watches.title"), icon: faEye, onClick: onWatches },
     { id: "my-cats", label: t("map.myCats"), icon: faCat, onClick: onMyCats },
     { id: "cat-directory", label: t("map.catDirectory"), icon: faCompass, onClick: onCatDirectory },
   ];
