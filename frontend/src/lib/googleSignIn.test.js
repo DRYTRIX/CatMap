@@ -45,3 +45,16 @@ describe("signInWithGoogleNative", () => {
     expect(signInWithGoogle).not.toHaveBeenCalled();
   });
 });
+
+describe("signInWithGoogleWeb", () => {
+  it("renders the button in the app's language, not Google's guess", async () => {
+    const renderButton = vi.fn();
+    window.google = { accounts: { id: { initialize: vi.fn(), renderButton } } };
+    const { signInWithGoogleWeb } = await import("./googleSignIn");
+    const container = document.createElement("div");
+
+    await signInWithGoogleWeb(container, "client-id", () => {}, "fr");
+    expect(renderButton).toHaveBeenCalledWith(container, expect.objectContaining({ locale: "fr" }));
+    delete window.google;
+  });
+});

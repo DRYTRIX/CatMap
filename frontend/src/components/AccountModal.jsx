@@ -86,7 +86,7 @@ export default function AccountModal({
   verifyToken = null,
   resetToken = null,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const {
     user,
@@ -154,11 +154,11 @@ export default function AccountModal({
       } finally {
         setBusy(false);
       }
-    }).catch(() => {});
+    }, i18n.resolvedLanguage).catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [mode, signedIn, signInWithGoogle, t, toast]);
+  }, [mode, signedIn, signInWithGoogle, t, toast, i18n.resolvedLanguage]);
 
   async function handleEmailAuth(e) {
     e.preventDefault();

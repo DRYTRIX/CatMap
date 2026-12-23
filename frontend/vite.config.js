@@ -57,7 +57,9 @@ export default defineConfig(({ mode }) => ({
         },
         injectManifest: {
           globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
-          globIgnores: ["**/ort-*.wasm", "**/models/*.onnx"],
+          // location-button-*: @capacitor/geolocation's native-UI runtime,
+          // loaded only inside the Android/iOS app (which has no service worker).
+          globIgnores: ["**/ort-*.wasm", "**/models/*.onnx", "**/location-button-*.js"],
         },
       }),
   ].filter(Boolean),
