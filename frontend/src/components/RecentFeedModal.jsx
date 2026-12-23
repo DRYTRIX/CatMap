@@ -7,6 +7,7 @@ import { getPosition, locateErrorKey } from "../lib/geolocate";
 import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
 import { useToast } from "./Toast";
+import { sightingTitle } from "../lib/sightingTitle";
 
 const TABS = [
   { id: "all", kind: "", status: "active" },
@@ -126,6 +127,7 @@ export default function RecentFeedModal({ onClose, onSelect }) {
         type="search"
         className="recent-feed-search"
         placeholder={t("recentFeed.searchPlaceholder")}
+        aria-label={t("recentFeed.searchPlaceholder")}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
@@ -189,8 +191,7 @@ export default function RecentFeedModal({ onClose, onSelect }) {
                       {t("sighting.missingBadge")}
                     </span>
                   )}
-                  {d.description ||
-                    (d.kind === "missing" ? t("sighting.titleMissing") : t("common.catSighting"))}
+                  {sightingTitle(d, t)}
                 </p>
                 <p className="sighting-list-meta">
                   🐱 {timeAgo(d.created_at)} ·{" "}

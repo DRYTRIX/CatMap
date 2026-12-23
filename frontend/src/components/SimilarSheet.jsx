@@ -4,6 +4,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { assetUrl } from "../api";
 import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
+import { sightingTitle } from "../lib/sightingTitle";
 
 /** Candidates for "is this the same cat?" — `similar` is null while loading. */
 export default function SimilarSheet({ similar, linking, onClose, onPick }) {
@@ -55,7 +56,7 @@ export default function SimilarSheet({ similar, linking, onClose, onPick }) {
                 loading="lazy"
               />
               <div className="sighting-list-body">
-                <p className="sighting-list-desc">{s.description || t("common.catSighting")}</p>
+                <p className="sighting-list-desc">{sightingTitle(s, t)}</p>
                 <p className="sighting-list-meta">
                   🐱 {timeAgo(s.created_at)} · {t("sighting.linkSameCat")}
                 </p>

@@ -110,7 +110,8 @@ export default function Header({
         {donateURL && (
           <button
             type="button"
-            className="btn btn-primary add-btn"
+            className="btn btn-primary add-btn donate-btn"
+            aria-label={t("header.donate")}
             onClick={() => {
               track("donate_click");
               window.open(donateURL, "_blank", "noopener,noreferrer");
@@ -122,11 +123,19 @@ export default function Header({
             <span className="add-btn-label">{t("header.donate")}</span>
           </button>
         )}
-        <button type="button" className="btn btn-primary add-btn" onClick={onAdd}>
+        <button
+          type="button"
+          className="btn btn-primary add-btn"
+          aria-label={t("header.addCat")}
+          onClick={onAdd}
+        >
           <span className="add-btn-plus" aria-hidden="true">
             <FontAwesomeIcon icon={faPlus} />
           </span>
-          <span className="add-btn-label">{t("header.addCat")}</span>
+          <span className="add-btn-label add-btn-label-full">{t("header.addCat")}</span>
+          <span className="add-btn-label add-btn-label-short" aria-hidden="true">
+            {t("header.addCatShort")}
+          </span>
         </button>
       </div>
     </header>

@@ -22,6 +22,7 @@
   "header": {
     "brand": "CatMap",
     "addCat": "Ajouter un chat",
+    "addCatShort": "Ajouter",
     "donate": "Faire un don",
     "toggleTheme": "Changer de thème",
     "inView": "{{count}} visibles",
@@ -582,6 +583,7 @@
     "stray": "Errants",
     "perDay": "Nouveaux signalements par jour",
     "perDayLabel": "{{count}} nouveaux signalements ces {{days}} derniers jours",
+    "perDayEmpty": "Aucun nouveau signalement ces {{days}} derniers jours.",
     "export": "Exporter les données",
     "exportHint": "Télécharger les signalements publics (sans données personnelles).",
     "exportArea": "Zone",

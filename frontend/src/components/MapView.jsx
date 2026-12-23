@@ -19,6 +19,7 @@ import { catIcon, clusterIcon, serverClusterIcon } from "../lib/markers";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
 import SightingList from "./SightingList";
 import { useToast } from "./Toast";
+import { sightingTitle } from "../lib/sightingTitle";
 
 // Below this zoom the server aggregates into a grid (counts everything, never
 // drops dots); at or above it we fetch exact dots and cluster them client-side.
@@ -232,11 +233,7 @@ export default function MapView({
             iconCreateFunction={clusterIcon}
           >
             {dots.map((d) => {
-              const label =
-                (d.description || "").trim() ||
-                (d.kind === "missing"
-                  ? t("sighting.titleMissing")
-                  : t("common.catSighting"));
+              const label = sightingTitle(d, t);
               return (
                 <Marker
                   key={d.id}

@@ -28,6 +28,7 @@ export default function StatsModal({ onClose, getBounds }) {
   const bbox = (area === "view" && getBounds?.()) || WORLD;
   const series = stats?.sightings_by_day ?? [];
   const max = Math.max(1, ...series.map((p) => p.count));
+  const seriesTotal = series.reduce((sum, p) => sum + p.count, 0);
 
   const tiles = stats
     ? [
@@ -65,29 +66,33 @@ export default function StatsModal({ onClose, getBounds }) {
           </dl>
 
           <h3>{t("stats.perDay")}</h3>
-          <svg
-            className="stat-bars"
-            viewBox={`0 0 ${series.length * 10} 60`}
-            preserveAspectRatio="none"
-            role="img"
-            aria-label={t("stats.perDayLabel", {
-              count: series.reduce((sum, p) => sum + p.count, 0),
-              days: series.length,
-            })}
-          >
-            {series.map((p, i) => (
-              <rect
-                key={p.date}
-                x={i * 10 + 1}
-                width={8}
-                y={60 - (p.count / max) * 58}
-                height={(p.count / max) * 58}
-                rx={1}
-              >
-                <title>{`${p.date}: ${p.count}`}</title>
-              </rect>
-            ))}
-          </svg>
+          {seriesTotal === 0 ? (
+            <p className="stat-bars-empty">{t("stats.perDayEmpty", { days: series.length })}</p>
+          ) : (
+            <svg
+              className="stat-bars"
+              viewBox={`0 0 ${series.length * 10} 60`}
+              preserveAspectRatio="none"
+              role="img"
+              aria-label={t("stats.perDayLabel", {
+                count: seriesTotal,
+                days: series.length,
+              })}
+            >
+              {series.map((p, i) => (
+                <rect
+                  key={p.date}
+                  x={i * 10 + 1}
+                  width={8}
+                  y={60 - (p.count / max) * 58}
+                  height={(p.count / max) * 58}
+                  rx={1}
+                >
+                  <title>{`${p.date}: ${p.count}`}</title>
+                </rect>
+              ))}
+            </svg>
+          )}
         </>
       )}
 
