@@ -112,8 +112,8 @@ def _cat_share_html(cat: Cat, sightings: list[Sighting]) -> str:
     )
 
 
-def _gone_html(app_url: str) -> str:
-    """Landing page for a link whose sighting was removed or hidden.
+def _gone_html(app_url: str, what: str = "cat sighting") -> str:
+    """Landing page for a link whose sighting (or cat) was removed or hidden.
 
     Still a 404 (so crawlers drop it), but people who tap an old shared link
     are sent into the app, which explains in their language that the cat is
@@ -124,12 +124,12 @@ def _gone_html(app_url: str) -> str:
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Sighting not found · CatMap</title>
+  <title>Not found · CatMap</title>
   <meta name="robots" content="noindex" />
   <meta http-equiv="refresh" content="0;url={esc_app}" />
 </head>
 <body>
-  <p>This cat sighting is no longer on CatMap. <a href="{esc_app}">Open the map</a></p>
+  <p>This {html.escape(what)} is no longer on CatMap. <a href="{esc_app}">Open the map</a></p>
 </body>
 </html>"""
 
@@ -154,9 +154,9 @@ def cat_share_page(cat_id: str, db: Session = Depends(get_db)) -> HTMLResponse:
     from .cats import _active_sightings
 
     if not _UUID_RE.match(cat_id):
-        return HTMLResponse(content=_gone_html("/"), status_code=404)
+        return HTMLResponse(content=_gone_html("/", "cat"), status_code=404)
     cat = db.get(Cat, cat_id)
     sightings = _active_sightings(db, cat_id) if cat is not None else []
     if not sightings:
-        return HTMLResponse(content=_gone_html(f"/?c={cat_id}"), status_code=404)
+        return HTMLResponse(content=_gone_html(f"/?c={cat_id}", "cat"), status_code=404)
     return HTMLResponse(content=_cat_share_html(cat, sightings))
