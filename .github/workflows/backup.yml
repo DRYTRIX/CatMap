@@ -43,11 +43,18 @@ jobs:
       # Requires BACKUP_S3_BUCKET, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
       # (and AWS_DEFAULT_REGION / AWS_ENDPOINT_URL for non-AWS providers).
       - name: Upload to S3 (optional)
-        if: steps.dump.outputs.ran == 'true' && secrets.BACKUP_S3_BUCKET != ''
+        # `secrets` can't be used in `if:` (GitHub rejects the whole file and
+        # the schedule never fires), so the bucket check happens in the shell.
+        if: steps.dump.outputs.ran == 'true'
         env:
           BACKUP_S3_BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
           AWS_ENDPOINT_URL: ${{ secrets.AWS_ENDPOINT_URL }}
-        run: aws s3 cp ./backups/ "s3://${BACKUP_S3_BUCKET}/catmap/" --recursive
+        run: |
+          if [ -z "$BACKUP_S3_BUCKET" ]; then
+            echo "BACKUP_S3_BUCKET not set; keeping the workflow artifact only."
+            exit 0
+          fi
+          aws s3 cp ./backups/ "s3://${BACKUP_S3_BUCKET}/catmap/" --recursive
