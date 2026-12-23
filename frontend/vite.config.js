@@ -72,9 +72,9 @@ export default defineConfig(({ mode }) => ({
         target: process.env.VITE_DEV_API_PROXY || "http://localhost:8000",
         changeOrigin: true,
       },
-      // Regex form so this only matches /s/{id} share-link paths, not /src/*
-      // (a plain "/s" prefix would shadow every Vite module request).
-      "^/s/": {
+      // Regex form so this only matches /s/{id} and /c/{id} share-link paths,
+      // not /src/* (a plain "/s" prefix would shadow every Vite module request).
+      "^/[sc]/": {
         target: process.env.VITE_DEV_API_PROXY || "http://localhost:8000",
         changeOrigin: true,
       },

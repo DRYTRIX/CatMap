@@ -320,7 +320,10 @@
     "timelineHint": "Sightings on the timeline map, oldest to newest.",
     "report": "Report profile",
     "reported": "Thanks — a moderator will take a look.",
-    "alreadyReported": "You already reported this profile."
+    "alreadyReported": "You already reported this profile.",
+    "shareTitle": "{{name}} on CatMap",
+    "shareTitleMissing": "{{name}} is missing — can you help?",
+    "shareUnnamed": "This cat"
   },
   "comments": {
     "title": "Comments",

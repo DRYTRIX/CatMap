@@ -6,6 +6,7 @@ import {
   faEye,
   faEyeSlash,
   faFlag,
+  faShare,
   faHeart as faHeartSolid,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
@@ -23,6 +24,9 @@ import { isFavorite, toggleFavorite } from "../lib/hearts";
 import { timeAgo } from "../lib/time";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
 import OsmCredit from "./OsmCredit";
+import { shareLink } from "../lib/share";
+import { track } from "../analytics";
+import { catShareUrl } from "../lib/publicUrl";
 import { catIcon } from "../lib/markers";
 import MergeSuggestions from "./MergeSuggestions";
 import Modal from "./Modal";
@@ -116,6 +120,22 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
     } finally {
       setBusy(false);
     }
+  }
+
+  async function onShare() {
+    const name = data?.name || t("catProfile.shareUnnamed");
+    const missing = data?.sightings?.some((x) => x.kind === "missing" && x.status === "active");
+    const latest = data?.sightings?.[data.sightings.length - 1];
+    const url = catShareUrl(id);
+    const method = await shareLink({
+      title: t(missing ? "catProfile.shareTitleMissing" : "catProfile.shareTitle", { name }),
+      url,
+      photoUrl: latest ? assetUrl(latest.photos?.[0]?.photo_url ?? latest.photo_url) : undefined,
+    });
+    if (!method) return;
+    track("cat_share", { method });
+    if (method === "copied") toast.success(t("sighting.linkCopied"));
+    if (method === "manual") toast.info(url);
   }
 
   async function onToggleWatch() {
@@ -219,6 +239,11 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                   {t("common.save")}
                 </button>
               </div>
+              <div className="sheet-actions">
+                <button type="button" className="btn btn-ghost" onClick={onShare}>
+                  <FontAwesomeIcon icon={faShare} /> {t("sighting.share")}
+                </button>
+              </div>
             </div>
           ) : (
             <div className="sheet-actions">
@@ -241,6 +266,9 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
               >
                 <FontAwesomeIcon icon={watching ? faEyeSlash : faEye} />{" "}
                 {watching ? t("sighting.watching") : t("sighting.watch")}
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={onShare}>
+                <FontAwesomeIcon icon={faShare} /> {t("sighting.share")}
               </button>
               <button type="button" className="btn btn-ghost" onClick={onReport} disabled={busy}>
                 <FontAwesomeIcon icon={faFlag} /> {t("catProfile.report")}

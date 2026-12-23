@@ -27,7 +27,7 @@ import SimilarSheet from "./SimilarSheet";
 // main bundle — they only load when the user opens the poster.
 const PosterModal = lazy(() => import("./PosterModal"));
 import { track } from "../analytics";
-import { shareSighting } from "../lib/share";
+import { shareLink } from "../lib/share";
 import { directionsUrl } from "../lib/directions";
 import { sightingShareUrl } from "../lib/publicUrl";
 import { getConfirmedSet, markConfirmed, markCreated } from "../deviceToken";
@@ -208,31 +208,16 @@ export default function SightingSheet({
     const title = data?.description
       ? t("sighting.shareTitle", { desc: data.description.slice(0, 80) })
       : t("sighting.shareTitleGeneric");
-
-    let file;
-    try {
-      const photoUrl = assetUrl(data?.photos?.[0]?.photo_url ?? data?.photo_url);
-      const res = await fetch(photoUrl);
-      const blob = await res.blob();
-      file = new File([blob], "cat-sighting.jpg", { type: blob.type || "image/jpeg" });
-    } catch {
-      /* share link/title only */
-    }
-
-    try {
-      const method = await shareSighting({ title, url, file });
-      track("sighting_share", { method });
-    } catch (e) {
-      if (e?.name === "AbortError") return;
-      try {
-        await navigator.clipboard.writeText(url);
-        track("sighting_share", { method: "clipboard" });
-        toast.success(t("sighting.linkCopied"));
-      } catch {
-        track("sighting_share", { method: "manual" });
-        toast.info(url);
-      }
-    }
+    const method = await shareLink({
+      title,
+      url,
+      photoUrl: assetUrl(data?.photos?.[0]?.photo_url ?? data?.photo_url),
+      fileName: "cat-sighting.jpg",
+    });
+    if (!method) return;
+    track("sighting_share", { method });
+    if (method === "copied") toast.success(t("sighting.linkCopied"));
+    if (method === "manual") toast.info(url);
   }
 
   async function onToggleFavorite() {

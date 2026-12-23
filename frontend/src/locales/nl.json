@@ -320,7 +320,10 @@
     "unlinkSuccess": "Waarneming ontkoppeld van dit profiel.",
     "report": "Profiel melden",
     "reported": "Bedankt — een moderator kijkt ernaar.",
-    "alreadyReported": "Je hebt dit profiel al gemeld."
+    "alreadyReported": "Je hebt dit profiel al gemeld.",
+    "shareTitle": "{{name}} op CatMap",
+    "shareTitleMissing": "{{name}} is vermist — kun je helpen?",
+    "shareUnnamed": "Deze kat"
   },
   "comments": {
     "title": "Reacties",
