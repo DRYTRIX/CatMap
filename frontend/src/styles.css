@@ -2577,3 +2577,15 @@ input[type="range"] {
   max-height: 260px;
   overflow-y: auto;
 }
+
+/* Location picker: keep the OpenStreetMap credit legible but out of the way. */
+.picker-map .leaflet-control-attribution {
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 0 5px;
+}
+.picker-place {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}

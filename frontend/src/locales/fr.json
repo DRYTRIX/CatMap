@@ -160,7 +160,7 @@
     "reqCatDetected": "Chat détecté",
     "reqCatReview": "Chat possible — sera vérifié après publication",
     "reqCatPending": "La photo sera vérifiée après publication",
-    "reqNoCat": "Aucun chat détecté",
+    "reqNoCat": "Aucun chat repéré — essayez une photo plus nette, ou publiez-la et un modérateur la vérifiera",
     "location": "Emplacement",
     "locationMissing": "Dernière position connue ou domicile",
     "locationMissingHint": "Placez l'épingle là où le chat a été vu pour la dernière fois, ou à son domicile.",

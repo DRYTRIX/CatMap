@@ -160,7 +160,7 @@
     "reqCatDetected": "Katze erkannt",
     "reqCatReview": "Mögliche Katze — wird nach dem Posten geprüft",
     "reqCatPending": "Foto wird nach dem Posten geprüft",
-    "reqNoCat": "Keine Katze erkannt",
+    "reqNoCat": "Keine Katze erkannt — versuche ein deutlicheres Foto oder poste es, ein Moderator prüft es dann",
     "location": "Standort",
     "locationMissing": "Zuletzt bekannter oder Heimatstandort",
     "locationMissingHint": "Setze den Pin, wo die Katze zuletzt gesehen wurde, oder zu Hause.",
