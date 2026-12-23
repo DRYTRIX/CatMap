@@ -94,55 +94,85 @@ def _wrap_html(body: str, unsub: str | None = None, language: str | None = None)
     )
 
 
-def send_verification_email(*, to: str, name: str | None, raw_token: str) -> bool:
-    link = f"{_site_url()}/?verify={quote(raw_token)}"
-    greeting = f"Hi {name}," if name else "Hi,"
-    text = (
-        f"{greeting}\n\n"
-        "Confirm your CatMap email address by opening this link:\n"
-        f"{link}\n\n"
-        "If you did not create an account, you can ignore this message.\n"
+def _greeting(name: str | None, language: str | None) -> str:
+    return (
+        email_chrome(language, "greeting", name=name)
+        if name
+        else email_chrome(language, "greetingAnon")
     )
-    html = _wrap_html(
-        f"<p>{escape(greeting)}</p>"
-        "<p>Confirm your CatMap email address:</p>"
-        f'<p><a href="{escape(link)}">Verify email</a></p>'
-        "<p>If you did not create an account, you can ignore this message.</p>"
-    )
-    return send_email(to=to, subject="Verify your CatMap email", text=text, html=html)
 
 
-def send_password_reset_email(*, to: str, name: str | None, raw_token: str) -> bool:
-    link = f"{_site_url()}/?reset={quote(raw_token)}"
-    greeting = f"Hi {name}," if name else "Hi,"
-    text = (
-        f"{greeting}\n\n"
-        "Reset your CatMap password with this link (expires in 1 hour):\n"
-        f"{link}\n\n"
-        "If you did not request a reset, you can ignore this message.\n"
-    )
-    html = _wrap_html(
-        f"<p>{escape(greeting)}</p>"
-        "<p>Reset your CatMap password (link expires in 1 hour):</p>"
-        f'<p><a href="{escape(link)}">Reset password</a></p>'
-        "<p>If you did not request a reset, you can ignore this message.</p>"
-    )
-    return send_email(to=to, subject="Reset your CatMap password", text=text, html=html)
+def _send_account_email(
+    *,
+    to: str,
+    name: str | None,
+    language: str | None,
+    subject_key: str,
+    lines: list[str],
+    link: tuple[str, str] | None = None,
+    footer_key: str | None = None,
+) -> bool:
+    """Short transactional email: greeting, a few lines, an optional link."""
+
+    def chrome(key: str) -> str:
+        return email_chrome(language, key)
+
+    greeting = _greeting(name, language)
+    paragraphs = [chrome(k) for k in lines]
+    footer = chrome(footer_key) if footer_key else None
+
+    text_parts = [greeting, ""]
+    html = f"<p>{escape(greeting)}</p>"
+    for paragraph in paragraphs:
+        text_parts.append(paragraph)
+        html += f"<p>{escape(paragraph)}</p>"
+    if link:
+        url, label_key = link
+        text_parts.append(url)
+        html += f'<p><a href="{escape(url)}">{escape(chrome(label_key))}</a></p>'
+    if footer:
+        text_parts += ["", footer]
+        html += f"<p>{escape(footer)}</p>"
+    text = "\n".join(text_parts) + "\n"
+    return send_email(to=to, subject=chrome(subject_key), text=text, html=_wrap_html(html))
 
 
-def send_password_changed_email(*, to: str, name: str | None) -> bool:
-    greeting = f"Hi {name}," if name else "Hi,"
-    text = (
-        f"{greeting}\n\n"
-        "Your CatMap password was changed. If this wasn't you, reset it "
-        "immediately from the app and contact support.\n"
+def send_verification_email(
+    *, to: str, name: str | None, raw_token: str, language: str | None = None
+) -> bool:
+    return _send_account_email(
+        to=to,
+        name=name,
+        language=language,
+        subject_key="verifySubject",
+        lines=["verifyIntro"],
+        link=(f"{_site_url()}/?verify={quote(raw_token)}", "verifyAction"),
+        footer_key="verifyIgnore",
     )
-    html = _wrap_html(
-        f"<p>{escape(greeting)}</p>"
-        "<p>Your CatMap password was changed. If this wasn't you, reset it "
-        "immediately from the app and contact support.</p>"
+
+
+def send_password_reset_email(
+    *, to: str, name: str | None, raw_token: str, language: str | None = None
+) -> bool:
+    return _send_account_email(
+        to=to,
+        name=name,
+        language=language,
+        subject_key="resetSubject",
+        lines=["resetIntro"],
+        link=(f"{_site_url()}/?reset={quote(raw_token)}", "resetAction"),
+        footer_key="resetIgnore",
     )
-    return send_email(to=to, subject="Your CatMap password was changed", text=text, html=html)
+
+
+def send_password_changed_email(*, to: str, name: str | None, language: str | None = None) -> bool:
+    return _send_account_email(
+        to=to,
+        name=name,
+        language=language,
+        subject_key="changedSubject",
+        lines=["changedBody"],
+    )
 
 
 def send_notification_email(
@@ -163,7 +193,7 @@ def send_notification_email(
     def chrome(key: str, **params: str) -> str:
         return email_chrome(language, key, **params)
 
-    greeting = chrome("greeting", name=name) if name else chrome("greetingAnon")
+    greeting = _greeting(name, language)
     text = (
         f"{greeting}\n\n"
         f"{title}\n"
