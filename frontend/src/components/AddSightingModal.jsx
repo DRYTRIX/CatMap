@@ -59,8 +59,9 @@ function getPhotoRequirements({ photos, processing }) {
       catKey = "reqCatReview";
       catStatus = "soft";
     } else {
+      // Not a blocker: the server queues it for moderator review.
       catKey = "reqNoCat";
-      catStatus = "failed";
+      catStatus = "soft";
     }
   }
 

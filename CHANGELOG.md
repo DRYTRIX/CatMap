@@ -31,6 +31,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 - Place search finds what you are typing and what is near you: "antw" now suggests Antwerp first when you look at Belgium (it suggested a town in Malaysia). Search uses Photon (komoot), which is built for type-ahead, prefers places near the map centre and uses English, French or German names to match the app. Nominatim's usage policy forbids type-ahead search, so it is now only used for street names of pinned locations. The privacy page lists Photon.
+- Add-a-cat flow: the location step shows the pin as a street name ("Near Kerkstraat, Ghent") instead of raw coordinates, and the small map's credit no longer takes up a line at full text size. A photo where no cat is detected showed a red "✗ No cat detected" although posting still works (it goes to moderator review); it is now an amber hint that says so.
 - The "couldn't refresh the map" banner was squeezed into an oval on phones (its Retry button stuck out in Dutch and German); it now uses the full width, is announced to screen readers, and no longer comes with a duplicate red toast that covered the sighting buttons.
 - Opening a shared sighting on a wide screen left the map on the world view, because the cat was technically "in view"; it now zooms to the cat.
 - The confirmation counter next to "Still here? Confirm" was a bare number (including "0"); it now reads "3 confirmations" and is hidden at zero.
