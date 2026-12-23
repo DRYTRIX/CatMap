@@ -1586,6 +1586,14 @@ input[type="range"] {
   border-color: var(--danger);
 }
 
+/* Credits on the small maps inside sheets. */
+.cat-profile-map .leaflet-control-attribution,
+.tip-map .leaflet-control-attribution {
+  font-size: 9px;
+  line-height: 1.5;
+  padding: 0 4px;
+}
+
 /* ---------- Skeleton ---------- */
 .skeleton {
   background: linear-gradient(

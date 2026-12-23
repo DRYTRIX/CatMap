@@ -11,6 +11,7 @@ import {
 import { getPosition, locateErrorKey } from "../lib/geolocate";
 import { timeAgo } from "../lib/time";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
+import OsmCredit from "./OsmCredit";
 import LocationPicker from "./LocationPicker";
 import { useToast } from "./Toast";
 
@@ -146,10 +147,10 @@ export default function CommentThread({
             center={mapCenter}
             zoom={14}
             zoomControl={false}
-            attributionControl={false}
             style={{ height: 140, width: "100%", borderRadius: 12 }}
           >
             <TileLayer {...OSM_TILE_PROPS} />
+            <OsmCredit />
             {trail.length > 1 && (
               <Polyline positions={trail} pathOptions={{ color: "#c45c26", weight: 2 }} />
             )}

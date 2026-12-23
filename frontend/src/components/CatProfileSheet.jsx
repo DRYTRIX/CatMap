@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MapContainer, Marker, Polyline, TileLayer } from "react-leaflet";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye, faEyeSlash, faHeart as faHeartSolid, faXmark } from "@fortawesome/free-solid-svg-icons";
+import {
+  faEye,
+  faEyeSlash,
+  faFlag,
+  faHeart as faHeartSolid,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import {
   assetUrl,
@@ -16,6 +22,7 @@ import {
 import { isFavorite, toggleFavorite } from "../lib/hearts";
 import { timeAgo } from "../lib/time";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
+import OsmCredit from "./OsmCredit";
 import { catIcon } from "../lib/markers";
 import MergeSuggestions from "./MergeSuggestions";
 import Modal from "./Modal";
@@ -175,26 +182,21 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                 last: timeAgo(data.last_seen_at),
               })}
             </p>
-            {(data.color || data.is_ear_tipped != null || data.is_stray != null) && (
-              <p className="hint">
-                {data.color && <span>{data.color} · </span>}
-                {data.is_ear_tipped != null && (
-                  <span>
-                    {t("catProfile.earTipped", {
-                      value: data.is_ear_tipped ? t("common.yes") : t("common.no"),
-                    })}{" "}
-                    ·{" "}
-                  </span>
-                )}
-                {data.is_stray != null && (
-                  <span>
-                    {t("catProfile.stray", {
-                      value: data.is_stray ? t("common.yes") : t("common.no"),
-                    })}
-                  </span>
-                )}
-              </p>
-            )}
+            {(() => {
+              const traits = [
+                data.color &&
+                  t(`addSighting.colors.${data.color}`, { defaultValue: data.color }),
+                data.is_ear_tipped != null &&
+                  t("catProfile.earTipped", {
+                    value: data.is_ear_tipped ? t("common.yes") : t("common.no"),
+                  }),
+                data.is_stray != null &&
+                  t("catProfile.stray", {
+                    value: data.is_stray ? t("common.yes") : t("common.no"),
+                  }),
+              ].filter(Boolean);
+              return traits.length > 0 && <p className="hint">{traits.join(" · ")}</p>;
+            })()}
           </div>
 
           {data.is_mine ? (
@@ -219,7 +221,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
               </div>
             </div>
           ) : (
-            <div className="row" style={{ gap: 8 }}>
+            <div className="sheet-actions">
               <button
                 type="button"
                 className={`btn btn-ghost ${hearted ? "is-favorite" : ""}`}
@@ -241,7 +243,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                 {watching ? t("sighting.watching") : t("sighting.watch")}
               </button>
               <button type="button" className="btn btn-ghost" onClick={onReport} disabled={busy}>
-                {t("catProfile.report")}
+                <FontAwesomeIcon icon={faFlag} /> {t("catProfile.report")}
               </button>
             </div>
           )}
@@ -259,10 +261,10 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                 center={center}
                 zoom={15}
                 zoomControl={false}
-                attributionControl={false}
                 style={{ height: 140, width: "100%", borderRadius: 12 }}
               >
                 <TileLayer {...OSM_TILE_PROPS} />
+                <OsmCredit />
                 {trail.length > 1 && (
                   <Polyline positions={trail} pathOptions={{ color: "#2a6f6f", weight: 2 }} />
                 )}
