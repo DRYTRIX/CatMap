@@ -25,6 +25,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Postgres service in CI; i18n completeness test; Playwright coverage for confirm/report, missing-cat, and share pages.
 
 ### Fixed
+- The "Continue with Google" button follows the app's language instead of Google's guess from the browser or location.
 - The nightly database backup workflow never ran: it used `secrets` in a step `if:`, which GitHub rejects, so the whole file was invalid (and showed as a failed run on every push). The S3 check now happens in the step itself.
 - Closing a sighting opened from a shared link (or pressing back) no longer leaves CatMap: the map is placed underneath the link in history. Shared links also centre the map on the cat instead of the visitor's own location.
 - The add-sighting location picker opens on the area the main map shows instead of a world map, and follows a pin that arrives after it opened.
