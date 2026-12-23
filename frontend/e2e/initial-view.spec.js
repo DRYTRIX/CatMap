@@ -70,3 +70,39 @@ test("shared location still wins on a first visit", async ({ page, context }) =>
     })
     .toBe(true);
 });
+
+test("a shared link zooms to the cat even when the world view technically contains it", async ({ page }) => {
+  const { mockSightingApi, sightingFixture } = await import("./helpers");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const sighting = sightingFixture();
+  await mockSightingApi(page, sighting);
+  const seen = await trackMapRequests(page, []);
+  await page.goto(`/?s=${sighting.id}`);
+
+  await expect
+    .poll(() =>
+      seen.some(
+        (v) => v.zoom === 99 && near(v.lat, sighting.lat, 0.1) && near(v.lng, sighting.lng, 0.1),
+      ),
+    )
+    .toBe(true);
+});
+
+test("a failed map load shows one banner that fits a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem("catmap_lang", "de"));
+  await page.route("**/api/sightings/clusters?**", (route) => route.fulfill({ status: 503, json: {} }));
+  await page.goto("/");
+  await dismissOnboarding(page);
+
+  const banner = page.locator(".map-error-banner");
+  await expect(banner).toBeVisible();
+  await expect(banner).toHaveAttribute("role", "status");
+  const box = await banner.boundingBox();
+  const btn = await banner.getByRole("button").boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(360);
+  expect(btn.x + btn.width).toBeLessThanOrEqual(box.x + box.width);
+  // The banner is the only error message: no duplicate toast.
+  await expect(page.locator(".toast")).toHaveCount(0);
+});

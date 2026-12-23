@@ -51,8 +51,8 @@ import {
   faImages,
   faFilePdf,
   faLocationDot,
-  faBell,
-  faBellSlash,
+  faEye,
+  faEyeSlash,
   faHeart as faHeartSolid,
 } from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
@@ -505,7 +505,11 @@ export default function SightingSheet({
                       ? t("sighting.confirmMissing")
                       : t("sighting.confirm")}
                 </button>
-                <span className="count">{data.confirmations_count}</span>
+                {data.confirmations_count > 0 && (
+                  <span className="count">
+                    {t("common.confirmations", { count: data.confirmations_count })}
+                  </span>
+                )}
               </div>
               )}
 
@@ -536,7 +540,7 @@ export default function SightingSheet({
                 disabled={busy}
                 aria-pressed={watching}
               >
-                <FontAwesomeIcon icon={watching ? faBellSlash : faBell} />{" "}
+                <FontAwesomeIcon icon={watching ? faEyeSlash : faEye} />{" "}
                 {watching ? t("sighting.watching") : t("sighting.watch")}
               </button>
             )}

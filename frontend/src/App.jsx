@@ -331,7 +331,8 @@ function AppShell() {
       pendingReveal.current = sighting; // applied once the map is ready
       return;
     }
-    if (!m.getBounds().contains([sighting.lat, sighting.lng])) {
+    // Also zoom in from a country/world view: "in bounds" isn't "visible".
+    if (m.getZoom() < 12 || !m.getBounds().contains([sighting.lat, sighting.lng])) {
       m.setView([sighting.lat, sighting.lng], Math.max(m.getZoom(), 15));
     }
   }

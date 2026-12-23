@@ -623,7 +623,19 @@ a.btn {
 
 @media (max-width: 560px) {
   :root {
-    --footer-h: 52px;
+    --footer-h: 46px;
+  }
+  .site-footer {
+    padding-top: 6px;
+    padding-bottom: calc(6px + var(--safe-bottom));
+  }
+  .site-footer-inner {
+    gap: 2px 12px;
+  }
+  /* Two short lines on phones: separators would dangle at line ends. */
+  .site-footer-wide,
+  .site-footer-sep {
+    display: none;
   }
 }
 
@@ -789,22 +801,27 @@ a.btn {
 /* Persistent (not just a toast) retry affordance for a failed sightings
    fetch, so stale pins aren't the only feedback the user gets. */
 .map-error-banner {
+  /* Centred with auto margins (not translateX) so it can use the full width
+     on phones and long translations wrap instead of squeezing. */
   position: absolute;
-  left: 50%;
+  left: 12px;
+  right: 12px;
   top: 12px;
-  transform: translateX(-50%);
+  width: fit-content;
+  max-width: 520px;
+  margin: 0 auto;
   z-index: 900;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   background: var(--ink-900);
   color: #fff;
-  padding: 8px 10px 8px 16px;
-  border-radius: var(--r-pill);
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--r-lg);
   font-size: 13px;
+  line-height: 1.35;
   box-shadow: var(--sh-2);
   animation: fade-up 0.4s var(--ease) both;
-  max-width: calc(100vw - 32px);
 }
 .map-error-banner .btn {
   flex-shrink: 0;
@@ -1366,19 +1383,26 @@ input[type="range"] {
 }
 .confirm-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 6px 10px;
   margin-top: 12px;
 }
 .btn-confirm {
   padding: 9px 12px;
   font-size: 14px;
+  white-space: nowrap;
 }
 .count {
   font-size: 16px;
   font-weight: 800;
   color: var(--amber-600);
   display: inline-block;
+}
+.confirm-row .count {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .count-bump {
   animation: bump 0.4s var(--ease);

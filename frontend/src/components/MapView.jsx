@@ -84,7 +84,6 @@ export default function MapView({
   const viewRef = useRef(null); // { bbox, zoom }
   const abortRef = useRef(null);
   const mapRef = useRef(null);
-  const loadErrorShownRef = useRef(false);
   // Returning visitors reopen where they left off; first-timers get located,
   // or failing that, shown where most cats are (see busiestBounds).
   const [savedView] = useState(() => (locateOnStart ? loadSavedView() : null));
@@ -122,19 +121,13 @@ export default function MapView({
         }
         setLoadedOnce(true);
         setLoadError(false);
-        loadErrorShownRef.current = false;
       } catch (err) {
         // Ignore aborts; keep existing markers on transient errors.
-        if (err.name !== "AbortError") {
-          setLoadError(true);
-          if (!loadErrorShownRef.current) {
-            loadErrorShownRef.current = true;
-            toast.error(t("map.fetchError"));
-          }
-        }
+        // The banner (role="status") reports it; no duplicate toast.
+        if (err.name !== "AbortError") setLoadError(true);
       }
     },
-    [filters, viewMode, onCountChange, toast, t]
+    [filters, viewMode, onCountChange]
   );
 
   async function loadMore() {
@@ -274,7 +267,7 @@ export default function MapView({
       </MapContainer>
 
       {loadError && (
-        <div className="map-error-banner">
+        <div className="map-error-banner" role="status">
           <span>{t("map.fetchError")}</span>
           <button type="button" className="btn btn-ghost btn-sm" onClick={retryLoad}>
             {t("map.retryLoad")}
