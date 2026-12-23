@@ -75,5 +75,7 @@ def test_cat_share_page_unknown_cat_opens_the_app(client):
     res = client.get(f"/c/{missing}")
     assert res.status_code == 404
     assert res.headers["content-type"].startswith("text/html")
+    assert "This cat is no longer on CatMap" in res.text
+    assert "sighting" not in res.text.lower()
     assert f"/?c={missing}" in res.text
     assert client.get("/c/nope").status_code == 404
