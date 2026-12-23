@@ -144,11 +144,21 @@ hearts, and inbox sync across devices.
 2. Set `GOOGLE_CLIENT_IDS` on the backend to the comma-separated list of all
    client IDs.
 3. Set `VITE_GOOGLE_CLIENT_ID` on the frontend to the **web** client ID.
-4. Android: add the signing SHA-1 fingerprint to the Android OAuth client and
-   keep `google-services.json` in place.
-5. iOS: add the reversed client ID URL scheme to the iOS app / Info.plist.
-6. Native apps use `@capacitor-firebase/authentication` when installed
-   (`npm i @capacitor-firebase/authentication` then `npx cap sync`). The
-   plugin returns a Google ID token that is posted to `/api/auth/google`.
-   Email/password remains available so App Store guideline 4.8 is satisfied
+4. Native apps sign in through `@capacitor-firebase/authentication`, configured
+   in `capacitor.config.json` with `providers: ["google.com"]` and
+   `skipNativeAuth: true`. The plugin only fetches a Google ID token, which is
+   posted to `/api/auth/google`; no Firebase session is created.
+5. Firebase console → Authentication → Sign-in method: enable **Google**. This
+   adds the OAuth clients to the Firebase config files, then re-download both.
+6. Android: add the SHA-1 and SHA-256 fingerprints of the upload key **and** of
+   the Play app-signing key to the Firebase Android app, then update
+   `google-services.json` (and the `ANDROID_GOOGLE_SERVICES_JSON` secret). It
+   must contain a web OAuth client (`client_type: 3`): Android tokens are
+   issued for that web client ID, so it must be in `GOOGLE_CLIENT_IDS`.
+   Without `google-services.json` the app crashes on launch.
+7. iOS: `GoogleService-Info.plist` must contain `CLIENT_ID` and
+   `REVERSED_CLIENT_ID`; iOS tokens are issued for that `CLIENT_ID`. The
+   release workflow registers `REVERSED_CLIENT_ID` as a URL scheme in
+   Info.plist; for local Xcode builds, add it under URL Types yourself.
+8. Email/password remains available so App Store guideline 4.8 is satisfied
    without Sign in with Apple.

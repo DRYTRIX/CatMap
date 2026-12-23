@@ -46,31 +46,39 @@ export async function signInWithGoogleWeb(container, clientId, onCredential) {
   });
 }
 
+/** Thrown when the user dismisses the native Google account picker. */
+export class GoogleSignInCancelled extends Error {
+  constructor() {
+    super("Google sign-in was cancelled.");
+    this.name = "GoogleSignInCancelled";
+  }
+}
+
+// Android (Credential Manager: "activity is cancelled by the user") and iOS
+// (GoogleSignIn: "The user canceled the sign-in flow") share no error code.
+const CANCEL_PATTERN = /cancel/i;
+
 /**
- * Native Google sign-in via Capacitor Firebase Authentication when available.
- * Returns an ID token string suitable for POST /api/auth/google.
+ * Native Google sign-in via Capacitor Firebase Authentication.
+ * Returns the Google ID token for POST /api/auth/google. The plugin runs with
+ * `skipNativeAuth`, so no Firebase session is created; the backend verifies the
+ * Google token itself.
  */
 export async function signInWithGoogleNative() {
   if (!isNativePlatform()) {
     throw new Error("Native Google sign-in is only available in the app.");
   }
+  const { FirebaseAuthentication } = await import("@capacitor-firebase/authentication");
+  let result;
   try {
-    const { FirebaseAuthentication } = await import(
-      "@capacitor-firebase/authentication"
-    );
-    const result = await FirebaseAuthentication.signInWithGoogle();
-    const token =
-      result?.credential?.idToken ||
-      result?.user?.idToken ||
-      (await FirebaseAuthentication.getIdToken())?.token;
-    if (!token) throw new Error("No ID token from Google sign-in.");
-    return token;
+    result = await FirebaseAuthentication.signInWithGoogle();
   } catch (err) {
-    if (err?.message?.includes("Cannot find module") || err?.code === "MODULE_NOT_FOUND") {
-      throw new Error(
-        "Google sign-in plugin is not installed. Use email/password or update the app."
-      );
+    if (CANCEL_PATTERN.test(`${err?.code ?? ""} ${err?.message ?? ""}`)) {
+      throw new GoogleSignInCancelled();
     }
     throw err;
   }
+  const token = result?.credential?.idToken;
+  if (!token) throw new Error("No ID token from Google sign-in.");
+  return token;
 }

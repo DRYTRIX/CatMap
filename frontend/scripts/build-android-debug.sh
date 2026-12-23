@@ -12,6 +12,12 @@ fi
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
+if [ ! -f "$ANDROID_DIR/app/google-services.json" ]; then
+  echo "Missing android/app/google-services.json: the Firebase auth plugin needs it at" >&2
+  echo "startup and the app would crash on launch. Download it from the Firebase console." >&2
+  exit 1
+fi
+
 bash "$ROOT/scripts/build-mobile.sh"
 
 cd "$ANDROID_DIR"

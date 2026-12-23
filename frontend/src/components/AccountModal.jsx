@@ -12,7 +12,11 @@ import {
 } from "../api";
 import { useAuth } from "../context/AuthContext";
 import { isNativePlatform } from "../lib/platform";
-import { signInWithGoogleNative, signInWithGoogleWeb } from "../lib/googleSignIn";
+import {
+  GoogleSignInCancelled,
+  signInWithGoogleNative,
+  signInWithGoogleWeb,
+} from "../lib/googleSignIn";
 import Modal from "./Modal";
 import ConfirmDialog from "./ConfirmDialog";
 import { useToast } from "./Toast";
@@ -183,7 +187,9 @@ export default function AccountModal({
       toast.success(t("account.signedIn"));
       setMode("account");
     } catch (err) {
-      toast.error(err.message || t("account.googleFailed"));
+      if (!(err instanceof GoogleSignInCancelled)) {
+        toast.error(err.message || t("account.googleFailed"));
+      }
     } finally {
       setBusy(false);
     }
