@@ -68,7 +68,11 @@
     "addFirstHere": "Add one here",
     "locateDenied": "Location access is blocked. Allow it in your browser or device settings, or pick a spot on the map.",
     "locateTimeout": "Location request timed out. Try again.",
-    "locateUnavailable": "Your location isn't available right now."
+    "locateUnavailable": "Your location isn't available right now.",
+    "filtersOn_one": "{{count}} filter on",
+    "filtersOn_other": "{{count}} filters on",
+    "clearFilters": "Clear filters",
+    "emptyFiltered": "No cats match your filters here."
   },
   "connectivity": {
     "offline": "You're offline — changes may not save.",

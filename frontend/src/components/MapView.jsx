@@ -74,6 +74,8 @@ export default function MapView({
   onCountChange,
   onSelect,
   onAddHere,
+  filtersActive = false,
+  onClearFilters,
   locateOnStart = true,
 }) {
   const [dots, setDots] = useState([]);
@@ -287,8 +289,12 @@ export default function MapView({
       ) : (
         isEmpty && (
           <div className="empty-hint">
-            {t("map.emptyArea")}
-            {onAddHere && (
+            {filtersActive ? t("map.emptyFiltered") : t("map.emptyArea")}
+            {filtersActive && onClearFilters ? (
+              <button type="button" className="empty-hint-cta" onClick={onClearFilters}>
+                {t("map.clearFilters")}
+              </button>
+            ) : onAddHere && (
               <button type="button" className="empty-hint-cta" onClick={onAddHere}>
                 {t("map.addFirstHere")}
               </button>

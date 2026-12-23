@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import LoadingFallback from "./components/LoadingFallback";
 import BottomNav from "./components/BottomNav";
 import MapControls from "./components/MapControls";
+import ActiveFiltersChip from "./components/ActiveFiltersChip";
 import InstallPrompt from "./components/InstallPrompt";
 import OnboardingHint from "./components/OnboardingHint";
 import IdentityBackupBanner from "./components/IdentityBackupBanner";
@@ -34,7 +35,7 @@ import { flushQueue, pendingCount } from "./lib/offlineQueue";
 import { getPosition, locateErrorKey } from "./lib/geolocate";
 import { initNativeApp } from "./lib/nativeInit";
 import { track } from "./analytics";
-import { countActiveFilters, loadFilters, saveFilters } from "./lib/filters";
+import { countActiveFilters, DEFAULT_FILTERS, loadFilters, saveFilters } from "./lib/filters";
 import { AuthProvider } from "./context/AuthContext";
 import { migrateFavoritesToHearts } from "./lib/hearts";
 
@@ -412,6 +413,8 @@ function AppShell() {
           onCountChange={setCount}
           onSelect={openSighting}
           onAddHere={openAddHere}
+          filtersActive={countActiveFilters(filters) > 0}
+          onClearFilters={() => applyFilters({ ...DEFAULT_FILTERS })}
           locateOnStart={!openedOnLink}
           onMapReady={(m) => {
             mapRef.current = m;
@@ -422,6 +425,11 @@ function AppShell() {
               revealOnMap(pending);
             }
           }}
+        />
+        <ActiveFiltersChip
+          count={countActiveFilters(filters)}
+          onOpen={() => openScreen("filter")}
+          onClear={() => applyFilters({ ...DEFAULT_FILTERS })}
         />
         <MapControls
           map={map}
