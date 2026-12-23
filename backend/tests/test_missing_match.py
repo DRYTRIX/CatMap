@@ -80,3 +80,26 @@ def test_new_missing_report_does_not_trigger_owner_alerts(client):
     _missing(client)
     _missing(client, token="other-owner-01", lat=40.001)
     assert [n["type"] for n in _notes(client, OWNER)] == []
+
+
+def test_nearby_since_lists_sightings_after_the_cat_went_missing(client):
+    before = create_sighting(client, "early-spotter", lat=40.001, lng=-3.0).json()["id"]
+    session = db.SessionLocal()
+    session.get(Sighting, before).created_at = datetime.now(UTC) - timedelta(days=2)
+    session.commit()
+    session.close()
+
+    missing_id = _missing(client)
+    near = create_sighting(client, "spotter-0005", lat=40.009, lng=-3.0).json()["id"]
+    nearer = create_sighting(client, "spotter-0006", lat=40.002, lng=-3.0).json()["id"]
+    create_sighting(client, "spotter-0007", lat=40.2, lng=-3.0)  # ~22 km: out
+    _missing(client, token="other-owner-02", lat=40.001)  # another missing post: out
+
+    res = client.get(f"/api/sightings/{missing_id}/nearby-since")
+    assert res.status_code == 200
+    body = res.json()
+    assert [d["id"] for d in body] == [nearer, near]  # newest first, before excluded
+    assert body[0]["distance_km"] == 0.2 and body[1]["distance_km"] == 1.0
+
+    plain = client.get(f"/api/sightings/{near}/nearby-since")
+    assert plain.status_code == 404  # only for missing reports

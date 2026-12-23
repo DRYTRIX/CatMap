@@ -18,6 +18,12 @@ class SightingDot(BaseModel):
     hearts_count: int = 0
 
 
+class NearbyDot(SightingDot):
+    """A sighting with its distance from a reference point (e.g. a missing report)."""
+
+    distance_km: float
+
+
 class PhotoOut(BaseModel):
     """A single photo attached to a sighting."""
 

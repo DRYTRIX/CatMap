@@ -678,5 +678,11 @@
     "pending": "Someone thinks this cat is the same as {{name}}.",
     "accept": "Merge",
     "reject": "Decline"
+  },
+  "missingNearby": {
+    "title": "Spotted nearby since it went missing",
+    "empty": "No sightings within 3 km since then yet.",
+    "emptyMine": "No sightings within 3 km yet. We'll alert you as soon as there is one.",
+    "distance": "{{distance, number(maximumFractionDigits: 1)}} km away"
   }
 }

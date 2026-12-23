@@ -1,3 +1,4 @@
+import math
 from datetime import UTC, datetime, timedelta
 
 from fastapi import (
@@ -30,6 +31,7 @@ from ..ratelimit import limiter
 from ..schemas import (
     ConfirmResult,
     CreateSightingResult,
+    NearbyDot,
     PhotoOut,
     PrivateMessageResult,
     ReportResult,
@@ -868,6 +870,75 @@ def similar_sightings(
         )
         for r in rows
     ]
+
+
+NEARBY_SINCE_LIMIT = 30
+
+
+@router.get("/{sighting_id}/nearby-since", response_model=list[NearbyDot])
+def nearby_since_missing(
+    sighting_id: str,
+    db: Session = Depends(get_db),
+    _: None = Depends(no_cache),
+) -> list[NearbyDot]:
+    """Sightings near a missing report since the cat went missing, newest first.
+
+    Same radius as the owner alerts, so the list is everything those alerts
+    covered plus whatever was already posted before the report.
+    """
+    from ..user_notifications import MISSING_MATCH_RADIUS_KM, _haversine_km
+
+    missing = db.get(Sighting, sighting_id)
+    if missing is None or missing.kind != "missing" or missing.status not in ("active", "found"):
+        raise HTTPException(status_code=404, detail="Sighting not found.")
+
+    dlat = MISSING_MATCH_RADIUS_KM / 111.0
+    dlng = dlat / max(math.cos(math.radians(missing.lat)), 0.01)
+    rows = db.execute(
+        select(
+            Sighting.id,
+            Sighting.lat,
+            Sighting.lng,
+            Sighting.confirmations_count,
+            Sighting.description,
+            Sighting.created_at,
+            Sighting.last_seen_at,
+            Sighting.kind,
+            Sighting.hearts_count,
+        )
+        .where(
+            Sighting.kind == "sighting",
+            Sighting.status == "active",
+            Sighting.created_at >= missing.created_at,
+            Sighting.lat.between(missing.lat - dlat, missing.lat + dlat),
+            Sighting.lng.between(missing.lng - dlng, missing.lng + dlng),
+        )
+        .order_by(Sighting.created_at.desc())
+    ).all()
+
+    out: list[NearbyDot] = []
+    for r in rows:
+        dist = _haversine_km(missing.lat, missing.lng, r.lat, r.lng)
+        if dist > MISSING_MATCH_RADIUS_KM:
+            continue
+        out.append(
+            NearbyDot(
+                id=r.id,
+                lat=r.lat,
+                lng=r.lng,
+                confirmations_count=r.confirmations_count,
+                description=r.description,
+                created_at=r.created_at,
+                thumbnail_url=_thumb_url(r.id),
+                stale=_is_stale(r.last_seen_at or r.created_at),
+                kind=r.kind,
+                hearts_count=int(r.hearts_count or 0),
+                distance_km=round(dist, 1),
+            )
+        )
+        if len(out) >= NEARBY_SINCE_LIMIT:
+            break
+    return out
 
 
 @router.get("/{sighting_id}", response_model=SightingDetail)
