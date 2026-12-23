@@ -21,6 +21,21 @@ def test_share_page_missing(client):
     assert client.get("/s/not-a-uuid").status_code == 404
 
 
+def test_share_page_missing_is_html_that_opens_the_app(client):
+    """An old shared link to a removed cat must not show people raw JSON."""
+    missing = "00000000-0000-4000-8000-000000000000"
+    res = client.get(f"/s/{missing}")
+    assert res.status_code == 404
+    assert res.headers["content-type"].startswith("text/html")
+    assert 'name="robots" content="noindex"' in res.text
+    assert f'url=/?s={missing}"' in res.text
+    assert "og:image" not in res.text
+
+    bad = client.get("/s/not-a-uuid")
+    assert bad.headers["content-type"].startswith("text/html")
+    assert 'url=/"' in bad.text
+
+
 def test_share_page_hidden(client):
     res = create_sighting(client, "device-aaaa")
     sighting_id = res.json()["id"]
