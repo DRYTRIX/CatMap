@@ -630,19 +630,46 @@ export async function unsubscribePush(subscription) {
  * Geocode a place name via OpenStreetMap Nominatim. Returns up to 5 results.
  * Respect the usage policy: debounce callers and pass an AbortSignaL.
  */
-export async function geocode(query, signal) {
-  const params = new URLSearchParams({
-    q: query,
-    format: "json",
-    addressdetails: "0",
-    limit: "5",
-  });
-  const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+// Photon (komoot) is built for type-ahead: prefix matches ("antw" -> Antwerp),
+// bias towards the area on screen, and localized names. Nominatim's usage
+// policy forbids client-side autocomplete, so it is only used for reverse lookups.
+const PHOTON_LANGS = new Set(["en", "de", "fr"]);
+
+/** Photon GeoJSON feature -> the { place_id, display_name, lat, lon, boundingbox } shape the UI uses. */
+export function photonToPlace(feature) {
+  const p = feature.properties || {};
+  const [lon, lat] = feature.geometry.coordinates;
+  const name = p.name || p.street || p.city || p.country || "";
+  const context = [p.street && p.name ? p.street : null, p.city, p.county, p.state, p.country]
+    .filter((v, i, all) => v && v !== name && all.indexOf(v) === i);
+  // Photon extent is [west, north, east, south]; Nominatim order is [south, north, west, east].
+  const ext = p.extent;
+  return {
+    place_id: `${p.osm_type || ""}${p.osm_id ?? `${lat},${lon}`}`,
+    display_name: [name, ...context].join(", "),
+    lat,
+    lon,
+    boundingbox: ext ? [ext[3], ext[1], ext[0], ext[2]] : undefined,
+  };
+}
+
+export async function geocode(query, signal, { lat, lng, lang } = {}) {
+  const params = new URLSearchParams({ q: query, limit: "5" });
+  if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    params.set("lat", lat.toFixed(4));
+    params.set("lon", lng.toFixed(4));
+  }
+  if (PHOTON_LANGS.has(lang)) params.set("lang", lang);
+  const res = await fetch(`https://photon.komoot.io/api/?${params}`, {
     signal,
     headers: { Accept: "application/json" },
   });
   if (!res.ok) throw new Error("Search failed");
-  return res.json();
+  const data = await res.json();
+  const seen = new Set();
+  return (data.features || [])
+    .map(photonToPlace)
+    .filter((r) => (seen.has(r.display_name) ? false : seen.add(r.display_name)));
 }
 
 /**
