@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "./styles.css";
-import "./i18n";
+import { i18nReady } from "./i18n";
 import App from "./App";
 // Admin console is only reachable at /admin — keep its large bundle out of the
 // initial download for regular users.
@@ -21,7 +21,9 @@ initSentry();
 
 const isAdmin = window.location.pathname.replace(/\/+$/, "") === "/admin";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+// Render once a non-English language has loaded (one small, cached chunk) so
+// the first paint isn't English flashing into Dutch/French/German.
+i18nReady.finally(() => ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ErrorBoundary>
       {isAdmin ? (
@@ -35,4 +37,4 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       )}
     </ErrorBoundary>
   </React.StrictMode>
-);
+));

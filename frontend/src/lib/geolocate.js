@@ -1,4 +1,3 @@
-import { Geolocation } from "@capacitor/geolocation";
 import { isNativePlatform } from "./platform";
 
 /**
@@ -18,6 +17,9 @@ export async function getPosition({
   maximumAge = 60000,
 } = {}) {
   if (isNativePlatform()) {
+    // Loaded on demand: the plugin ships a large native-UI runtime that the
+    // website never uses (the web path below is plain navigator.geolocation).
+    const { Geolocation } = await import("@capacitor/geolocation");
     const permission = await Geolocation.checkPermissions();
     if (permission.location === "denied") {
       const requested = await Geolocation.requestPermissions();
