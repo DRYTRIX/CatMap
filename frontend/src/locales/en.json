@@ -185,7 +185,7 @@
     "postMissing": "Post missing cat",
     "pendingReview": "Your sighting is under review. We'll check it shortly!",
     "success": "Cat added to the map! 🐱",
-    "missingSuccess": "Missing cat posted — neighbors can help look! 🐱",
+    "missingSuccess": "Missing cat posted. We'll alert you here when someone spots a cat within 3 km. 🐱",
     "catName": "Cat's name",
     "catNamePlaceholder": "Whiskers, Luna…",
     "contact": "How to reach you",
@@ -339,7 +339,76 @@
     "title": "Notifications",
     "empty": "No notifications yet.",
     "loadError": "Couldn't load notifications.",
-    "markAllRead": "Mark all as read"
+    "markAllRead": "Mark all as read",
+    "types": {
+      "sighting_confirmed": {
+        "title": "Someone confirmed your sighting",
+        "body": "Your cat sighting was just confirmed on CatMap."
+      },
+      "watch_confirmed": {
+        "title": "Watched cat confirmed",
+        "body": "A cat you're watching was just confirmed."
+      },
+      "private_tip": {
+        "title": "Private tip about your missing cat",
+        "body": "Someone sent you a private tip."
+      },
+      "comment_posted": {
+        "title": "New comment on your sighting",
+        "titleMissing": "New tip on a missing cat",
+        "body": "Someone left a tip — open CatMap to read it."
+      },
+      "sighting_approved": {
+        "title": "Your sighting was approved",
+        "body": "It's now live on the map."
+      },
+      "sighting_hidden": {
+        "title": "Your sighting was hidden",
+        "body": "A moderator hid your post. Contact support if this was a mistake."
+      },
+      "photo_added": {
+        "title": "New photo on your sighting",
+        "body_one": "{{count}} new photo was added to your sighting.",
+        "body_other": "{{count}} new photos were added to your sighting."
+      },
+      "sighting_found": {
+        "title": "Missing cat marked as found",
+        "body": "Good news — the owner marked this missing cat as found."
+      },
+      "sighting_gone": {
+        "title": "Sighting marked as gone",
+        "body": "The poster marked this cat as no longer there."
+      },
+      "comment_hidden": {
+        "title": "Your comment was hidden",
+        "body": "Enough reports were filed — your comment is no longer visible."
+      },
+      "missing_nearby": {
+        "title": "Missing cat near you",
+        "body": "A cat was reported missing nearby."
+      },
+      "sighting_nearby": {
+        "title": "Cat sighted near you",
+        "body": "Someone spotted a cat nearby."
+      },
+      "missing_reminder": {
+        "title": "Still missing?",
+        "body": "Is your cat still missing? Update or close the post.",
+        "bodyNamed": "Is {{name}} still missing? Update or close the post."
+      },
+      "cat_merge_suggested": {
+        "title": "Same cat?",
+        "body": "Someone thinks {{name}} and {{other}} are the same cat.",
+        "yourCat": "your cat",
+        "anotherProfile": "another profile"
+      },
+      "missing_match": {
+        "title": "Cat spotted near your missing cat",
+        "titleNamed": "Cat spotted near where {{name}} went missing",
+        "body": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be your cat?",
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be {{name}}?"
+      }
+    }
   },
   "settings": {
     "title": "Settings",

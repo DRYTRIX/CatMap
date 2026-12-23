@@ -8,6 +8,7 @@ import {
 } from "../api";
 import { useToast } from "./Toast";
 import { timeAgo } from "../lib/time";
+import { notificationText } from "../lib/notificationText";
 import Modal from "./Modal";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -21,7 +22,7 @@ function parsePayload(json) {
 }
 
 export default function NotificationsModal({ onClose, onSelectSighting, onSelectCat }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -122,7 +123,7 @@ export default function NotificationsModal({ onClose, onSelectSighting, onSelect
 
       <div className="sighting-list" role="list">
         {items.map((n) => {
-          const payload = parsePayload(n.payload_json);
+          const { title, body } = notificationText(n.type, parsePayload(n.payload_json), t, i18n);
           return (
             <div key={n.id} className="notif-row" role="listitem">
               <button
@@ -131,8 +132,9 @@ export default function NotificationsModal({ onClose, onSelectSighting, onSelect
                 onClick={() => openItem(n)}
               >
                 <div className="sighting-list-body">
-                  <p className="sighting-list-desc">{payload.title || n.type}</p>
-                  <p className="sighting-list-meta">{payload.body || timeAgo(n.created_at)}</p>
+                  <p className="sighting-list-desc">{title}</p>
+                  {body && <p className="sighting-list-meta">{body}</p>}
+                  <p className="sighting-list-meta notif-time">{timeAgo(n.created_at)}</p>
                 </div>
               </button>
               <button

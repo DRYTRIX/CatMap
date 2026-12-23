@@ -29,6 +29,11 @@ logger = logging.getLogger(__name__)
 EARTH_RADIUS_KM = 6371.0
 EMAIL_THROTTLE = timedelta(hours=6)
 
+# A new sighting this close to an active missing report alerts its owner.
+MISSING_MATCH_RADIUS_KM = 3.0
+# Missing reports older than this no longer trigger owner alerts.
+MISSING_MATCH_WINDOW = timedelta(days=90)
+
 _NEARBY_COPY = {
     "missing": ("Missing cat near you", "A cat was reported missing nearby."),
     "sighting": ("Cat sighted near you", "Someone spotted a cat nearby."),
@@ -44,6 +49,7 @@ EMAIL_CATEGORY = {
     "sighting_found": "following",
     "sighting_gone": "following",
     "missing_nearby": "nearby",
+    "missing_match": "activity",
     "sighting_nearby": "nearby",
     "sighting_approved": "moderation",
     "sighting_hidden": "moderation",
@@ -425,7 +431,7 @@ def notify_comment_posted(
                 ntype="comment_posted",
                 sighting_id=sighting_id,
                 comment_id=comment_id,
-                payload={"title": title, "body": body},
+                payload={"title": title, "body": body, "kind": sighting.kind},
             )
             note_ids.append((token, note.id))
         db.commit()
@@ -554,6 +560,76 @@ def notify_comment_hidden(*, comment_id: str, author_token: str, sighting_id: st
     )
 
 
+def notify_missing_owners(
+    *,
+    sighting_id: str,
+    lat: float,
+    lng: float,
+    exclude_tokens: frozenset[str] | set[str] | None = None,
+    now: datetime | None = None,
+) -> set[str]:
+    """A cat was spotted: tell owners of active missing reports close by.
+
+    Owners don't have to set up an area watch or push area for this; posting a
+    missing report is enough. One alert per owner (for their nearest report).
+    Returns the device tokens alerted, so generic nearby alerts can skip them.
+    """
+    now = now or datetime.now(UTC)
+    exclude = set(exclude_tokens or ())
+    # Cheap bounding box first (1° lat ~ 111 km), exact distance below.
+    dlat = MISSING_MATCH_RADIUS_KM / 111.0
+    dlng = dlat / max(math.cos(math.radians(lat)), 0.01)
+    db = _session()
+    alerted: dict[str, tuple[float, Sighting]] = {}
+    try:
+        candidates = db.scalars(
+            select(Sighting).where(
+                Sighting.kind == "missing",
+                Sighting.status == "active",
+                Sighting.id != sighting_id,
+                Sighting.created_at >= now - MISSING_MATCH_WINDOW,
+                Sighting.lat.between(lat - dlat, lat + dlat),
+                Sighting.lng.between(lng - dlng, lng + dlng),
+            )
+        ).all()
+        for missing in candidates:
+            owner = missing.creator_token
+            if not owner or owner in exclude:
+                continue
+            dist = _haversine_km(missing.lat, missing.lng, lat, lng)
+            if dist > MISSING_MATCH_RADIUS_KM:
+                continue
+            if owner not in alerted or dist < alerted[owner][0]:
+                alerted[owner] = (dist, missing)
+        targets = [
+            (owner, round(dist, 1), missing.id, missing.cat_name)
+            for owner, (dist, missing) in alerted.items()
+        ]
+    finally:
+        db.close()
+
+    for owner, dist, missing_id, cat_name in targets:
+        name = (cat_name or "").strip()
+        title = f"Cat spotted near where {name} went missing" if name else (
+            "Cat spotted near your missing cat"
+        )
+        body = f"{dist} km from your report. Could it be {name or 'your cat'}?"
+        notify_inbox_and_push(
+            recipient_token=owner,
+            ntype="missing_match",
+            title=title,
+            body=body,
+            sighting_id=sighting_id,
+            payload={
+                "distance_km": dist,
+                "missing_sighting_id": missing_id,
+                "cat_name": name or None,
+            },
+            url=f"/?s={sighting_id}",
+        )
+    return set(alerted)
+
+
 def notify_nearby_sighting(
     *,
     sighting_id: str,
@@ -567,7 +643,17 @@ def notify_nearby_sighting(
 
     Covers push subscriptions with a nearby-alert area and area watches
     (``exclude_tokens`` — usually the poster — is skipped for area watches).
+    A plain sighting first alerts owners of nearby missing reports, who then
+    don't also get the generic "cat near you" alert for it.
     """
+    owners: set[str] = set()
+    if kind == "sighting":
+        try:
+            owners = notify_missing_owners(
+                sighting_id=sighting_id, lat=lat, lng=lng, exclude_tokens=exclude_tokens
+            )
+        except Exception:
+            logger.exception("notify_missing_owners failed")
     db = _session()
     try:
         subs = db.execute(
@@ -588,7 +674,7 @@ def notify_nearby_sighting(
         notified: set[str] = set()
         for sub in subs:
             radius = sub.alert_radius_km or 0
-            if radius <= 0:
+            if radius <= 0 or sub.device_token in owners:
                 continue
             dist = _haversine_km(sub.alert_lat, sub.alert_lng, lat, lng)
             if dist > radius:
@@ -604,6 +690,7 @@ def notify_nearby_sighting(
                         "body": desc,
                         "distance_km": round(dist, 1),
                         "kind": kind,
+                        "description": (description or "").strip()[:120],
                     },
                 )
                 note_ids.append((sub.device_token, note.id))
@@ -612,7 +699,7 @@ def notify_nearby_sighting(
 
         # Area watches: work without a push subscription (inbox + email), and
         # never double-notify a device already alerted through its push area.
-        skip = notified | set(exclude_tokens or ())
+        skip = notified | owners | set(exclude_tokens or ())
         area_pushes: list[str] = []
         for watch in db.scalars(select(Watch).where(Watch.target_type == "area")).all():
             if watch.device_token in skip or not watch.radius_km:
@@ -631,6 +718,7 @@ def notify_nearby_sighting(
                     "body": desc,
                     "distance_km": round(dist, 1),
                     "kind": kind,
+                    "description": (description or "").strip()[:120],
                     "area": watch.label,
                 },
             )
@@ -741,6 +829,7 @@ def send_missing_reminders(now: datetime | None = None) -> int:
             title="Still missing?",
             body=f"Is your cat{name} still missing? Update or close the post.",
             sighting_id=row.id,
+            payload={"cat_name": row.cat_name or None},
             url=f"/?s={row.id}",
         )
     return len(rows)

@@ -185,7 +185,7 @@
     "postMissing": "Publier chat disparu",
     "pendingReview": "Votre observation est en cours de vérification.",
     "success": "Chat ajouté à la carte ! 🐱",
-    "missingSuccess": "Chat disparu publié — les voisins peuvent aider ! 🐱",
+    "missingSuccess": "Chat disparu publié. Nous vous préviendrons ici dès que quelqu'un aperçoit un chat à moins de 3 km. 🐱",
     "catName": "Nom du chat",
     "catNamePlaceholder": "Whiskers, Luna…",
     "contact": "Comment vous joindre",
@@ -339,7 +339,76 @@
     "title": "Notifications",
     "empty": "Aucune notification pour l'instant.",
     "loadError": "Impossible de charger les notifications.",
-    "markAllRead": "Tout marquer comme lu"
+    "markAllRead": "Tout marquer comme lu",
+    "types": {
+      "sighting_confirmed": {
+        "title": "Quelqu'un a confirmé votre signalement",
+        "body": "Votre signalement de chat vient d'être confirmé sur CatMap."
+      },
+      "watch_confirmed": {
+        "title": "Chat suivi confirmé",
+        "body": "Un chat que vous suivez vient d'être confirmé."
+      },
+      "private_tip": {
+        "title": "Indice privé sur votre chat disparu",
+        "body": "Quelqu'un vous a envoyé un indice privé."
+      },
+      "comment_posted": {
+        "title": "Nouveau commentaire sur votre signalement",
+        "titleMissing": "Nouvel indice sur un chat disparu",
+        "body": "Quelqu'un a laissé un indice — ouvrez CatMap pour le lire."
+      },
+      "sighting_approved": {
+        "title": "Votre signalement a été approuvé",
+        "body": "Il est maintenant visible sur la carte."
+      },
+      "sighting_hidden": {
+        "title": "Votre signalement a été masqué",
+        "body": "Un modérateur a masqué votre publication. Contactez-nous s'il s'agit d'une erreur."
+      },
+      "photo_added": {
+        "title": "Nouvelle photo sur votre signalement",
+        "body_one": "{{count}} nouvelle photo a été ajoutée à votre signalement.",
+        "body_other": "{{count}} nouvelles photos ont été ajoutées à votre signalement."
+      },
+      "sighting_found": {
+        "title": "Chat disparu retrouvé",
+        "body": "Bonne nouvelle — le propriétaire a indiqué que ce chat a été retrouvé."
+      },
+      "sighting_gone": {
+        "title": "Signalement marqué comme parti",
+        "body": "L'auteur indique que ce chat n'est plus là."
+      },
+      "comment_hidden": {
+        "title": "Votre commentaire a été masqué",
+        "body": "Suffisamment de signalements ont été reçus — votre commentaire n'est plus visible."
+      },
+      "missing_nearby": {
+        "title": "Chat disparu près de chez vous",
+        "body": "Un chat a été signalé disparu près de chez vous."
+      },
+      "sighting_nearby": {
+        "title": "Chat aperçu près de chez vous",
+        "body": "Quelqu'un a aperçu un chat près de chez vous."
+      },
+      "missing_reminder": {
+        "title": "Toujours disparu ?",
+        "body": "Votre chat est-il toujours disparu ? Mettez à jour ou clôturez la publication.",
+        "bodyNamed": "{{name}} est-il toujours disparu ? Mettez à jour ou clôturez la publication."
+      },
+      "cat_merge_suggested": {
+        "title": "Le même chat ?",
+        "body": "Quelqu'un pense que {{name}} et {{other}} sont le même chat.",
+        "yourCat": "votre chat",
+        "anotherProfile": "un autre profil"
+      },
+      "missing_match": {
+        "title": "Chat aperçu près de votre chat disparu",
+        "titleNamed": "Chat aperçu là où {{name}} a disparu",
+        "body": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce votre chat ?",
+        "bodyNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce {{name}} ?"
+      }
+    }
   },
   "settings": {
     "title": "Paramètres",

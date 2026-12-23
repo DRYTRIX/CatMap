@@ -185,7 +185,7 @@
     "postMissing": "Vermiste kat plaatsen",
     "pendingReview": "Je waarneming wordt beoordeeld. We kijken er zo naar!",
     "success": "Kat toegevoegd aan de kaart! 🐱",
-    "missingSuccess": "Vermiste kat geplaatst — buren kunnen helpen zoeken! 🐱",
+    "missingSuccess": "Vermiste kat geplaatst. We laten het je hier weten als iemand binnen 3 km een kat ziet. 🐱",
     "catName": "Naam van de kat",
     "catNamePlaceholder": "Whiskers, Luna…",
     "contact": "Hoe je bereikbaar bent",
@@ -339,7 +339,76 @@
     "title": "Meldingen",
     "empty": "Nog geen meldingen.",
     "loadError": "Kon meldingen niet laden.",
-    "markAllRead": "Alles als gelezen markeren"
+    "markAllRead": "Alles als gelezen markeren",
+    "types": {
+      "sighting_confirmed": {
+        "title": "Iemand heeft je melding bevestigd",
+        "body": "Je kattenmelding is zojuist bevestigd op CatMap."
+      },
+      "watch_confirmed": {
+        "title": "Gevolgde kat bevestigd",
+        "body": "Een kat die je volgt is zojuist bevestigd."
+      },
+      "private_tip": {
+        "title": "Privétip over je vermiste kat",
+        "body": "Iemand heeft je een privétip gestuurd."
+      },
+      "comment_posted": {
+        "title": "Nieuwe reactie op je melding",
+        "titleMissing": "Nieuwe tip over een vermiste kat",
+        "body": "Iemand heeft een tip achtergelaten — open CatMap om die te lezen."
+      },
+      "sighting_approved": {
+        "title": "Je melding is goedgekeurd",
+        "body": "Ze staat nu op de kaart."
+      },
+      "sighting_hidden": {
+        "title": "Je melding is verborgen",
+        "body": "Een moderator heeft je bericht verborgen. Neem contact op als dit een vergissing is."
+      },
+      "photo_added": {
+        "title": "Nieuwe foto bij je melding",
+        "body_one": "Er is {{count}} nieuwe foto aan je melding toegevoegd.",
+        "body_other": "Er zijn {{count}} nieuwe foto's aan je melding toegevoegd."
+      },
+      "sighting_found": {
+        "title": "Vermiste kat teruggevonden",
+        "body": "Goed nieuws — de eigenaar heeft deze vermiste kat als gevonden gemarkeerd."
+      },
+      "sighting_gone": {
+        "title": "Melding gemarkeerd als weg",
+        "body": "De melder heeft aangegeven dat deze kat er niet meer is."
+      },
+      "comment_hidden": {
+        "title": "Je reactie is verborgen",
+        "body": "Er zijn genoeg meldingen binnengekomen — je reactie is niet meer zichtbaar."
+      },
+      "missing_nearby": {
+        "title": "Vermiste kat in je buurt",
+        "body": "Er is een kat vermist in je buurt."
+      },
+      "sighting_nearby": {
+        "title": "Kat gezien in je buurt",
+        "body": "Iemand heeft een kat gezien in je buurt."
+      },
+      "missing_reminder": {
+        "title": "Nog steeds vermist?",
+        "body": "Is je kat nog steeds vermist? Werk je bericht bij of sluit het af.",
+        "bodyNamed": "Is {{name}} nog steeds vermist? Werk je bericht bij of sluit het af."
+      },
+      "cat_merge_suggested": {
+        "title": "Dezelfde kat?",
+        "body": "Iemand denkt dat {{name}} en {{other}} dezelfde kat zijn.",
+        "yourCat": "je kat",
+        "anotherProfile": "een ander profiel"
+      },
+      "missing_match": {
+        "title": "Kat gezien bij je vermiste kat",
+        "titleNamed": "Kat gezien waar {{name}} vermist raakte",
+        "body": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het je kat kunnen zijn?",
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het {{name}} kunnen zijn?"
+      }
+    }
   },
   "settings": {
     "title": "Instellingen",
