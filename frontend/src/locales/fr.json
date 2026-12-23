@@ -84,7 +84,7 @@
   },
   "watches": {
     "title": "Suivis",
-    "empty": "Vous ne suivez rien pour l’instant — touchez la cloche d’un signalement ou d’un profil de chat pour le suivre.",
+    "empty": "Vous ne suivez rien pour l’instant — touchez « Suivre » sur un signalement ou un profil de chat pour le suivre.",
     "loadError": "Impossible de charger vos suivis.",
     "catProfile": "Profil de chat",
     "areasTitle": "Zones suivies",
@@ -107,7 +107,8 @@
     "empty": "Aucun profil de chat nommé trouvé.",
     "loadError": "Impossible de charger les profils de chat.",
     "sightingCount_one": "{{count}} observation",
-    "sightingCount_other": "{{count}} observations"
+    "sightingCount_other": "{{count}} observations",
+    "emptyAll": "Aucun chat nommé pour l’instant. Vous avez vu le même chat plusieurs fois ? Ouvrez votre signalement, touchez « Même chat que… » pour le relier à l’autre, puis donnez un nom au nouveau profil."
   },
   "recentFeed": {
     "title": "Observations récentes",

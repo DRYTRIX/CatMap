@@ -84,7 +84,7 @@
   },
   "watches": {
     "title": "Watching",
-    "empty": "You're not watching anything yet — tap the bell on a sighting or cat profile to follow it.",
+    "empty": "You're not watching anything yet — tap “Watch” on a sighting or cat profile to follow it.",
     "loadError": "Couldn't load what you're watching.",
     "catProfile": "Cat profile",
     "areasTitle": "Watched areas",
@@ -107,7 +107,8 @@
     "empty": "No named cat profiles found.",
     "loadError": "Couldn't load cat profiles.",
     "sightingCount_one": "{{count}} sighting",
-    "sightingCount_other": "{{count}} sightings"
+    "sightingCount_other": "{{count}} sightings",
+    "emptyAll": "No named cats yet. Seen the same cat more than once? Open your sighting, tap “Same cat as…” to link it to the other sighting, then give the new profile a name."
   },
   "recentFeed": {
     "title": "Recent sightings",

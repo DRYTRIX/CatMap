@@ -48,6 +48,8 @@ export default function Modal({ onClose, labelledBy, className = "sheet", childr
     };
   }, [onClose]);
 
+  useSwipeToDismiss(panelRef, onClose);
+
   return (
     <div className="overlay" onMouseDown={onClose}>
       <div
@@ -63,4 +65,70 @@ export default function Modal({ onClose, labelledBy, className = "sheet", childr
       </div>
     </div>
   );
+}
+
+// Bottom sheets look draggable (the handle), so let a downward swipe from the
+// top strip close them, like native sheets. Only the top strip starts a drag,
+// and only while the sheet is scrolled to the top, so scrolling content and
+// the small maps inside sheets keep working.
+const DRAG_ZONE_PX = 64;
+const CLOSE_DISTANCE_PX = 110;
+const FLICK_SPEED_PX_PER_MS = 0.5;
+
+function useSwipeToDismiss(panelRef, onClose) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+    let start = null;
+
+    function reset(animate) {
+      panel.style.transition = animate ? "transform 0.2s ease" : "";
+      panel.style.transform = "";
+    }
+
+    function onStart(e) {
+      if (e.touches.length !== 1 || panel.scrollTop > 0) return;
+      const touch = e.touches[0];
+      if (touch.clientY - panel.getBoundingClientRect().top > DRAG_ZONE_PX) return;
+      start = { y: touch.clientY, t: e.timeStamp, dy: 0 };
+    }
+
+    function onMove(e) {
+      if (!start) return;
+      const dy = Math.max(0, e.touches[0].clientY - start.y);
+      start.dy = dy;
+      // We own this gesture: no page scroll / pull-to-refresh underneath.
+      if (dy > 0 && e.cancelable) e.preventDefault();
+      panel.style.transition = "none";
+      panel.style.transform = dy ? `translateY(${dy}px)` : "";
+    }
+
+    function onEnd(e) {
+      if (!start) return;
+      const { dy, t } = start;
+      start = null;
+      const speed = dy / Math.max(1, e.timeStamp - t);
+      if (dy > CLOSE_DISTANCE_PX || (dy > 40 && speed > FLICK_SPEED_PX_PER_MS)) {
+        panel.style.transition = "transform 0.18s ease-in";
+        panel.style.transform = "translateY(100%)";
+        setTimeout(() => onCloseRef.current?.(), 170);
+      } else {
+        reset(true);
+      }
+    }
+
+    panel.addEventListener("touchstart", onStart, { passive: true });
+    panel.addEventListener("touchmove", onMove, { passive: false });
+    panel.addEventListener("touchend", onEnd);
+    panel.addEventListener("touchcancel", onEnd);
+    return () => {
+      panel.removeEventListener("touchstart", onStart);
+      panel.removeEventListener("touchmove", onMove);
+      panel.removeEventListener("touchend", onEnd);
+      panel.removeEventListener("touchcancel", onEnd);
+    };
+  }, [panelRef]);
 }

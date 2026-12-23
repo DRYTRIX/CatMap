@@ -49,7 +49,7 @@ async function loadRows(watches) {
 /**
  * Bottom sheet listing everything the current identity is watching
  * (followed sightings + cat profiles), with pagination. Unwatching happens
- * via the bell toggle already on the sighting/cat detail sheet.
+ * via the Watch toggle already on the sighting/cat detail sheet.
  *
  * Props: onClose, onSelect(sightingId), onCatSelect(catId).
  */

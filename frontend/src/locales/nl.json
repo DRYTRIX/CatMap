@@ -84,7 +84,7 @@
   },
   "watches": {
     "title": "Gevolgd",
-    "empty": "Je volgt nog niets — tik op de bel bij een waarneming of kattenprofiel om het te volgen.",
+    "empty": "Je volgt nog niets — tik op “Volgen” bij een waarneming of kattenprofiel om het te volgen.",
     "loadError": "Kon je gevolgde items niet laden.",
     "catProfile": "Kattenprofiel",
     "areasTitle": "Gevolgde gebieden",
@@ -107,7 +107,8 @@
     "empty": "Geen benoemde kattenprofielen gevonden.",
     "loadError": "Kon kattenprofielen niet laden.",
     "sightingCount_one": "{{count}} waarneming",
-    "sightingCount_other": "{{count}} waarnemingen"
+    "sightingCount_other": "{{count}} waarnemingen",
+    "emptyAll": "Nog geen katten met een naam. Zag je dezelfde kat vaker? Open je waarneming, tik op “Dezelfde kat als…” om ze te koppelen en geef het nieuwe profiel een naam."
   },
   "recentFeed": {
     "title": "Recente waarnemingen",
