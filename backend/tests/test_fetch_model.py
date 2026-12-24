@@ -20,7 +20,7 @@ def test_download_model_falls_back_to_next_source(tmp_path, monkeypatch):
         path.write_bytes(b"ok")
 
     monkeypatch.setattr(fetch_model, "_download_once", fake_download_once)
-    monkeypatch.setattr(fetch_model, "is_valid_model", lambda path: path.exists() and path.read_bytes() == b"ok")
+    monkeypatch.setattr(fetch_model, "is_valid_model", lambda path, *_: path.exists() and path.read_bytes() == b"ok")
     monkeypatch.setattr(fetch_model.time, "sleep", lambda _: None)
 
     error = fetch_model.download_model([("primary", 2), ("secondary", 1)], output)

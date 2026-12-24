@@ -152,12 +152,19 @@ def healthz() -> JSONResponse:
     """Liveness + DB connectivity check."""
     cat_status = get_detection_status()
     cat_detection = "ready" if cat_status == "ready" else "unavailable"
+    from .cat_match import get_match_status
+
+    cat_matching = get_match_status()
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-        return JSONResponse({"status": "ok", "db": "ok", "cat_detection": cat_detection})
+        return JSONResponse(
+            {"status": "ok", "db": "ok", "cat_detection": cat_detection,
+             "cat_matching": cat_matching}
+        )
     except Exception:  # noqa: BLE001
         return JSONResponse(
             status_code=503,
-            content={"status": "degraded", "db": "down", "cat_detection": cat_detection},
+            content={"status": "degraded", "db": "down", "cat_detection": cat_detection,
+                     "cat_matching": cat_matching},
         )

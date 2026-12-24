@@ -428,7 +428,11 @@
         "title": "Chat aperçu près de votre chat disparu",
         "titleNamed": "Chat aperçu là où {{name}} a disparu",
         "body": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce votre chat ?",
-        "bodyNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce {{name}} ?"
+        "bodyNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Serait-ce {{name}} ?",
+        "titleLookalike": "Un chat qui ressemble à votre chat disparu a été vu",
+        "titleLookalikeNamed": "Un chat qui ressemble à {{name}} a été vu",
+        "bodyLookalike": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce votre chat ?",
+        "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?"
       }
     }
   },
@@ -707,7 +711,18 @@
   "missingNearby": {
     "title": "Aperçu dans les environs depuis sa disparition",
     "empty": "Aucune observation à moins de 3 km depuis.",
-    "emptyMine": "Aucune observation à moins de 3 km pour l'instant. Nous vous préviendrons dès qu'il y en aura une.",
-    "distance": "à {{distance, number(maximumFractionDigits: 1)}} km"
+    "emptyMine": "Aucun signalement à moins de 3 km pour l'instant. Nous vous alerterons dès qu'il y en a un — et pour les chats ressemblants jusqu'à 10 km.",
+    "distance": "à {{distance, number(maximumFractionDigits: 1)}} km",
+    "looksLike": "Ressemblant",
+    "looksLikeNamed": "Ressemble à {{name}}"
+  },
+  "missingMatches": {
+    "title": "Serait-ce un chat disparu ?",
+    "titleNamed": "Serait-ce {{name}} ?",
+    "hint": "Un chat disparu près d'ici ressemble à celui-ci. Comparez les photos avant de contacter le propriétaire.",
+    "veryAlike": "Très ressemblant",
+    "alike": "Ressemblant",
+    "unnamed": "Chat disparu",
+    "meta": "Disparu · à {{distance, number(maximumFractionDigits: 1)}} km"
   }
 }

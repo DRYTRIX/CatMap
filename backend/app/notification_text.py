@@ -113,9 +113,13 @@ def render_notification(
         )
     if ntype == "missing_match":
         distance = p.get("distance_km") or 0
+        # A photo match gets "looks like" wording (older payloads: plain).
+        v = "Lookalike" if p.get("looks_alike") else ""
         if name:
-            return t("titleNamed", name=name), t("bodyNamed", name=name, distance=distance)
-        return t("title"), t("body", distance=distance)
+            return t(f"title{v}Named" if v else "titleNamed", name=name), t(
+                f"body{v}Named" if v else "bodyNamed", name=name, distance=distance
+            )
+        return t(f"title{v}" if v else "title"), t(f"body{v}" if v else "body", distance=distance)
     if ntype in ("missing_nearby", "sighting_nearby"):
         description = _clean(p.get("description")) if "description" in p else _clean(p.get("body"))
         return t("title"), description or t("body")

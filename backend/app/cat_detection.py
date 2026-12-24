@@ -154,3 +154,50 @@ def detect_cat(image_bytes: bytes) -> DetectionResult | None:
     except Exception:  # noqa: BLE001
         logger.exception("Cat detection inference failed.")
         return None
+
+
+# Minimum detector score for a box to be trusted as "the cat" for matching.
+LOCATE_MIN_SCORE = 0.25
+
+
+def locate_cat(img: Image.Image) -> tuple[float, float, float, float] | None:
+    """Box of the most confident cat as fractions of the image (x1, y1, x2, y2).
+
+    None when detection is off/unavailable or no cat is found with enough
+    confidence; callers then fall back to the middle of the photo.
+    """
+    settings = get_settings()
+    if not settings.cat_detection_enabled:
+        return None
+    session = _get_session()
+    if session is None:
+        return None
+    try:
+        w, h = img.size
+        scale = YOLO_INPUT_SIZE / max(w, h)
+        pad_x = (YOLO_INPUT_SIZE - round(w * scale)) / 2
+        pad_y = (YOLO_INPUT_SIZE - round(h * scale)) / 2
+        input_name = session.get_inputs()[0].name
+        detections = session.run(None, {input_name: _letterbox(img)})[0][0]
+        # Prefer a cat; the detector sometimes calls a cat a dog, so a confident
+        # dog box is the next best guess.
+        best = None
+        for wanted in (COCO_CAT_CLASS_ID, COCO_DOG_CLASS_ID):
+            for row in detections:
+                if int(row[5]) != wanted or float(row[4]) < LOCATE_MIN_SCORE:
+                    continue
+                if best is None or float(row[4]) > float(best[4]):
+                    best = row
+            if best is not None:
+                break
+        if best is None:
+            return None
+        x1 = (float(best[0]) - pad_x) / scale / w
+        y1 = (float(best[1]) - pad_y) / scale / h
+        x2 = (float(best[2]) - pad_x) / scale / w
+        y2 = (float(best[3]) - pad_y) / scale / h
+        clamp = lambda v: min(max(v, 0.0), 1.0)  # noqa: E731
+        return clamp(x1), clamp(y1), clamp(x2), clamp(y2)
+    except Exception:  # noqa: BLE001
+        logger.exception("Cat localisation failed.")
+        return None

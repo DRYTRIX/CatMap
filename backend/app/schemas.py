@@ -24,6 +24,22 @@ class NearbyDot(SightingDot):
     """A sighting with its distance from a reference point (e.g. a missing report)."""
 
     distance_km: float
+    # How much the photos look like the reference cat (0..1); None = unknown.
+    similarity: float | None = None
+    looks_alike: bool = False
+
+
+class MissingMatch(BaseModel):
+    """An open missing-cat report that a sighting's photo looks like."""
+
+    id: str
+    cat_name: str | None = None
+    thumbnail_url: str
+    distance_km: float
+    similarity: float
+    looks_alike: bool
+    created_at: datetime
+    seen_at: datetime | None = None
 
 
 class PhotoOut(BaseModel):

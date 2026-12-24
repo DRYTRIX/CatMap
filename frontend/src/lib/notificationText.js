@@ -43,9 +43,13 @@ export function notificationText(type, payload, t, i18n) {
       };
     case "missing_match": {
       const distance = Number(p.distance_km) || 0;
+      // A photo match gets "looks like" wording (older payloads: plain).
+      const v = p.looks_alike ? "Lookalike" : "";
       return {
-        title: name ? t(`${base}.titleNamed`, { name }) : t(`${base}.title`),
-        body: name ? t(`${base}.bodyNamed`, { name, distance }) : t(`${base}.body`, { distance }),
+        title: name ? t(`${base}.title${v}Named`, { name }) : t(`${base}.title${v}`),
+        body: name
+          ? t(`${base}.body${v}Named`, { name, distance })
+          : t(`${base}.body${v}`, { distance }),
       };
     }
     default:
