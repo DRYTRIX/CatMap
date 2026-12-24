@@ -170,6 +170,16 @@
     "locationMissing": "Laatst bekende of thuislocatie",
     "locationMissingHint": "Plaats de pin waar de kat voor het laatst is gezien, of bij jullie thuis.",
     "fromGps": "van foto-GPS",
+    "when": "Wanneer heb je hem gezien?",
+    "whenMissing": "Wanneer is hij vermist geraakt?",
+    "fromPhotoTime": "van foto",
+    "whenNow": "Nu",
+    "whenPosted": "Bij plaatsen",
+    "whenHint": "Laat leeg als je hem net zag.",
+    "whenSetHint": "Overgenomen van de foto — pas aan als dat niet klopt.",
+    "whenMissingHint": "Laat leeg voor nu. Meldingen vanaf dit moment worden je getoond.",
+    "whenEditHint": "Laat leeg om het tijdstip van plaatsen te gebruiken.",
+    "whenInvalid": "Kies een tijdstip in het afgelopen jaar, niet in de toekomst.",
     "gpsFound": "GPS gevonden in de foto. Versleep de pin om te verfijnen.",
     "gpsMobile": "Je telefoon heeft mogelijk locatiegegevens verwijderd — gebruik Mijn locatie of plaats een pin.",
     "gpsManual": "Geen GPS in deze foto — plaats een pin of gebruik je locatie.",
@@ -492,7 +502,10 @@
     "catDetectionUnavailable": "Katdetectie is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
     "notACat": "Die foto lijkt geen kat te zijn.",
     "networkUpload": "Netwerkfout tijdens upload.",
-    "searchFailed": "Zoeken mislukt"
+    "searchFailed": "Zoeken mislukt",
+    "seenAtInvalid": "Die datum en tijd zijn ongeldig.",
+    "seenAtFuture": "Dat tijdstip ligt in de toekomst.",
+    "seenAtTooOld": "Dat tijdstip is meer dan een jaar geleden."
   },
   "poster": {
     "title": "Poster vermiste kat",

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { seenTime } from "../lib/seenAt";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -84,7 +85,7 @@ export default function FavoritesModal({ onClose, onSelect }) {
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">{sightingTitle(d, t)}</p>
                 <p className="sighting-list-meta">
-                  🐱 {timeAgo(d.created_at)} · {t("common.confirmations", { count: d.confirmations_count })}
+                  🐱 {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
                 </p>
               </div>
             </button>

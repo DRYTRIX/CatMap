@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { seenTime } from "../lib/seenAt";
 import { useTranslation } from "react-i18next";
 import {
   assetUrl,
@@ -472,8 +473,8 @@ export default function SightingSheet({
           <div className="card-meta">
             🐱{" "}
             {isMissing
-              ? t("sighting.missingSince", { time: timeAgo(data.created_at) })
-              : t("sighting.spotted", { time: timeAgo(data.created_at) })}
+              ? t("sighting.missingSince", { time: timeAgo(seenTime(data)) })
+              : t("sighting.spotted", { time: timeAgo(seenTime(data)) })}
             {data.stale && <span className="stale-badge">{t("sighting.stale")}</span>}
           </div>
 

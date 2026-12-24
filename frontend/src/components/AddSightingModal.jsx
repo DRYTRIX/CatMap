@@ -3,6 +3,14 @@ import { useTranslation } from "react-i18next";
 import { track } from "../analytics";
 import { createSighting } from "../api";
 import { clearDraft, isDraftWorthSaving, loadDraft, saveDraft } from "../lib/addDraft";
+import {
+  fromLocalInput,
+  isSeenInputValid,
+  prefillFromCapture,
+  readCaptureTime,
+  seenInputBounds,
+  toLocalInput,
+} from "../lib/seenAt";
 import { isNetworkError, queueSighting, serializeFiles } from "../lib/offlineQueue";
 import { compressImage, formatBytes } from "../lib/image";
 import { getPosition } from "../lib/geolocate";
@@ -115,6 +123,11 @@ export default function AddSightingModal({
   const [color, setColor] = useState("");
   const [isEarTipped, setIsEarTipped] = useState("");
   const [isStray, setIsStray] = useState("");
+  // When the cat was seen / went missing ("" = now). Pre-filled from the
+  // first photo's capture time when that is clearly in the past.
+  const [seenAt, setSeenAt] = useState("");
+  const [seenFromPhoto, setSeenFromPhoto] = useState(false);
+  const seenTouched = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -146,6 +159,8 @@ export default function AddSightingModal({
     color,
     isEarTipped,
     isStray,
+    seenAt,
+    seenFromPhoto,
     photos: photos.map(({ id, previewUrl, ...rest }) => rest), // eslint-disable-line no-unused-vars
   };
   useEffect(
@@ -171,6 +186,8 @@ export default function AddSightingModal({
     setColor(d.color || "");
     setIsEarTipped(d.isEarTipped || "");
     setIsStray(d.isStray || "");
+    setSeenAt(d.seenAt || "");
+    setSeenFromPhoto(Boolean(d.seenFromPhoto));
     setPhotos(
       (d.photos || []).map((p) => ({
         ...p,
@@ -231,6 +248,15 @@ export default function AddSightingModal({
               source: f.gps ? "native_metadata" : "file_bytes",
               platform: isNativePlatform() ? "native" : "web",
             });
+          }
+        }
+
+        // Capture time also only survives in the original bytes.
+        if (isFirstBatch && i === 0 && !seenTouched.current) {
+          const taken = prefillFromCapture(await readCaptureTime(f));
+          if (taken) {
+            setSeenAt(toLocalInput(taken));
+            setSeenFromPhoto(true);
           }
         }
 
@@ -317,6 +343,7 @@ export default function AddSightingModal({
         catName: isMissing ? catName : "",
         contact: isMissing ? contact : "",
         contactPublic: isMissing ? contactPublic : false,
+        seenAt: fromLocalInput(seenAt),
         onProgress: setProgress,
       });
       submittedRef.current = true;
@@ -350,6 +377,8 @@ export default function AddSightingModal({
             catName: isMissing ? catName : "",
             contact: isMissing ? contact : "",
             contactPublic: isMissing ? contactPublic : false,
+            // Sent later, so keep when this happened rather than when it uploads.
+            seenAt: fromLocalInput(seenAt) || new Date().toISOString(),
           });
           submittedRef.current = true;
           clearDraft().catch(() => {});
@@ -365,8 +394,11 @@ export default function AddSightingModal({
     }
   }
 
+  const seenValid = isSeenInputValid(seenAt);
+  const seenBounds = seenInputBounds();
+
   const canNext =
-    step === 0 ? photoRequirementsMet : step === 1 ? !!location : true;
+    step === 0 ? photoRequirementsMet : step === 1 ? !!location : seenValid;
 
   function closeModal() {
     if (!submittedRef.current) {
@@ -538,6 +570,53 @@ export default function AddSightingModal({
       {/* Step 3: Details */}
       {step === 2 && (
         <div className="field">
+          <div className="seen-at-field">
+            <label htmlFor="seen-at">
+              {isMissing ? t("addSighting.whenMissing") : t("addSighting.when")}{" "}
+              {seenFromPhoto && <span className="gps-badge">{t("addSighting.fromPhotoTime")}</span>}
+            </label>
+            <div className="row">
+              <input
+                id="seen-at"
+                type="datetime-local"
+                value={seenAt}
+                min={seenBounds.min}
+                max={seenBounds.max}
+                aria-invalid={!seenValid}
+                aria-describedby="seen-at-hint"
+                onChange={(e) => {
+                  seenTouched.current = true;
+                  setSeenAt(e.target.value);
+                  setSeenFromPhoto(false);
+                }}
+              />
+              {seenAt && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => {
+                    seenTouched.current = true;
+                    setSeenAt("");
+                    setSeenFromPhoto(false);
+                  }}
+                >
+                  {t("addSighting.whenNow")}
+                </button>
+              )}
+            </div>
+            <p id="seen-at-hint" className="hint">
+              {!seenValid
+                ? t("addSighting.whenInvalid")
+                : seenFromPhoto
+                  ? t("addSighting.whenSetHint")
+                  : isMissing
+                    ? t("addSighting.whenMissingHint")
+                    : seenAt
+                      ? ""
+                      : t("addSighting.whenHint")}
+            </p>
+          </div>
+
           <label htmlFor="desc">{t("addSighting.description")}</label>
           <textarea
             id="desc"
@@ -651,7 +730,7 @@ export default function AddSightingModal({
           <button
             className="btn btn-primary btn-block"
             onClick={onSubmit}
-            disabled={submitting}
+            disabled={submitting || !seenValid}
           >
             {submitting
               ? t("addSighting.posting")

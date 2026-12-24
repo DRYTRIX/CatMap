@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { seenTime } from "../lib/seenAt";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { assetUrl } from "../api";
@@ -58,7 +59,7 @@ export default function SimilarSheet({ similar, linking, onClose, onPick }) {
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">{sightingTitle(s, t)}</p>
                 <p className="sighting-list-meta">
-                  🐱 {timeAgo(s.created_at)} · {t("sighting.linkSameCat")}
+                  🐱 {timeAgo(seenTime(s))} · {t("sighting.linkSameCat")}
                 </p>
               </div>
             </button>

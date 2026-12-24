@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { seenTime } from "../lib/seenAt";
 import { assetUrl } from "../api";
 import { timeAgo } from "../lib/time";
 import { sightingTitle } from "../lib/sightingTitle";
@@ -47,7 +48,7 @@ export default function SightingList({
               {sightingTitle(d, t)}
             </p>
             <p className="sighting-list-meta">
-              🐱 {timeAgo(d.created_at)} · {t("common.confirmations", { count: d.confirmations_count })}
+              🐱 {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
               {d.hearts_count > 0 ? ` · ♥ ${d.hearts_count}` : ""}
             </p>
           </div>

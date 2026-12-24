@@ -170,6 +170,16 @@
     "locationMissing": "Last known or home location",
     "locationMissingHint": "Pin where the cat was last seen, or their home if you prefer.",
     "fromGps": "from photo GPS",
+    "when": "When did you see it?",
+    "whenMissing": "When did it go missing?",
+    "fromPhotoTime": "from photo",
+    "whenNow": "Just now",
+    "whenPosted": "When posted",
+    "whenHint": "Leave empty if you just saw it.",
+    "whenSetHint": "Taken from the photo — change it if that's not right.",
+    "whenMissingHint": "Leave empty for now. Sightings from this moment on are shown to you.",
+    "whenEditHint": "Leave empty to use the time it was posted.",
+    "whenInvalid": "Pick a time in the past year, not in the future.",
     "gpsFound": "Found GPS in the photo. Drag the pin to fine-tune.",
     "gpsMobile": "Your phone may have removed location data from the photo — use My location or drop a pin.",
     "gpsManual": "No GPS in this photo — drop a pin or use your location.",
@@ -497,7 +507,10 @@
     "catDetectionUnavailable": "Cat detection is temporarily unavailable. Please try again later.",
     "notACat": "That photo doesn't look like a cat.",
     "networkUpload": "Network error during upload.",
-    "searchFailed": "Search failed"
+    "searchFailed": "Search failed",
+    "seenAtInvalid": "That date and time isn't valid.",
+    "seenAtFuture": "That time is in the future.",
+    "seenAtTooOld": "That time is more than a year ago."
   },
   "poster": {
     "title": "Missing cat poster",

@@ -97,6 +97,7 @@ def test_bbox_filtering(client):
         "confirmations_count",
         "description",
         "created_at",
+        "seen_at",
         "thumbnail_url",
         "stale",
         "kind",

@@ -12,6 +12,8 @@ class SightingDot(BaseModel):
     confirmations_count: int
     description: str
     created_at: datetime
+    # When the cat was seen, if not when it was posted.
+    seen_at: datetime | None = None
     thumbnail_url: str
     stale: bool = False
     kind: str = "sighting"
@@ -41,6 +43,7 @@ class SightingDetail(BaseModel):
     confirmations_count: int
     created_at: datetime
     last_seen_at: datetime | None = None
+    seen_at: datetime | None = None
     stale: bool = False
     photo_url: str
     thumbnail_url: str
@@ -190,6 +193,7 @@ class CatProfileSighting(BaseModel):
     description: str
     created_at: datetime
     last_seen_at: datetime | None = None
+    seen_at: datetime | None = None
     thumbnail_url: str
     confirmations_count: int
 
@@ -250,6 +254,7 @@ class CreateSightingResult(BaseModel):
     confirmations_count: int
     created_at: datetime
     last_seen_at: datetime | None = None
+    seen_at: datetime | None = None
     stale: bool = False
     photo_url: str
     thumbnail_url: str
