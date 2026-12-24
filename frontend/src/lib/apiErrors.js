@@ -14,6 +14,9 @@ const ERROR_MAP = {
   "That photo doesn't look like a cat.": "errors.notACat",
   "Network error during upload.": "errors.networkUpload",
   "Search failed": "errors.searchFailed",
+  "Invalid date and time.": "errors.seenAtInvalid",
+  "That time is in the future.": "errors.seenAtFuture",
+  "That time is more than a year ago.": "errors.seenAtTooOld",
 };
 
 const UPLOAD_SIZE_RE = /^Image exceeds (\d+) MB limit\.$/;

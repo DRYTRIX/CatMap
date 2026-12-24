@@ -170,6 +170,16 @@
     "locationMissing": "Zuletzt bekannter oder Heimatstandort",
     "locationMissingHint": "Setze den Pin, wo die Katze zuletzt gesehen wurde, oder zu Hause.",
     "fromGps": "aus Foto-GPS",
+    "when": "Wann hast du sie gesehen?",
+    "whenMissing": "Wann ist sie verschwunden?",
+    "fromPhotoTime": "vom Foto",
+    "whenNow": "Jetzt",
+    "whenPosted": "Beim Posten",
+    "whenHint": "Leer lassen, wenn du sie gerade gesehen hast.",
+    "whenSetHint": "Vom Foto übernommen — ändere es, falls es nicht stimmt.",
+    "whenMissingHint": "Leer lassen für jetzt. Sichtungen ab diesem Zeitpunkt werden dir angezeigt.",
+    "whenEditHint": "Leer lassen, um den Zeitpunkt des Postens zu verwenden.",
+    "whenInvalid": "Wähle einen Zeitpunkt im letzten Jahr, nicht in der Zukunft.",
     "gpsFound": "GPS im Foto gefunden. Pin zum Feinabstimmen ziehen.",
     "gpsMobile": "Dein Handy hat möglicherweise Standortdaten entfernt — nutze Mein Standort oder setze einen Pin.",
     "gpsManual": "Kein GPS in diesem Foto — Pin setzen oder Standort nutzen.",
@@ -492,7 +502,10 @@
     "catDetectionUnavailable": "Katzen-Erkennung ist vorübergehend nicht verfügbar.",
     "notACat": "Dieses Foto sieht nicht nach einer Katze aus.",
     "networkUpload": "Netzwerkfehler beim Upload.",
-    "searchFailed": "Suche fehlgeschlagen"
+    "searchFailed": "Suche fehlgeschlagen",
+    "seenAtInvalid": "Datum und Uhrzeit sind ungültig.",
+    "seenAtFuture": "Dieser Zeitpunkt liegt in der Zukunft.",
+    "seenAtTooOld": "Dieser Zeitpunkt liegt mehr als ein Jahr zurück."
   },
   "poster": {
     "title": "Poster für vermisste Katze",

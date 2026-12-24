@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { seenTime } from "../lib/seenAt";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark, faCat, faLocationDot, faTrash } from "@fortawesome/free-solid-svg-icons";
@@ -34,7 +35,7 @@ async function loadRow(watch) {
       watch,
       title: sighting.description,
       thumbnail_url: sighting.thumbnail_url,
-      created_at: sighting.created_at,
+      created_at: seenTime(sighting),
     };
   } catch {
     return null;

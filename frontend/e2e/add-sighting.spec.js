@@ -55,3 +55,54 @@ test("a photo without a detectable cat can still be posted, and the pin shows a 
   await expect(dialog.getByRole("button", { name: "Next" })).toBeEnabled();
   await expect(map.locator(".leaflet-control-attribution")).not.toContainText("Leaflet");
 });
+
+test("the details step asks when the cat was seen and sends it with the post", async ({ page }) => {
+  test.setTimeout(60000);
+  await page.route("**/nominatim.openstreetmap.org/reverse**", (route) =>
+    route.fulfill({ json: { address: { road: "Kerkstraat" }, display_name: "Kerkstraat" } }),
+  );
+  await page.goto("/");
+  await dismissOnboarding(page);
+  await page.getByRole("button", { name: "Add cat" }).click();
+  const dialog = page.getByRole("dialog");
+
+  await dialog
+    .locator('input[type="file"]')
+    .first()
+    .setInputFiles(new URL("./fixtures/not-a-cat.jpg", import.meta.url).pathname);
+  await expect(
+    dialog.getByText(/a moderator will check it|reviewed after posting/i),
+  ).toBeVisible({ timeout: 30000 });
+  await dialog.getByRole("button", { name: "Next" }).click();
+  const map = dialog.locator(".leaflet-container");
+  const box = await map.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await dialog.getByRole("button", { name: "Next" }).click();
+
+  const when = dialog.getByLabel("When did you see it?");
+  await expect(when).toHaveValue("");
+  await expect(dialog.getByText("Leave empty if you just saw it.")).toBeVisible();
+
+  const local = (d) => {
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  };
+  const post = dialog.getByRole("button", { name: "Post sighting" });
+
+  await when.fill(local(new Date(Date.now() + 2 * 864e5)));
+  await expect(dialog.getByText(/pick a time in the past year/i)).toBeVisible();
+  await expect(post).toBeDisabled();
+
+  const yesterday = new Date(Date.now() - 864e5);
+  await when.fill(local(yesterday));
+  await expect(post).toBeEnabled();
+
+  const request = page.waitForRequest(
+    (r) => r.method() === "POST" && /\/api\/sightings$/.test(r.url()),
+  );
+  await post.click();
+  const body = (await request).postDataBuffer().toString("latin1");
+  const sent = body.match(/name="seen_at"\r\n\r\n([^\r]+)/)?.[1];
+  expect(sent).toBeTruthy();
+  expect(Math.abs(new Date(sent).getTime() - yesterday.getTime())).toBeLessThan(60e3);
+});

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { seenTime } from "../lib/seenAt";
 import { useTranslation } from "react-i18next";
 import { MapContainer, Marker, Polyline, TileLayer } from "react-leaflet";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -326,7 +327,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                   <div className="sighting-list-body">
                     <p className="sighting-list-desc">{s.description || t("common.catSighting")}</p>
                     <p className="sighting-list-meta">
-                      🐱 {timeAgo(s.created_at)} ·{" "}
+                      🐱 {timeAgo(seenTime(s))} ·{" "}
                       {t("common.confirmations", { count: s.confirmations_count })}
                     </p>
                   </div>

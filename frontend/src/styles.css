@@ -1279,14 +1279,22 @@ textarea:focus {
   gap: 10px;
   align-items: center;
 }
-.row > input[type="date"] {
+.row > input[type="date"],
+.row > input[type="datetime-local"] {
   flex: 1;
   min-width: 0;
+}
+.seen-at-field {
+  margin-bottom: 14px;
+}
+input[aria-invalid="true"] {
+  border-color: var(--danger, #b91c1c);
 }
 
 /* ---------- Form controls (filters, etc.) ---------- */
 select,
 input[type="date"],
+input[type="datetime-local"],
 input[type="text"],
 input[type="number"],
 input[type="email"],
@@ -1305,6 +1313,7 @@ input[type="search"]:not(.search-input) {
 }
 select:focus,
 input[type="date"]:focus,
+input[type="datetime-local"]:focus,
 input[type="text"]:focus,
 input[type="number"]:focus,
 input[type="email"]:focus,

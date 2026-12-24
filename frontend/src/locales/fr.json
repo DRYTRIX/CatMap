@@ -170,6 +170,16 @@
     "locationMissing": "Dernière position connue ou domicile",
     "locationMissingHint": "Placez l'épingle là où le chat a été vu pour la dernière fois, ou à son domicile.",
     "fromGps": "depuis le GPS de la photo",
+    "when": "Quand l'avez-vous vu ?",
+    "whenMissing": "Quand a-t-il disparu ?",
+    "fromPhotoTime": "de la photo",
+    "whenNow": "Maintenant",
+    "whenPosted": "À la publication",
+    "whenHint": "Laissez vide si vous venez de le voir.",
+    "whenSetHint": "Repris de la photo — modifiez-le si ce n'est pas correct.",
+    "whenMissingHint": "Laissez vide pour maintenant. Les signalements à partir de ce moment vous sont montrés.",
+    "whenEditHint": "Laissez vide pour utiliser l'heure de publication.",
+    "whenInvalid": "Choisissez un moment de l'année écoulée, pas dans le futur.",
     "gpsFound": "GPS trouvé dans la photo. Faites glisser l'épingle pour ajuster.",
     "gpsMobile": "Votre téléphone a peut-être supprimé la localisation — utilisez Ma position ou placez une épingle.",
     "gpsManual": "Pas de GPS dans cette photo — placez une épingle ou utilisez votre position.",
@@ -492,7 +502,10 @@
     "catDetectionUnavailable": "La détection de chat est temporairement indisponible.",
     "notACat": "Cette photo ne ressemble pas à un chat.",
     "networkUpload": "Erreur réseau lors de l'envoi.",
-    "searchFailed": "Recherche échouée"
+    "searchFailed": "Recherche échouée",
+    "seenAtInvalid": "Cette date et cette heure ne sont pas valides.",
+    "seenAtFuture": "Ce moment est dans le futur.",
+    "seenAtTooOld": "Ce moment date de plus d'un an."
   },
   "poster": {
     "title": "Affiche chat perdu",

@@ -130,6 +130,7 @@ def _profile(
                 lng=s.lng,
                 description=s.description,
                 created_at=s.created_at,
+                seen_at=s.seen_at,
                 last_seen_at=s.last_seen_at,
                 thumbnail_url=_thumb_url(s.id),
                 confirmations_count=s.confirmations_count,

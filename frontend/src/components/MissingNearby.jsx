@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { seenTime } from "../lib/seenAt";
 import { useTranslation } from "react-i18next";
 import { assetUrl, fetchNearbySinceMissing } from "../api";
 import { sightingTitle } from "../lib/sightingTitle";
@@ -44,7 +45,7 @@ export default function MissingNearby({ sightingId, mine, onSelect }) {
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">{sightingTitle(d, t)}</p>
                 <p className="sighting-list-meta">
-                  {t("missingNearby.distance", { distance: d.distance_km })} · {timeAgo(d.created_at)}
+                  {t("missingNearby.distance", { distance: d.distance_km })} · {timeAgo(seenTime(d))}
                 </p>
               </div>
             </button>

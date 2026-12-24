@@ -279,6 +279,7 @@ export function createSighting({
   catName = "",
   contact = "",
   contactPublic = false,
+  seenAt = "",
   onProgress,
 }) {
   return new Promise((resolve, reject) => {
@@ -296,6 +297,7 @@ export function createSighting({
     if (color) form.append("color", color);
     if (isEarTipped !== "") form.append("is_ear_tipped", isEarTipped);
     if (isStray !== "") form.append("is_stray", isStray);
+    if (seenAt) form.append("seen_at", seenAt);
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${API_BASE}/api/sightings`);

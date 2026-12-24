@@ -5,6 +5,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { track } from "../analytics";
 import { updateSighting } from "../api";
 import { CAT_COLORS } from "../lib/filters";
+import { fromLocalInput, isSeenInputValid, seenInputBounds, toLocalInput } from "../lib/seenAt";
 import Modal from "./Modal";
 import SegmentedControl from "./SegmentedControl";
 import LocationPicker from "./LocationPicker";
@@ -40,6 +41,13 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
   const [isStray, setIsStray] = useState(boolToTri(data.is_stray));
   const [location, setLocation] = useState({ lat: data.lat, lng: data.lng });
   const [saving, setSaving] = useState(false);
+  const initialSeen = data.seen_at ? toLocalInput(new Date(data.seen_at)) : "";
+  const [seenAt, setSeenAt] = useState(initialSeen);
+  // Can't be seen after it was posted (that is the default: empty).
+  const postedAt = new Date(data.created_at);
+  const seenMax = toLocalInput(postedAt);
+  const seenValid =
+    isSeenInputValid(seenAt) && (!seenAt || new Date(seenAt).getTime() <= postedAt.getTime() + 60e3);
 
   const triStateOptions = TRI_STATE_KEYS.map((o) => ({
     value: o.value,
@@ -58,6 +66,10 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
         fields.cat_name = catName;
         fields.contact = contact;
         fields.contact_public = contactPublic;
+      }
+      if (seenAt !== initialSeen) {
+        // Empty = "when posted"; the API stores a time at/after posting as that.
+        fields.seen_at = seenAt ? fromLocalInput(seenAt) : data.created_at;
       }
       if (isEarTipped !== "") fields.is_ear_tipped = isEarTipped;
       if (isStray !== "") fields.is_stray = isStray;
@@ -92,6 +104,32 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
           onChange={(e) => setDescription(e.target.value)}
         />
         <p className="hint char-count">{description.length}/1000</p>
+      </div>
+
+      <div className="field">
+        <label htmlFor="edit-seen-at">
+          {isMissing ? t("addSighting.whenMissing") : t("addSighting.when")}
+        </label>
+        <div className="row">
+          <input
+            id="edit-seen-at"
+            type="datetime-local"
+            value={seenAt}
+            min={seenInputBounds().min}
+            max={seenMax}
+            aria-invalid={!seenValid}
+            aria-describedby="edit-seen-at-hint"
+            onChange={(e) => setSeenAt(e.target.value)}
+          />
+          {seenAt && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSeenAt("")}>
+              {t("addSighting.whenPosted")}
+            </button>
+          )}
+        </div>
+        <p id="edit-seen-at-hint" className="hint">
+          {seenValid ? t("addSighting.whenEditHint") : t("addSighting.whenInvalid")}
+        </p>
       </div>
 
       <div className="field">
@@ -169,7 +207,7 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
         <button className="btn btn-ghost btn-block" onClick={onClose} disabled={saving}>
           {t("common.cancel")}
         </button>
-        <button className="btn btn-primary btn-block" onClick={onSubmit} disabled={saving}>
+        <button className="btn btn-primary btn-block" onClick={onSubmit} disabled={saving || !seenValid}>
           {saving ? t("common.saving") : t("common.save")}
         </button>
       </div>

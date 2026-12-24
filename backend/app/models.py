@@ -82,6 +82,11 @@ class Sighting(Base):
     # Denormalized public heart count (see Heart table).
     hearts_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
+    # When the cat was seen (sighting) or went missing (missing post), if that
+    # differs from posting time. NULL means "when it was posted" (created_at).
+    seen_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     # Missing-cat resolution: how it ended, an optional short story, and when.
     found_outcome: Mapped[str | None] = mapped_column(String(24), nullable=True)
     found_story: Mapped[str | None] = mapped_column(String(500), nullable=True)

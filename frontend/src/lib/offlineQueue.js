@@ -117,6 +117,7 @@ export async function flushQueue({ onProgress, onItemStart, onItemDone, onItemFa
         catName: item.catName,
         contact: item.contact,
         contactPublic: item.contactPublic,
+        seenAt: item.seenAt,
         onProgress: onProgress ? (pct) => onProgress(item.id, pct) : undefined,
       });
       await new Promise((resolve, reject) => {

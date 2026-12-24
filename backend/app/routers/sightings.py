@@ -102,6 +102,42 @@ def _last_seen(s: Sighting) -> datetime:
     return s.last_seen_at or s.created_at
 
 
+# How far back a "seen at" / "missing since" time may go.
+MAX_SEEN_AGE_DAYS = 365
+
+
+def _aware(dt: datetime) -> datetime:
+    """Treat naive datetimes (SQLite in tests) as UTC."""
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=UTC)
+
+
+def _effective_seen(s: Sighting) -> datetime:
+    """When the cat was seen / went missing (falls back to posting time)."""
+    return s.seen_at or s.created_at
+
+
+def _parse_seen_at(value: str | None) -> datetime | None:
+    """Parse an ISO-8601 'seen at' time from a form field.
+
+    Empty means "when posted" (None). Times without an offset are taken as UTC.
+    A few minutes ahead (clock skew) is clamped to now; further in the future,
+    or older than MAX_SEEN_AGE_DAYS, is rejected.
+    """
+    if value is None or not value.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid date and time.") from exc
+    dt = _aware(dt).astimezone(UTC)
+    now = datetime.now(UTC)
+    if dt > now + timedelta(minutes=10):
+        raise HTTPException(status_code=400, detail="That time is in the future.")
+    if dt < now - timedelta(days=MAX_SEEN_AGE_DAYS):
+        raise HTTPException(status_code=400, detail="That time is more than a year ago.")
+    return min(dt, now)
+
+
 def _is_stale(last_seen: datetime) -> bool:
     """True when a sighting hasn't been confirmed within the staleness window."""
     if settings.stale_after_days <= 0:
@@ -133,6 +169,7 @@ def _detail(
         "confirmations_count": s.confirmations_count,
         "created_at": s.created_at,
         "last_seen_at": last_seen,
+        "seen_at": s.seen_at,
         "stale": _is_stale(last_seen),
         "photo_url": _photo_url(s.id),
         "thumbnail_url": _thumb_url(s.id),
@@ -328,6 +365,7 @@ def list_sightings(
             Sighting.confirmations_count,
             Sighting.description,
             Sighting.created_at,
+            Sighting.seen_at,
             Sighting.last_seen_at,
             Sighting.kind,
             Sighting.hearts_count,
@@ -346,6 +384,7 @@ def list_sightings(
             confirmations_count=r.confirmations_count,
             description=r.description,
             created_at=r.created_at,
+            seen_at=r.seen_at,
             thumbnail_url=_thumb_url(r.id),
             stale=_is_stale(r.last_seen_at or r.created_at),
             kind=r.kind,
@@ -467,12 +506,14 @@ async def create_sighting(
     cat_name: str | None = Form(None),
     contact: str | None = Form(None),
     contact_public: bool = Form(False),
+    seen_at: str | None = Form(None),
     ident: Identity = Depends(writable_identity),
     db: Session = Depends(get_db),
 ) -> dict:
     """Create a sighting (one or more photos). Coordinates come from the form,
     or EXIF as a fallback (taken from the first photo that has GPS data)."""
     post_kind = _normalize_kind(kind)
+    seen = _parse_seen_at(seen_at)
     files = [f for f in images if f is not None and f.filename] or (
         [image] if image is not None else []
     )
@@ -568,7 +609,11 @@ async def create_sighting(
         contact=_normalize_contact(contact) if post_kind == "missing" else None,
         contact_public=bool(contact_public) if post_kind == "missing" else False,
         status="pending" if pending else "active",
+        seen_at=seen,
     )
+    if seen is not None:
+        # An older sighting starts out as old as it is (drives "stale").
+        sighting.last_seen_at = seen
     for position, (main_bytes, thumb_bytes, mime) in enumerate(processed[1:], start=1):
         sighting.photos.append(
             Photo(photo=main_bytes, thumbnail=thumb_bytes, photo_mime=mime, position=position)
@@ -686,7 +731,7 @@ def recent_sightings(
 
 EXPORT_CSV_FIELDS = [
     "id", "lat", "lng", "description", "kind", "color", "is_ear_tipped", "is_stray",
-    "confirmations_count", "created_at", "last_seen_at",
+    "confirmations_count", "created_at", "seen_at", "last_seen_at",
 ]
 
 
@@ -750,6 +795,7 @@ def export_sightings(
             "is_stray": s.is_stray,
             "confirmations_count": s.confirmations_count,
             "created_at": s.created_at.isoformat() if s.created_at else None,
+            "seen_at": s.seen_at.isoformat() if s.seen_at else None,
             "last_seen_at": _last_seen(s).isoformat() if _last_seen(s) else None,
         }
 
@@ -846,6 +892,7 @@ def similar_sightings(
             Sighting.confirmations_count,
             Sighting.description,
             Sighting.created_at,
+            Sighting.seen_at,
             Sighting.last_seen_at,
             Sighting.kind,
             Sighting.hearts_count,
@@ -863,6 +910,7 @@ def similar_sightings(
             confirmations_count=r.confirmations_count,
             description=r.description,
             created_at=r.created_at,
+            seen_at=r.seen_at,
             thumbnail_url=_thumb_url(r.id),
             stale=_is_stale(r.last_seen_at or r.created_at),
             kind=r.kind,
@@ -902,6 +950,7 @@ def nearby_since_missing(
             Sighting.confirmations_count,
             Sighting.description,
             Sighting.created_at,
+            Sighting.seen_at,
             Sighting.last_seen_at,
             Sighting.kind,
             Sighting.hearts_count,
@@ -909,11 +958,12 @@ def nearby_since_missing(
         .where(
             Sighting.kind == "sighting",
             Sighting.status == "active",
-            Sighting.created_at >= missing.created_at,
+            func.coalesce(Sighting.seen_at, Sighting.created_at)
+            >= _effective_seen(missing),
             Sighting.lat.between(missing.lat - dlat, missing.lat + dlat),
             Sighting.lng.between(missing.lng - dlng, missing.lng + dlng),
         )
-        .order_by(Sighting.created_at.desc())
+        .order_by(func.coalesce(Sighting.seen_at, Sighting.created_at).desc())
     ).all()
 
     out: list[NearbyDot] = []
@@ -929,6 +979,7 @@ def nearby_since_missing(
                 confirmations_count=r.confirmations_count,
                 description=r.description,
                 created_at=r.created_at,
+                seen_at=r.seen_at,
                 thumbnail_url=_thumb_url(r.id),
                 stale=_is_stale(r.last_seen_at or r.created_at),
                 kind=r.kind,
@@ -1295,6 +1346,7 @@ def update_sighting(
     cat_name: str | None = Form(None),
     contact: str | None = Form(None),
     contact_public: bool | None = Form(None),
+    seen_at: str | None = Form(None),
     ident: Identity = Depends(writable_identity),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -1318,6 +1370,14 @@ def update_sighting(
             raise HTTPException(status_code=400, detail="Coordinates out of range.")
         sighting.lat = lat
         sighting.lng = lng
+    if seen_at is not None:
+        new_seen = _parse_seen_at(seen_at)
+        if new_seen is not None and new_seen >= _aware(sighting.created_at):
+            # Not before it was posted: that's the default, stored as NULL.
+            new_seen = None
+        sighting.seen_at = new_seen
+        if sighting.confirmations_count == 0:
+            sighting.last_seen_at = new_seen or sighting.created_at
     if sighting.kind == "missing":
         if cat_name is not None:
             sighting.cat_name = _normalize_cat_name(cat_name)
