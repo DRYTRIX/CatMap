@@ -73,6 +73,9 @@ class Settings(BaseSettings):
     cat_detection_animal_threshold: float = 0.30
     cat_detection_strict: bool = True
     cat_detection_model_path: str = "models/yolov10s.onnx"
+    # Photo matching for missing cats (appearance embeddings).
+    cat_match_enabled: bool = True
+    cat_match_model_path: str = "models/dinov2-small-q.onnx"
 
     # Error tracking (Sentry). Empty DSN disables it entirely.
     sentry_dsn: str = ""

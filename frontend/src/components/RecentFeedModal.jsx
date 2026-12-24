@@ -3,7 +3,7 @@ import { seenTime } from "../lib/seenAt";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import { assetUrl, fetchRecent } from "../api";
+import { assetUrl, fetchRecent, fetchStats } from "../api";
 import { getPosition, locateErrorKey } from "../lib/geolocate";
 import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
@@ -17,13 +17,27 @@ const TABS = [
   { id: "reunited", kind: "missing", status: "found", exclude_outcome: "deceased" },
 ];
 
+/** Whole days a missing cat was gone (from when it went missing to found). */
+function daysMissing(d) {
+  if (!d.resolved_at) return null;
+  const start = new Date(d.seen_at || d.created_at).getTime();
+  const days = Math.floor((new Date(d.resolved_at).getTime() - start) / 864e5);
+  return Number.isFinite(days) ? Math.max(0, days) : null;
+}
+
+function initialTab() {
+  const tab = new URLSearchParams(window.location.search).get("tab");
+  return TABS.some((x) => x.id === tab) ? tab : "all";
+}
+
 export default function RecentFeedModal({ onClose, onSelect }) {
   const { t } = useTranslation();
   const toast = useToast();
   const [items, setItems] = useState(null);
   const [error, setError] = useState(null);
   const [sort, setSort] = useState("recent");
-  const [tab, setTab] = useState("all");
+  const [tab, setTab] = useState(initialTab);
+  const [reunited, setReunited] = useState(null);
   const [query, setQuery] = useState("");
   const [debouncedQ, setDebouncedQ] = useState("");
   const [nearMe, setNearMe] = useState(false);
@@ -55,6 +69,22 @@ export default function RecentFeedModal({ onClose, onSelect }) {
   useEffect(() => {
     setOffset(0);
   }, [sort, tab, debouncedQ, nearCoords]);
+
+  // Keep the tab in the URL so "/?screen=recent&tab=reunited" can be shared.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("screen") !== "recent") return;
+    if (tab === "all") params.delete("tab");
+    else params.set("tab", tab);
+    window.history.replaceState(window.history.state, "", `/?${params}`);
+  }, [tab]);
+
+  useEffect(() => {
+    if (tab !== "reunited" || reunited !== null) return;
+    fetchStats()
+      .then((s) => setReunited(s.reunited ?? 0))
+      .catch(() => {});
+  }, [tab, reunited]);
 
   useEffect(() => {
     let active = true;
@@ -156,6 +186,13 @@ export default function RecentFeedModal({ onClose, onSelect }) {
         </label>
       </div>
 
+      {tab === "reunited" && reunited > 0 && (
+        <p className="reunited-banner">
+          <span aria-hidden="true">🏠 </span>
+          {t("recentFeed.reunitedCount", { count: reunited })}
+        </p>
+      )}
+
       {items === null && (
         <>
           <div className="skeleton skeleton-line" />
@@ -172,11 +209,10 @@ export default function RecentFeedModal({ onClose, onSelect }) {
       {items && items.length > 0 && (
         <div className="sighting-list" role="list">
           {items.map((d) => (
+            <div key={d.id} role="listitem">
             <button
-              key={d.id}
               type="button"
               className="sighting-list-item"
-              role="listitem"
               onClick={() => onSelect(d.id)}
             >
               <img
@@ -194,15 +230,27 @@ export default function RecentFeedModal({ onClose, onSelect }) {
                   )}
                   {sightingTitle(d, t)}
                 </p>
-                <p className="sighting-list-meta">
-                  🐱 {timeAgo(seenTime(d))} ·{" "}
-                  {t("common.confirmations", { count: d.confirmations_count })}
-                  {d.kind === "missing" && d.status === "found" && (
-                    <> · {t("sighting.foundBadge")}</>
-                  )}
-                </p>
+                {d.kind === "missing" && d.status === "found" ? (
+                  <>
+                    <p className="sighting-list-meta">
+                      {t(`sighting.outcome.${d.found_outcome || "returned_home"}`)}
+                      {daysMissing(d) !== null && (
+                        <> · {t("recentFeed.missingFor", { count: daysMissing(d) })}</>
+                      )}
+                    </p>
+                    {d.story_public && d.found_story && (
+                      <p className="reunion-story">“{d.found_story}”</p>
+                    )}
+                  </>
+                ) : (
+                  <p className="sighting-list-meta">
+                    🐱 {timeAgo(seenTime(d))} ·{" "}
+                    {t("common.confirmations", { count: d.confirmations_count })}
+                  </p>
+                )}
               </div>
             </button>
+            </div>
           ))}
         </div>
       )}

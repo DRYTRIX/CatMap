@@ -87,9 +87,16 @@ class Sighting(Base):
     seen_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    # Appearance embedding of the primary photo (see cat_match). NULL = not
+    # computed yet; a 1-byte marker = computed but unusable (no clear cat).
+    embedding: Mapped[bytes | None] = mapped_column(
+        LargeBinary, nullable=True, deferred=True
+    )
     # Missing-cat resolution: how it ended, an optional short story, and when.
     found_outcome: Mapped[str | None] = mapped_column(String(24), nullable=True)
     found_story: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Owner opted in to featuring the reunion on the public Reunited page.
+    story_public: Mapped[bool] = mapped_column(default=False, nullable=False)
     resolved_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
@@ -177,6 +184,9 @@ class Photo(Base):
     contributor_token: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_now, nullable=False
+    )
+    embedding: Mapped[bytes | None] = mapped_column(
+        LargeBinary, nullable=True, deferred=True
     )
 
     sighting: Mapped["Sighting"] = relationship(back_populates="photos")

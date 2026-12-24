@@ -25,12 +25,14 @@ from ..database import get_db
 from ..deps import no_cache
 from ..identity import Identity, identity, optional_identity, writable_identity
 from ..images import InvalidImageError, extract_gps, process_upload
+from ..matching import index_post
 from ..models import Confirmation, Heart, Photo, Report, Sighting, Watch
 from ..notifications import notify_sighting_created, notify_sighting_reported
 from ..ratelimit import limiter
 from ..schemas import (
     ConfirmResult,
     CreateSightingResult,
+    MissingMatch,
     NearbyDot,
     PhotoOut,
     PrivateMessageResult,
@@ -189,6 +191,7 @@ def _detail(
         "hearts_count": int(getattr(s, "hearts_count", 0) or 0),
         "found_outcome": s.found_outcome,
         "found_story": s.found_story,
+        "story_public": bool(getattr(s, "story_public", False)),
         "resolved_at": s.resolved_at,
     }
 
@@ -623,6 +626,8 @@ async def create_sighting(
     db.add(sighting)
     db.commit()
     db.refresh(sighting)
+    # Describe the photos for missing-cat matching first: the alerts below use it.
+    background_tasks.add_task(index_post, sighting.id)
     background_tasks.add_task(
         notify_sighting_created,
         sighting_id=sighting.id,
@@ -932,16 +937,22 @@ def nearby_since_missing(
 ) -> list[NearbyDot]:
     """Sightings near a missing report since the cat went missing, newest first.
 
-    Same radius as the owner alerts, so the list is everything those alerts
-    covered plus whatever was already posted before the report.
+    Same rules as the owner alerts, so the list is everything those alerts
+    covered plus whatever was already posted before the report: every sighting
+    within MISSING_MATCH_RADIUS_KM, and look-alikes up to
+    MISSING_LOOKALIKE_RADIUS_KM.
     """
-    from ..user_notifications import MISSING_MATCH_RADIUS_KM, _haversine_km
+    from ..user_notifications import (
+        MISSING_LOOKALIKE_RADIUS_KM,
+        MISSING_MATCH_RADIUS_KM,
+        _haversine_km,
+    )
 
     missing = db.get(Sighting, sighting_id)
     if missing is None or missing.kind != "missing" or missing.status not in ("active", "found"):
         raise HTTPException(status_code=404, detail="Sighting not found.")
 
-    dlat = MISSING_MATCH_RADIUS_KM / 111.0
+    dlat = MISSING_LOOKALIKE_RADIUS_KM / 111.0
     dlng = dlat / max(math.cos(math.radians(missing.lat)), 0.01)
     rows = db.execute(
         select(
@@ -967,11 +978,28 @@ def nearby_since_missing(
         .order_by(func.coalesce(Sighting.seen_at, Sighting.created_at).desc())
     ).all()
 
+    from ..cat_match import MATCH_STRONG
+    from ..matching import scores_for
+
+    dist_of = {r.id: _haversine_km(missing.lat, missing.lng, r.lat, r.lng) for r in rows}
+    near = [r for r in rows if dist_of[r.id] <= MISSING_MATCH_RADIUS_KM][:NEARBY_SINCE_LIMIT]
+    far = [
+        r for r in rows if MISSING_MATCH_RADIUS_KM < dist_of[r.id] <= MISSING_LOOKALIKE_RADIUS_KM
+    ][:NEARBY_SINCE_LIMIT]
+    scores = scores_for(db, missing, [r.id for r in near + far])
+    db.commit()  # keep embeddings computed on the way
+
+    def _alike(r) -> bool:
+        score = scores.get(r.id)
+        return score is not None and score >= MATCH_STRONG
+
+    keep = {r.id for r in near} | {r.id for r in far if _alike(r)}
     out: list[NearbyDot] = []
-    for r in rows:
-        dist = _haversine_km(missing.lat, missing.lng, r.lat, r.lng)
-        if dist > MISSING_MATCH_RADIUS_KM:
+    for r in rows:  # still newest first
+        if r.id not in keep:
             continue
+        dist = dist_of[r.id]
+        score = scores.get(r.id)
         out.append(
             NearbyDot(
                 id=r.id,
@@ -986,11 +1014,86 @@ def nearby_since_missing(
                 kind=r.kind,
                 hearts_count=int(r.hearts_count or 0),
                 distance_km=round(dist, 1),
+                similarity=score,
+                looks_alike=score is not None and score >= MATCH_STRONG,
             )
         )
-        if len(out) >= NEARBY_SINCE_LIMIT:
-            break
     return out
+
+
+MISSING_MATCH_LIMIT = 5
+
+
+@router.get("/{sighting_id}/missing-matches", response_model=list[MissingMatch])
+def missing_matches(
+    sighting_id: str,
+    db: Session = Depends(get_db),
+    _: None = Depends(no_cache),
+) -> list[MissingMatch]:
+    """Open missing-cat reports nearby that this sighting's photo looks like.
+
+    Helps the person who spotted a cat: "could this be Luna, missing 2 km
+    away?". Only reports of cats that went missing before this sighting, and
+    only photo matches (empty without the matching model).
+    """
+    from ..cat_match import MATCH_POSSIBLE, MATCH_STRONG
+    from ..matching import scores_for
+    from ..user_notifications import (
+        MISSING_LOOKALIKE_RADIUS_KM,
+        MISSING_MATCH_WINDOW,
+        _haversine_km,
+    )
+
+    spotted = db.get(Sighting, sighting_id)
+    if spotted is None or spotted.kind != "sighting" or spotted.status != "active":
+        raise HTTPException(status_code=404, detail="Sighting not found.")
+
+    seen = _aware(_effective_seen(spotted))
+    dlat = MISSING_LOOKALIKE_RADIUS_KM / 111.0
+    dlng = dlat / max(math.cos(math.radians(spotted.lat)), 0.01)
+    rows = db.execute(
+        select(
+            Sighting.id,
+            Sighting.lat,
+            Sighting.lng,
+            Sighting.cat_name,
+            Sighting.created_at,
+            Sighting.seen_at,
+        ).where(
+            Sighting.kind == "missing",
+            Sighting.status == "active",
+            Sighting.created_at >= datetime.now(UTC) - MISSING_MATCH_WINDOW,
+            Sighting.lat.between(spotted.lat - dlat, spotted.lat + dlat),
+            Sighting.lng.between(spotted.lng - dlng, spotted.lng + dlng),
+        )
+    ).all()
+    near = []
+    for r in rows:
+        dist = _haversine_km(spotted.lat, spotted.lng, r.lat, r.lng)
+        missing_since = _aware(r.seen_at or r.created_at)
+        # Seen (well) before the cat went missing: can't be it.
+        if dist <= MISSING_LOOKALIKE_RADIUS_KM and missing_since <= seen + timedelta(days=1):
+            near.append((r, dist))
+    near.sort(key=lambda x: x[1])
+    scores = scores_for(db, spotted, [r.id for r, _ in near[:20]])
+    db.commit()
+
+    out = [
+        MissingMatch(
+            id=r.id,
+            cat_name=r.cat_name,
+            thumbnail_url=_thumb_url(r.id),
+            distance_km=round(dist, 1),
+            similarity=score,
+            looks_alike=score >= MATCH_STRONG,
+            created_at=r.created_at,
+            seen_at=r.seen_at,
+        )
+        for r, dist in near
+        if (score := scores.get(r.id)) is not None and score >= MATCH_POSSIBLE
+    ]
+    out.sort(key=lambda m: -m.similarity)
+    return out[:MISSING_MATCH_LIMIT]
 
 
 @router.get("/{sighting_id}", response_model=SightingDetail)
@@ -1173,6 +1276,7 @@ async def add_photos(
 
     db.commit()
     db.refresh(sighting)
+    background_tasks.add_task(index_post, sighting.id)
 
     if sighting.creator_token and sighting.creator_token not in ident.tokens:
         from ..user_notifications import notify_photo_added
@@ -1454,6 +1558,7 @@ def mark_found(
     background_tasks: BackgroundTasks,
     outcome: str = Form("returned_home"),
     story: str | None = Form(None),
+    story_public: bool = Form(False),
     ident: Identity = Depends(writable_identity),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -1474,6 +1579,8 @@ def mark_found(
     sighting.status = "found"
     sighting.found_outcome = outcome
     sighting.found_story = (story or "").strip()[:500] or None
+    # Only happy endings are featured, and only when the owner says so.
+    sighting.story_public = bool(story_public) and outcome != "deceased"
     sighting.resolved_at = datetime.now(UTC)
     db.commit()
     db.refresh(sighting)

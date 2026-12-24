@@ -20,7 +20,21 @@ def get_stats(db: Session = Depends(get_db), _: None = Depends(no_cache)) -> dic
     total = db.scalar(
         select(func.count()).select_from(Sighting).where(Sighting.status == "active")
     )
-    return {"total_cats": int(total or 0)}
+    return {"total_cats": int(total or 0), "reunited": _reunited_count(db)}
+
+
+def _reunited(*extra):
+    """Missing-cat posts that ended well."""
+    return (
+        Sighting.status == "found",
+        Sighting.kind == "missing",
+        (Sighting.found_outcome.is_(None)) | (Sighting.found_outcome != "deceased"),
+        *extra,
+    )
+
+
+def _reunited_count(db: Session) -> int:
+    return int(db.scalar(select(func.count()).select_from(Sighting).where(*_reunited())) or 0)
 
 
 def _share(true_count: int, known_count: int) -> float | None:
@@ -58,11 +72,7 @@ def get_stats_detail(
     return {
         "total_cats": count(active),
         "missing_active": count(active, Sighting.kind == "missing"),
-        "reunited": count(
-            Sighting.status == "found",
-            Sighting.kind == "missing",
-            (Sighting.found_outcome.is_(None)) | (Sighting.found_outcome != "deceased"),
-        ),
+        "reunited": count(*_reunited()),
         "confirmations_total": int(
             db.scalar(
                 select(func.count())

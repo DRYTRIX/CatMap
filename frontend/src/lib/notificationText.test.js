@@ -29,6 +29,19 @@ describe("notificationText", () => {
     expect(text("missing_match", { distance_km: 0.4 }).title).toBe("Kat gezien bij je vermiste kat");
   });
 
+  it("says 'looks like' when the photos match", () => {
+    const { title, body } = text("missing_match", {
+      cat_name: "Luna",
+      distance_km: 6.5,
+      looks_alike: true,
+    });
+    expect(title).toBe("Kat gezien die op Luna lijkt");
+    expect(body).toBe("6,5 km van je melding. Bekijk de foto — zou het Luna kunnen zijn?");
+    expect(text("missing_match", { distance_km: 1, looks_alike: true }).title).toBe(
+      "Kat gezien die op je vermiste kat lijkt",
+    );
+  });
+
   it("uses plural forms and the post kind", () => {
     expect(text("photo_added", { photo_count: 1 }).body).toMatch(/^Er is 1 nieuwe foto/);
     expect(text("photo_added", { photo_count: 3 }).body).toMatch(/^Er zijn 3 nieuwe foto's/);

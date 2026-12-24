@@ -125,7 +125,11 @@
       "sightings": "Sightings",
       "missing": "Missing",
       "reunited": "Reunited"
-    }
+    },
+    "reunitedCount_one": "{{count}} cat reunited through CatMap",
+    "reunitedCount_other": "{{count}} cats reunited through CatMap",
+    "missingFor_one": "after {{count}} day",
+    "missingFor_other": "after {{count}} days"
   },
   "reportIssue": {
     "title": "Report an issue",
@@ -315,7 +319,8 @@
       "returned_home": "Returned home",
       "found_by_others": "Found by someone else",
       "deceased": "Sadly, the cat passed away"
-    }
+    },
+    "storyPublic": "Feature our story on CatMap's “Reunited” page"
   },
   "catProfile": {
     "title": "Cat profile",
@@ -428,7 +433,11 @@
         "title": "Cat spotted near your missing cat",
         "titleNamed": "Cat spotted near where {{name}} went missing",
         "body": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be your cat?",
-        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be {{name}}?"
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Could it be {{name}}?",
+        "titleLookalike": "A cat that looks like your missing cat was spotted",
+        "titleLookalikeNamed": "A cat that looks like {{name}} was spotted",
+        "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be your cat?",
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?"
       }
     }
   },
@@ -690,7 +699,8 @@
     "exportHint": "Download public sightings (no personal details).",
     "exportArea": "Area",
     "areaView": "Current map view",
-    "areaWorld": "Worldwide (newest 5000)"
+    "areaWorld": "Worldwide (newest 5000)",
+    "readStories": "Read their stories"
   },
   "merge": {
     "button": "Same cat as another profile?",
@@ -710,7 +720,18 @@
   "missingNearby": {
     "title": "Spotted nearby since it went missing",
     "empty": "No sightings within 3 km since then yet.",
-    "emptyMine": "No sightings within 3 km yet. We'll alert you as soon as there is one.",
-    "distance": "{{distance, number(maximumFractionDigits: 1)}} km away"
+    "emptyMine": "No sightings within 3 km yet. We'll alert you as soon as there is one — and about look-alikes up to 10 km away.",
+    "distance": "{{distance, number(maximumFractionDigits: 1)}} km away",
+    "looksLike": "Looks alike",
+    "looksLikeNamed": "Looks like {{name}}"
+  },
+  "missingMatches": {
+    "title": "Could this be a missing cat?",
+    "titleNamed": "Could this be {{name}}?",
+    "hint": "A cat that went missing nearby looks like this one. Compare the photos before contacting the owner.",
+    "veryAlike": "Looks very alike",
+    "alike": "Looks alike",
+    "unnamed": "Missing cat",
+    "meta": "Missing · {{distance, number(maximumFractionDigits: 1)}} km away"
   }
 }

@@ -30,12 +30,12 @@ describe("Modal", () => {
 
   it("calls onClose when the backdrop is clicked, but not the panel", () => {
     const onClose = vi.fn();
-    const { container } = renderModal(onClose);
+    renderModal(onClose);
 
     fireEvent.mouseDown(screen.getByRole("dialog"));
     expect(onClose).not.toHaveBeenCalled();
 
-    fireEvent.mouseDown(container.querySelector(".overlay"));
+    fireEvent.mouseDown(document.body.querySelector(".overlay"));
     expect(onClose).toHaveBeenCalled();
   });
 });

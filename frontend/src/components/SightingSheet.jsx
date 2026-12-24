@@ -22,6 +22,7 @@ import CommentThread from "./CommentThread";
 import SightingPhotos from "./SightingPhotos";
 import MissingCard from "./MissingCard";
 import MissingNearby from "./MissingNearby";
+import MissingMatches from "./MissingMatches";
 import ReportSheet from "./ReportSheet";
 import SimilarSheet from "./SimilarSheet";
 // Lazy-loaded: pulls jspdf / html-to-image / qrcode / map compositor out of the
@@ -97,6 +98,7 @@ export default function SightingSheet({
   const [confirmAction, setConfirmAction] = useState(null);
   const [foundOutcome, setFoundOutcome] = useState("returned_home");
   const [foundStory, setFoundStory] = useState("");
+  const [foundStoryPublic, setFoundStoryPublic] = useState(true);
   const [similarOpen, setSimilarOpen] = useState(false);
   const [similar, setSimilar] = useState(null);
   const [linking, setLinking] = useState(false);
@@ -360,7 +362,11 @@ export default function SightingSheet({
         onChanged?.();
         onClose();
       } else if (action === "found") {
-        await markFound(id, { outcome: foundOutcome, story: foundStory });
+        await markFound(id, {
+          outcome: foundOutcome,
+          story: foundStory,
+          storyPublic: foundStoryPublic && foundOutcome !== "deceased",
+        });
         track("sighting_found");
         toast.success(t("sighting.foundSuccess"));
         onChanged?.();
@@ -430,7 +436,15 @@ export default function SightingSheet({
             <MissingCard data={data} sightingId={data.id} mine={mine} isFound={isFound} />
           )}
           {isMissing && !isFound && (
-            <MissingNearby sightingId={data.id} mine={mine} onSelect={onSightingSelect} />
+            <MissingNearby
+              sightingId={data.id}
+              catName={data.cat_name}
+              mine={mine}
+              onSelect={onSightingSelect}
+            />
+          )}
+          {!isMissing && data.status === "active" && (
+            <MissingMatches sightingId={data.id} onSelect={onSightingSelect} />
           )}
 
           {data.status === "pending" && (
@@ -698,6 +712,16 @@ export default function SightingSheet({
             onChange={(e) => setFoundStory(e.target.value)}
           />
         </div>
+        {foundOutcome !== "deceased" && (
+          <label className="checkbox-row">
+            <input
+              type="checkbox"
+              checked={foundStoryPublic}
+              onChange={(e) => setFoundStoryPublic(e.target.checked)}
+            />
+            {t("sighting.storyPublic")}
+          </label>
+        )}
       </ConfirmDialog>
       <ConfirmDialog
         open={confirmAction === "delete"}

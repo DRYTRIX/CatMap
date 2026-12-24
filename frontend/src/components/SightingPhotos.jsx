@@ -39,10 +39,13 @@ export default function SightingPhotos({
       {data.photos.length > 1 && (
         <div className="photo-thumbs" role="list">
           {data.photos.map((p, i) => (
-            <div key={p.id} className={`photo-thumb-wrap ${i === activePhoto ? "is-active" : ""}`}>
+            <div
+              key={p.id}
+              className={`photo-thumb-wrap ${i === activePhoto ? "is-active" : ""}`}
+              role="listitem"
+            >
               <button
                 type="button"
-                role="listitem"
                 className={`photo-thumb ${i === activePhoto ? "is-active" : ""}`}
                 aria-label={t("sighting.photoOf", { index: i + 1, total: data.photos.length })}
                 aria-current={i === activePhoto}

@@ -25,3 +25,17 @@ jobs:
           curl --fail-with-body -sS -X POST \
             -H "X-Admin-Token: $ADMIN_TOKEN" \
             "${API_URL%/}/api/admin/jobs/missing-reminders"
+
+      - name: Describe older photos for missing-cat matching
+        # New posts are described on upload; this catches up older ones in
+        # daily batches. Harmless when the matching model isn't available.
+        env:
+          API_URL: ${{ secrets.CATMAP_API_URL }}
+          ADMIN_TOKEN: ${{ secrets.CATMAP_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$API_URL" ] || [ -z "$ADMIN_TOKEN" ]; then
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST --max-time 600 \
+            -H "X-Admin-Token: $ADMIN_TOKEN" \
+            "${API_URL%/}/api/admin/jobs/index-photos?limit=200"
