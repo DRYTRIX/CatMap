@@ -71,6 +71,11 @@
         "titleLookalikeNamed": "A cat that looks like {{name}} was spotted",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be your cat?",
         "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?"
+      },
+      "cat_sighting": {
+        "title": "New sighting of a cat you follow",
+        "titleNamed": "New sighting of {{name}}",
+        "body": "Open CatMap to see where they were spotted."
       }
     },
     "nl": {
@@ -144,6 +149,11 @@
         "titleLookalikeNamed": "Kat gezien die op {{name}} lijkt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het je kat kunnen zijn?",
         "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?"
+      },
+      "cat_sighting": {
+        "title": "Nieuwe melding van een kat die je volgt",
+        "titleNamed": "Nieuwe melding van {{name}}",
+        "body": "Open CatMap om te zien waar ze gezien zijn."
       }
     },
     "de": {
@@ -217,6 +227,11 @@
         "titleLookalikeNamed": "Katze gesehen, die {{name}} ähnelt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es deine Katze sein?",
         "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?"
+      },
+      "cat_sighting": {
+        "title": "Neue Sichtung einer Katze, der du folgst",
+        "titleNamed": "Neue Sichtung von {{name}}",
+        "body": "Öffne CatMap, um zu sehen, wo sie gesehen wurde."
       }
     },
     "fr": {
@@ -290,6 +305,11 @@
         "titleLookalikeNamed": "Un chat qui ressemble à {{name}} a été vu",
         "bodyLookalike": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce votre chat ?",
         "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?"
+      },
+      "cat_sighting": {
+        "title": "Nouveau signalement d'un chat que vous suivez",
+        "titleNamed": "Nouveau signalement de {{name}}",
+        "body": "Ouvrez CatMap pour voir où il a été vu."
       }
     }
   },

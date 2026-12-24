@@ -29,6 +29,7 @@ import { shareLink } from "../lib/share";
 import { track } from "../analytics";
 import { catShareUrl } from "../lib/publicUrl";
 import { catIcon } from "../lib/markers";
+import CareSection from "./CareSection";
 import MergeSuggestions from "./MergeSuggestions";
 import Modal from "./Modal";
 import { useToast } from "./Toast";
@@ -38,7 +39,7 @@ import { useToast } from "./Toast";
  *
  * Props: id, onClose, onSelectSighting(id)
  */
-export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenCat }) {
+export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenCat, onOpenAccount }) {
   const { t } = useTranslation();
   const toast = useToast();
   const [data, setData] = useState(null);
@@ -276,6 +277,8 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
               </button>
             </div>
           )}
+
+          <CareSection catId={id} onOpenAccount={onOpenAccount} onFollowChanged={() => load()} />
 
           <MergeSuggestions
             catId={id}

@@ -2731,3 +2731,134 @@ input[type="range"] {
   align-items: baseline;
   gap: 6px;
 }
+
+/* ---------- Caretakers & care log ---------- */
+.care-section {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md, 12px);
+  background: var(--surface-2);
+}
+.care-section h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.care-section .hint {
+  margin: 0 0 10px;
+}
+.care-form {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.care-form .row {
+  align-items: center;
+  justify-content: space-between;
+}
+.care-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.care-chip {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-700, inherit);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.care-chip.is-active {
+  border-color: var(--amber-600, #d97706);
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 700;
+}
+[data-theme="dark"] .care-chip.is-active {
+  background: #78350f;
+  color: #fef3c7;
+}
+.care-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.care-log li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.care-log-icon {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.care-log-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.care-log-meta {
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+/* ---------- Your impact & badges ---------- */
+.impact-badges-title {
+  margin: 4px 0 8px;
+  font-size: 14px;
+}
+.badge-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+.badge {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--r-md, 12px);
+  border: 1px dashed var(--line, #cbd5e1);
+  color: var(--ink-500);
+}
+.badge-icon {
+  grid-row: span 3;
+  font-size: 26px;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.badge-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+.badge-desc,
+.badge-progress {
+  font-size: 12px;
+}
+.badge-progress {
+  font-variant-numeric: tabular-nums;
+}
+.badge--earned {
+  border-style: solid;
+  border-color: var(--amber-500, #f59e0b);
+  background: #fffbeb;
+  color: #78350f;
+}
+.badge--earned .badge-icon {
+  filter: none;
+  opacity: 1;
+}
+[data-theme="dark"] .badge--earned {
+  background: #451a03;
+  color: #fef3c7;
+}

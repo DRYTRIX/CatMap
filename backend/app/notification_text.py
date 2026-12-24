@@ -103,6 +103,8 @@ def render_notification(
         return t("title"), t(f"body_{_plural_key(language, count)}", count=count)
     if ntype == "private_tip":
         return t("title"), _clean(p.get("message"))[:120] or t("body")
+    if ntype == "cat_sighting":
+        return (t("titleNamed", name=name) if name else t("title")), t("body")
     if ntype == "missing_reminder":
         return t("title"), (t("bodyNamed", name=name) if name else t("body"))
     if ntype == "cat_merge_suggested":

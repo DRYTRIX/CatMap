@@ -21,6 +21,7 @@ from .ratelimit import limiter
 from .routers import (
     admin,
     auth,
+    care,
     cats,
     comments,
     hearts,
@@ -137,6 +138,7 @@ for api_prefix, in_schema in (("/api", True), ("/api/v1", False)):
     app.include_router(comments.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(notifications.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(cats.router, prefix=api_prefix, include_in_schema=in_schema)
+    app.include_router(care.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(watches.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(hearts.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(auth.router, prefix=api_prefix, include_in_schema=in_schema)

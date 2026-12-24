@@ -480,6 +480,7 @@ function AppShell() {
           onClose={closeScreen}
           onSelectSighting={openSighting}
           onOpenCat={openCat}
+          onOpenAccount={() => switchScreen("account")}
         />
       )}
 

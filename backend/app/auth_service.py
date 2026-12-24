@@ -9,7 +9,7 @@ from datetime import UTC, datetime, timedelta
 from fastapi import HTTPException
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token as google_id_token
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session, selectinload
 
 from .config import get_settings
@@ -19,7 +19,9 @@ from .email import (
     send_verification_email,
 )
 from .models import (
+    CareLogEntry,
     Cat,
+    CatCaretaker,
     Comment,
     Confirmation,
     EmailToken,
@@ -562,6 +564,14 @@ def delete_account(
         ).scalars().all()
         for c in comments:
             db.delete(c)
+    # Explicit rather than relying on FK cascades (SQLite doesn't enforce them).
+    db.execute(delete(CatCaretaker).where(CatCaretaker.user_id == user.id))
+    if delete_content:
+        db.execute(delete(CareLogEntry).where(CareLogEntry.user_id == user.id))
+    else:  # care log entries stay, anonymous
+        db.execute(
+            update(CareLogEntry).where(CareLogEntry.user_id == user.id).values(user_id=None)
+        )
     # Hearts keep device_token but clear user_id via ON DELETE SET NULL;
     # devices/sessions/identities cascade from user delete.
     db.execute(delete(UserDevice).where(UserDevice.user_id == user.id))
@@ -665,4 +675,21 @@ def export_account(db: Session, user: User) -> dict:
         "confirmations": confirmations,
         "watches": watches,
         "hearts": hearts,
+        "caring_for": [
+            {"cat_id": c.cat_id, "since": c.created_at.isoformat() if c.created_at else None}
+            for c in db.execute(
+                select(CatCaretaker).where(CatCaretaker.user_id == user.id)
+            ).scalars().all()
+        ],
+        "care_log": [
+            {
+                "cat_id": e.cat_id,
+                "kind": e.kind,
+                "note": e.note,
+                "created_at": e.created_at.isoformat() if e.created_at else None,
+            }
+            for e in db.execute(
+                select(CareLogEntry).where(CareLogEntry.user_id == user.id)
+            ).scalars().all()
+        ],
     }

@@ -427,3 +427,30 @@ class HeartResult(BaseModel):
 class HeartImportResult(BaseModel):
     imported: int
     skipped: int
+
+
+class CareEntryOut(BaseModel):
+    id: str
+    kind: str
+    note: str | None = None
+    created_at: datetime
+    by_me: bool = False
+
+
+class CareOut(BaseModel):
+    caretakers_count: int
+    is_caretaker: bool
+    last_fed_at: datetime | None = None
+    log: list[CareEntryOut]
+
+
+class ImpactBadge(BaseModel):
+    id: str
+    earned: bool
+    progress: int
+    target: int
+
+
+class ImpactOut(BaseModel):
+    stats: dict[str, int]
+    badges: list[ImpactBadge]

@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from .database import SessionLocal
 from .email import send_notification_email
 from .models import (
+    Cat,
     Comment,
     Confirmation,
     Notification,
@@ -52,6 +53,7 @@ EMAIL_CATEGORY = {
     "watch_confirmed": "following",
     "sighting_found": "following",
     "sighting_gone": "following",
+    "cat_sighting": "following",
     "missing_nearby": "nearby",
     "missing_match": "activity",
     "sighting_nearby": "nearby",
@@ -1003,3 +1005,35 @@ def send_weekly_digest(now: datetime | None = None) -> int:
     finally:
         db.close()
     return sent
+
+
+def notify_cat_sighting(*, cat_id: str, sighting_id: str, exclude_tokens: frozenset[str]) -> None:
+    """Followers (incl. caretakers) of a cat profile: a new sighting was added to it."""
+    db = _session()
+    try:
+        cat = db.get(Cat, cat_id)
+        if cat is None:
+            return
+        name = cat.name or ""
+        recipients = {
+            t
+            for t in db.scalars(
+                select(Watch.device_token).where(
+                    Watch.target_type == "cat", Watch.target_id == cat_id
+                )
+            ).all()
+            if t and t not in exclude_tokens
+        }
+    finally:
+        db.close()
+    title = f"New sighting of {name}" if name else "New sighting of a cat you follow"
+    for token in recipients:
+        notify_inbox_and_push(
+            recipient_token=token,
+            ntype="cat_sighting",
+            title=title,
+            body="Open CatMap to see where they were spotted.",
+            sighting_id=sighting_id,
+            payload={"cat_name": name, "cat_id": cat_id},
+            url=f"/?c={cat_id}",
+        )

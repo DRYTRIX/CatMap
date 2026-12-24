@@ -11,10 +11,11 @@ from .. import auth_service
 from ..config import get_settings
 from ..database import get_db
 from ..identity import Identity, require_user, writable_identity
+from ..impact import compute_impact
 from ..models import User
 from ..notification_text import request_language
 from ..ratelimit import limiter
-from ..schemas import AuthSessionOut, EmailPrefsOut, MessageOut, UserOut
+from ..schemas import AuthSessionOut, EmailPrefsOut, ImpactOut, MessageOut, UserOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 settings = get_settings()
@@ -180,6 +181,16 @@ def me(
             user = _reload_user(db, user.id)
             device_claimed = claimed
     return _user_out(user, device_claimed=device_claimed, device_claim_reason=reason)
+
+
+@router.get("/impact", response_model=ImpactOut)
+def impact(
+    ident: Identity = Depends(require_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    """What you've done on CatMap across all your devices, and the badges it earns."""
+    assert ident.user_id is not None
+    return compute_impact(db, tokens=ident.tokens, user_id=ident.user_id)
 
 
 @router.post("/verify-email", response_model=UserOut)

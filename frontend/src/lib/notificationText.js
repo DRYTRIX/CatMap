@@ -28,6 +28,11 @@ export function notificationText(type, payload, t, i18n) {
     case "private_tip":
       // The tip itself is the useful part; it's the sender's own words.
       return { title: t(`${base}.title`), body: clean(p.message).slice(0, 120) || t(`${base}.body`) };
+    case "cat_sighting":
+      return {
+        title: name ? t(`${base}.titleNamed`, { name }) : t(`${base}.title`),
+        body: t(`${base}.body`),
+      };
     case "missing_reminder":
       return {
         title: t(`${base}.title`),
