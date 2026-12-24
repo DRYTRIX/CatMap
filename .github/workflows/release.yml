@@ -176,6 +176,8 @@ jobs:
   ios-release:
     runs-on: macos-latest
     needs: validate-tag
+    outputs:
+      built: ${{ steps.asc_key.outputs.ready }}
     steps:
       - uses: actions/checkout@v7
 
@@ -242,9 +244,12 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           if [[ -z "$ASC_KEY_ID" || -z "$ASC_ISSUER_ID" || -z "$ASC_KEY_BASE64" || -z "$TEAM_ID" ]]; then
-            echo "::error::Missing one or more iOS signing secrets (APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY_BASE64, APPLE_TEAM_ID)"
-            exit 1
+            # Not an error: the Android build and the GitHub release still go out.
+            echo "::warning::iOS build skipped: set APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY_BASE64 and APPLE_TEAM_ID to build the iPhone app."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
           KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
           echo "$ASC_KEY_BASE64" | base64 -d > "$KEY_PATH"
           echo "key_path=$KEY_PATH" >> "$GITHUB_OUTPUT"
@@ -253,10 +258,12 @@ jobs:
           cp "$KEY_PATH" "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
 
       - name: Resolve Swift packages
+        if: steps.asc_key.outputs.ready == 'true'
         working-directory: frontend/ios/App
         run: xcodebuild -resolvePackageDependencies -project App.xcodeproj -scheme App
 
       - name: Archive signed iOS app
+        if: steps.asc_key.outputs.ready == 'true'
         working-directory: frontend/ios/App
         env:
           VERSION: ${{ needs.validate-tag.outputs.version }}
@@ -282,6 +289,7 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID"
 
       - name: Export IPA
+        if: steps.asc_key.outputs.ready == 'true'
         working-directory: frontend/ios/App
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -303,6 +311,7 @@ jobs:
             -authenticationKeyPath "$ASC_KEY_PATH"
 
       - name: Rename iOS artifact
+        if: steps.asc_key.outputs.ready == 'true'
         env:
           TAG: ${{ needs.validate-tag.outputs.tag }}
         run: |
@@ -315,6 +324,7 @@ jobs:
           cp "$IPA" "release-artifacts/catmap-${TAG}.ipa"
 
       - name: Upload iOS artifacts
+        if: steps.asc_key.outputs.ready == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: ios-release-${{ needs.validate-tag.outputs.tag }}
@@ -342,7 +352,7 @@ jobs:
           path: release-artifacts
 
       - name: Download iOS artifacts
-        if: needs.ios-release.result == 'success'
+        if: needs.ios-release.result == 'success' && needs.ios-release.outputs.built == 'true'
         uses: actions/download-artifact@v8
         with:
           name: ios-release-${{ needs.validate-tag.outputs.tag }}
