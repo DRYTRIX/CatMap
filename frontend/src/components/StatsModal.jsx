@@ -11,7 +11,7 @@ function pct(v) {
   return v == null ? "–" : `${Math.round(v * 100)}%`;
 }
 
-export default function StatsModal({ onClose, getBounds }) {
+export default function StatsModal({ onClose, getBounds, onShowReunited }) {
   const { t } = useTranslation();
   const [stats, setStats] = useState(null);
   const [error, setError] = useState(false);
@@ -61,6 +61,11 @@ export default function StatsModal({ onClose, getBounds }) {
               <div className="stat-tile" key={key}>
                 <dd>{value}</dd>
                 <dt>{t(`stats.${key}`)}</dt>
+                {key === "reunited" && value > 0 && onShowReunited && (
+                  <button type="button" className="stat-tile-link" onClick={onShowReunited}>
+                    {t("stats.readStories")}
+                  </button>
+                )}
               </div>
             ))}
           </dl>

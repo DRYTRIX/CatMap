@@ -506,6 +506,13 @@ function AppShell() {
       {screen === "stats" && (
         <StatsModal
           onClose={closeScreen}
+          onShowReunited={() => {
+            replaceNav((params) => {
+              params.set("screen", "recent");
+              params.set("tab", "reunited");
+            });
+            setScreen("recent");
+          }}
           getBounds={() => {
             const b = mapRef.current?.getBounds();
             return b

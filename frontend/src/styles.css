@@ -2626,6 +2626,43 @@ input[type="range"] {
   font-size: 12px;
   color: var(--ink-400);
 }
+/* column-reverse: the link sits above the number, so put it last visually. */
+.stat-tile-link {
+  order: -1;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-700, #b45309);
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.reunited-banner {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md, 12px);
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 700;
+}
+[data-theme="dark"] .reunited-banner {
+  background: #14532d;
+  color: #dcfce7;
+}
+.reunion-story {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-500);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .stat-bars {
   width: 100%;
   height: 80px;

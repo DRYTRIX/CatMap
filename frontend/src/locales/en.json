@@ -125,7 +125,11 @@
       "sightings": "Sightings",
       "missing": "Missing",
       "reunited": "Reunited"
-    }
+    },
+    "reunitedCount_one": "{{count}} cat reunited through CatMap",
+    "reunitedCount_other": "{{count}} cats reunited through CatMap",
+    "missingFor_one": "after {{count}} day",
+    "missingFor_other": "after {{count}} days"
   },
   "reportIssue": {
     "title": "Report an issue",
@@ -315,7 +319,8 @@
       "returned_home": "Returned home",
       "found_by_others": "Found by someone else",
       "deceased": "Sadly, the cat passed away"
-    }
+    },
+    "storyPublic": "Feature our story on CatMap's “Reunited” page"
   },
   "catProfile": {
     "title": "Cat profile",
@@ -691,7 +696,8 @@
     "exportHint": "Download public sightings (no personal details).",
     "exportArea": "Area",
     "areaView": "Current map view",
-    "areaWorld": "Worldwide (newest 5000)"
+    "areaWorld": "Worldwide (newest 5000)",
+    "readStories": "Read their stories"
   },
   "merge": {
     "button": "Same cat as another profile?",

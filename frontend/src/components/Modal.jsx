@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 
 // Shared stack of open modals. Nested modals (e.g. a ConfirmDialog rendered
@@ -50,7 +51,11 @@ export default function Modal({ onClose, labelledBy, className = "sheet", childr
 
   useSwipeToDismiss(panelRef, onClose);
 
-  return (
+  // Rendered on <body>: a modal opened from inside another sheet would
+  // otherwise be positioned relative to that sheet (its open animation's
+  // transform makes it the containing block for position: fixed) and end up
+  // off-screen when the sheet is scrolled.
+  return createPortal(
     <div className="overlay" onMouseDown={onClose}>
       <div
         ref={panelRef}
@@ -63,7 +68,8 @@ export default function Modal({ onClose, labelledBy, className = "sheet", childr
       >
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

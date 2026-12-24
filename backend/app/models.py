@@ -95,6 +95,8 @@ class Sighting(Base):
     # Missing-cat resolution: how it ended, an optional short story, and when.
     found_outcome: Mapped[str | None] = mapped_column(String(24), nullable=True)
     found_story: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Owner opted in to featuring the reunion on the public Reunited page.
+    story_public: Mapped[bool] = mapped_column(default=False, nullable=False)
     resolved_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

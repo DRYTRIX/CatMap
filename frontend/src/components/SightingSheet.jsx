@@ -98,6 +98,7 @@ export default function SightingSheet({
   const [confirmAction, setConfirmAction] = useState(null);
   const [foundOutcome, setFoundOutcome] = useState("returned_home");
   const [foundStory, setFoundStory] = useState("");
+  const [foundStoryPublic, setFoundStoryPublic] = useState(true);
   const [similarOpen, setSimilarOpen] = useState(false);
   const [similar, setSimilar] = useState(null);
   const [linking, setLinking] = useState(false);
@@ -361,7 +362,11 @@ export default function SightingSheet({
         onChanged?.();
         onClose();
       } else if (action === "found") {
-        await markFound(id, { outcome: foundOutcome, story: foundStory });
+        await markFound(id, {
+          outcome: foundOutcome,
+          story: foundStory,
+          storyPublic: foundStoryPublic && foundOutcome !== "deceased",
+        });
         track("sighting_found");
         toast.success(t("sighting.foundSuccess"));
         onChanged?.();
@@ -707,6 +712,16 @@ export default function SightingSheet({
             onChange={(e) => setFoundStory(e.target.value)}
           />
         </div>
+        {foundOutcome !== "deceased" && (
+          <label className="checkbox-row">
+            <input
+              type="checkbox"
+              checked={foundStoryPublic}
+              onChange={(e) => setFoundStoryPublic(e.target.checked)}
+            />
+            {t("sighting.storyPublic")}
+          </label>
+        )}
       </ConfirmDialog>
       <ConfirmDialog
         open={confirmAction === "delete"}

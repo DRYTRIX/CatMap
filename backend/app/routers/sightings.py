@@ -191,6 +191,7 @@ def _detail(
         "hearts_count": int(getattr(s, "hearts_count", 0) or 0),
         "found_outcome": s.found_outcome,
         "found_story": s.found_story,
+        "story_public": bool(getattr(s, "story_public", False)),
         "resolved_at": s.resolved_at,
     }
 
@@ -1557,6 +1558,7 @@ def mark_found(
     background_tasks: BackgroundTasks,
     outcome: str = Form("returned_home"),
     story: str | None = Form(None),
+    story_public: bool = Form(False),
     ident: Identity = Depends(writable_identity),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -1577,6 +1579,8 @@ def mark_found(
     sighting.status = "found"
     sighting.found_outcome = outcome
     sighting.found_story = (story or "").strip()[:500] or None
+    # Only happy endings are featured, and only when the owner says so.
+    sighting.story_public = bool(story_public) and outcome != "deceased"
     sighting.resolved_at = datetime.now(UTC)
     db.commit()
     db.refresh(sighting)

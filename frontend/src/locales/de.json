@@ -125,7 +125,11 @@
       "missing": "Vermisst",
       "reunited": "Wieder vereint"
     },
-    "loadMore": "Mehr laden"
+    "loadMore": "Mehr laden",
+    "reunitedCount_one": "{{count}} Katze über CatMap wiedervereint",
+    "reunitedCount_other": "{{count}} Katzen über CatMap wiedervereint",
+    "missingFor_one": "nach {{count}} Tag",
+    "missingFor_other": "nach {{count}} Tagen"
   },
   "reportIssue": {
     "title": "Problem melden",
@@ -315,7 +319,8 @@
       "returned_home": "Wieder zu Hause",
       "found_by_others": "Von jemand anderem gefunden",
       "deceased": "Leider verstorben"
-    }
+    },
+    "storyPublic": "Unsere Geschichte auf CatMaps Seite „Wiedervereint“ zeigen"
   },
   "catProfile": {
     "title": "Katzenprofil",
@@ -691,7 +696,8 @@
     "exportHint": "Öffentliche Sichtungen herunterladen (keine persönlichen Daten).",
     "exportArea": "Bereich",
     "areaView": "Aktueller Kartenausschnitt",
-    "areaWorld": "Weltweit (neueste 5000)"
+    "areaWorld": "Weltweit (neueste 5000)",
+    "readStories": "Ihre Geschichten lesen"
   },
   "merge": {
     "button": "Dieselbe Katze wie ein anderes Profil?",

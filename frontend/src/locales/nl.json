@@ -125,7 +125,11 @@
       "missing": "Vermist",
       "reunited": "Teruggevonden"
     },
-    "loadMore": "Meer laden"
+    "loadMore": "Meer laden",
+    "reunitedCount_one": "{{count}} kat herenigd via CatMap",
+    "reunitedCount_other": "{{count}} katten herenigd via CatMap",
+    "missingFor_one": "na {{count}} dag",
+    "missingFor_other": "na {{count}} dagen"
   },
   "reportIssue": {
     "title": "Probleem melden",
@@ -315,7 +319,8 @@
       "returned_home": "Thuisgekomen",
       "found_by_others": "Door iemand anders gevonden",
       "deceased": "Helaas overleden"
-    }
+    },
+    "storyPublic": "Ons verhaal tonen op CatMaps pagina ‘Herenigd’"
   },
   "catProfile": {
     "title": "Kattenprofiel",
@@ -691,7 +696,8 @@
     "exportHint": "Download openbare meldingen (zonder persoonlijke gegevens).",
     "exportArea": "Gebied",
     "areaView": "Huidige kaartweergave",
-    "areaWorld": "Wereldwijd (nieuwste 5000)"
+    "areaWorld": "Wereldwijd (nieuwste 5000)",
+    "readStories": "Lees hun verhalen"
   },
   "merge": {
     "button": "Zelfde kat als een ander profiel?",

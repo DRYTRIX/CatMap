@@ -4,7 +4,7 @@ from tests.conftest import create_sighting
 
 
 def test_stats_empty(client):
-    assert client.get("/api/stats").json() == {"total_cats": 0}
+    assert client.get("/api/stats").json() == {"total_cats": 0, "reunited": 0}
 
 
 def test_stats_is_no_cache(client):
@@ -16,7 +16,7 @@ def test_stats_is_no_cache(client):
 def test_stats_counts_active(client):
     create_sighting(client, "device-aaaa")
     create_sighting(client, "device-bbbb")
-    assert client.get("/api/stats").json() == {"total_cats": 2}
+    assert client.get("/api/stats").json() == {"total_cats": 2, "reunited": 0}
 
 
 def test_stats_excludes_hidden(client):
@@ -28,7 +28,7 @@ def test_stats_excludes_hidden(client):
             headers={"X-Device-Token": f"reporter-{i}"},
             data={"reason": "spam"},
         )
-    assert client.get("/api/stats").json() == {"total_cats": 0}
+    assert client.get("/api/stats").json() == {"total_cats": 0, "reunited": 0}
 
 
 def test_stats_detail(client):
@@ -48,7 +48,7 @@ def test_stats_detail(client):
     assert sum(p["count"] for p in d["sightings_by_day"]) == 3
     assert client.get("/api/stats/detail?days=3").status_code == 422
     # Legacy endpoint is unchanged.
-    assert client.get("/api/stats").json() == {"total_cats": 3}
+    assert client.get("/api/stats").json() == {"total_cats": 3, "reunited": 0}
 
 
 def test_stats_detail_counts_reunited_not_deceased(client):
