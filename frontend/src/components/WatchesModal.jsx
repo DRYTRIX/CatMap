@@ -221,11 +221,10 @@ export default function WatchesModal({ onClose, onSelect, onCatSelect, getCenter
       {items && items.some((r) => !r.area) && (
         <div className="sighting-list" role="list">
           {items.filter((r) => !r.area).map((row) => (
+            <div key={row.watch.id} role="listitem">
             <button
-              key={row.watch.id}
               type="button"
               className="sighting-list-item"
-              role="listitem"
               onClick={() => open(row)}
             >
               {row.thumbnail_url ? (
@@ -249,6 +248,7 @@ export default function WatchesModal({ onClose, onSelect, onCatSelect, getCenter
                 </p>
               </div>
             </button>
+            </div>
           ))}
         </div>
       )}

@@ -25,11 +25,10 @@ export default function SightingList({
   return (
     <div className="sighting-list" role="list">
       {dots.map((d) => (
+        <div key={d.id} role="listitem">
         <button
-          key={d.id}
           type="button"
           className="sighting-list-item"
-          role="listitem"
           onClick={() => onSelect?.(d.id)}
         >
           <img
@@ -53,6 +52,7 @@ export default function SightingList({
             </p>
           </div>
         </button>
+        </div>
       ))}
       {hasMore && onLoadMore && (
         <button

@@ -134,11 +134,10 @@ export default function MergeSuggestions({ catId, isMine, onChanged, onMovedTo }
           {results && results.length === 0 && <p className="hint">{t("merge.none")}</p>}
           <div className="sighting-list" role="list">
             {(results || []).map((c) => (
+              <div key={c.id} role="listitem">
               <button
-                key={c.id}
                 type="button"
                 className="sighting-list-item"
-                role="listitem"
                 disabled={busy}
                 onClick={() => suggest(c.id)}
               >
@@ -149,6 +148,7 @@ export default function MergeSuggestions({ catId, isMine, onChanged, onMovedTo }
                   <p className="sighting-list-desc">{c.name || t("merge.unnamed")}</p>
                 </div>
               </button>
+              </div>
             ))}
           </div>
         </Modal>
