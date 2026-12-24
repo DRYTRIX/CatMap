@@ -542,7 +542,7 @@
   },
   "filters": {
     "title": "Filtrer les chats",
-    "postedBetween": "Publié entre",
+    "seenBetween": "Vu entre",
     "fromDate": "Date de début",
     "toDate": "Date de fin",
     "type": "Type",

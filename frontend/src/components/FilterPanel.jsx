@@ -62,7 +62,7 @@ export default function FilterPanel({ value, onApply, onClose }) {
       </div>
 
       <div className="field">
-        <label>{t("filters.postedBetween")}</label>
+        <label>{t("filters.seenBetween")}</label>
         <div className="row">
           <input
             type="date"

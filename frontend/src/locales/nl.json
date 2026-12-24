@@ -542,7 +542,7 @@
   },
   "filters": {
     "title": "Katten filteren",
-    "postedBetween": "Geplaatst tussen",
+    "seenBetween": "Gezien tussen",
     "fromDate": "Vanaf datum",
     "toDate": "Tot datum",
     "type": "Type",

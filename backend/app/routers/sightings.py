@@ -273,9 +273,10 @@ def _bbox_filter_conditions(
         # [min_lng, 180] ∪ [-180, max_lng].
         conditions.append(or_(Sighting.lng >= min_lng, Sighting.lng <= max_lng))
     if since is not None:
-        conditions.append(Sighting.created_at >= since)
+        # Date filters go by when the cat was seen, not when it was posted.
+        conditions.append(func.coalesce(Sighting.seen_at, Sighting.created_at) >= since)
     if until is not None:
-        conditions.append(Sighting.created_at <= until)
+        conditions.append(func.coalesce(Sighting.seen_at, Sighting.created_at) <= until)
     if color is not None:
         conditions.append(Sighting.color == color)
     if is_ear_tipped is not None:
