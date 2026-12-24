@@ -2248,9 +2248,13 @@ input[type="range"] {
   color: var(--danger);
   margin-top: 4px;
 }
-.comment-form textarea {
+.comment-form textarea,
+.comment-edit textarea {
   width: 100%;
   margin-bottom: 8px;
+}
+.comment-edit .comment-actions {
+  margin: 0 0 6px;
 }
 .comment-actions {
   display: flex;

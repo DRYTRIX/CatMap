@@ -350,7 +350,10 @@
     "deleted": "Verwijderd.",
     "reported": "Bedankt — gemeld.",
     "tipMap": "Zoektochtkaart",
-    "tipMapHint": "Tip-locaties en de oorspronkelijke pin."
+    "tipMapHint": "Tip-locaties en de oorspronkelijke pin.",
+    "edited": "bewerkt",
+    "saved": "Opgeslagen.",
+    "editLabel": "Je reactie bewerken"
   },
   "notifications": {
     "delete": "Melding verwijderen",

@@ -1,5 +1,7 @@
 """Comments / tips on sightings."""
 
+from datetime import UTC, datetime
+
 from fastapi import (
     APIRouter,
     BackgroundTasks,
@@ -37,6 +39,17 @@ def _get_viewable_sighting(db: Session, sighting_id: str) -> Sighting:
     return sighting
 
 
+def _clean_text(text: str | None) -> str:
+    body = (text or "").strip()
+    if not body:
+        raise HTTPException(status_code=400, detail="Comment text is required.")
+    if len(body) > MAX_COMMENT_TEXT:
+        raise HTTPException(
+            status_code=400, detail=f"Comment exceeds {MAX_COMMENT_TEXT} characters."
+        )
+    return body
+
+
 def _comment_out(c: Comment, tokens: frozenset[str] | None) -> CommentOut:
     return CommentOut(
         id=c.id,
@@ -45,6 +58,7 @@ def _comment_out(c: Comment, tokens: frozenset[str] | None) -> CommentOut:
         lat=c.lat,
         lng=c.lng,
         created_at=c.created_at,
+        edited_at=c.edited_at,
         is_mine=bool(tokens and c.device_token in tokens),
     )
 
@@ -90,13 +104,7 @@ def create_comment(
     if sighting.status != "active":
         raise HTTPException(status_code=404, detail="Sighting not found.")
 
-    body = (text or "").strip()
-    if not body:
-        raise HTTPException(status_code=400, detail="Comment text is required.")
-    if len(body) > MAX_COMMENT_TEXT:
-        raise HTTPException(
-            status_code=400, detail=f"Comment exceeds {MAX_COMMENT_TEXT} characters."
-        )
+    body = _clean_text(text)
 
     if (lat is None) ^ (lng is None):
         raise HTTPException(status_code=400, detail="Provide both lat and lng for a location.")
@@ -124,6 +132,33 @@ def create_comment(
         sighting_creator_token=sighting.creator_token,
     )
 
+    return _comment_out(comment, ident.tokens)
+
+
+@router.patch("/{sighting_id}/comments/{comment_id}", response_model=CommentOut)
+@limiter.shared_limit(settings.rate_limit_mutate, scope="mutate")
+def edit_comment(
+    request: Request,
+    sighting_id: str,
+    comment_id: str,
+    text: str = Form(...),
+    ident: Identity = Depends(writable_identity),
+    db: Session = Depends(get_db),
+) -> CommentOut:
+    """Fix the text of your own comment (author only; marked as edited)."""
+    _get_viewable_sighting(db, sighting_id)
+    comment = db.get(Comment, comment_id)
+    if comment is None or comment.sighting_id != sighting_id or comment.status != "visible":
+        raise HTTPException(status_code=404, detail="Comment not found.")
+    if comment.device_token not in ident.tokens:
+        raise HTTPException(status_code=403, detail="Not allowed to edit this comment.")
+
+    body = _clean_text(text)
+    if body != comment.text:
+        comment.text = body
+        comment.edited_at = datetime.now(UTC)
+        db.commit()
+        db.refresh(comment)
     return _comment_out(comment, ident.tokens)
 
 

@@ -350,7 +350,10 @@
     "deleted": "Removed.",
     "reported": "Thanks — reported.",
     "tipMap": "Search party map",
-    "tipMapHint": "Tip locations and the original pin."
+    "tipMapHint": "Tip locations and the original pin.",
+    "edited": "edited",
+    "saved": "Saved.",
+    "editLabel": "Edit your comment"
   },
   "notifications": {
     "delete": "Delete notification",

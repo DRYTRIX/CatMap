@@ -350,7 +350,10 @@
     "deleted": "Supprimé.",
     "reported": "Merci — signalé.",
     "tipMap": "Carte de recherche",
-    "tipMapHint": "Lieux des indices et l’épingle d’origine."
+    "tipMapHint": "Lieux des indices et l’épingle d’origine.",
+    "edited": "modifié",
+    "saved": "Enregistré.",
+    "editLabel": "Modifier votre commentaire"
   },
   "notifications": {
     "delete": "Supprimer la notification",
