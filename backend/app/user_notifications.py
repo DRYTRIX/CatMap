@@ -32,6 +32,9 @@ EMAIL_THROTTLE = timedelta(hours=6)
 
 # A new sighting this close to an active missing report alerts its owner.
 MISSING_MATCH_RADIUS_KM = 3.0
+# A sighting whose photo looks like the missing cat alerts the owner from
+# further away too (cats roam; a look-alike is worth a longer walk).
+MISSING_LOOKALIKE_RADIUS_KM = 10.0
 # Missing reports older than this no longer trigger owner alerts.
 MISSING_MATCH_WINDOW = timedelta(days=90)
 
@@ -617,17 +620,24 @@ def notify_missing_owners(
     """A cat was spotted: tell owners of active missing reports close by.
 
     Owners don't have to set up an area watch or push area for this; posting a
-    missing report is enough. One alert per owner (for their nearest report).
+    missing report is enough. Within MISSING_MATCH_RADIUS_KM every sighting
+    counts; up to MISSING_LOOKALIKE_RADIUS_KM only ones whose photo looks like
+    the missing cat. One alert per owner (a look-alike first, then nearest).
     Returns the device tokens alerted, so generic nearby alerts can skip them.
     """
+    from .cat_match import MATCH_STRONG
+    from .matching import match_score
+
     now = now or datetime.now(UTC)
     exclude = set(exclude_tokens or ())
     # Cheap bounding box first (1° lat ~ 111 km), exact distance below.
-    dlat = MISSING_MATCH_RADIUS_KM / 111.0
+    dlat = MISSING_LOOKALIKE_RADIUS_KM / 111.0
     dlng = dlat / max(math.cos(math.radians(lat)), 0.01)
     db = _session()
-    alerted: dict[str, tuple[float, Sighting]] = {}
+    # owner -> (rank key, distance, similarity, missing post)
+    alerted: dict[str, tuple[tuple, float, float | None, Sighting]] = {}
     try:
+        spotted = db.get(Sighting, sighting_id)
         candidates = db.scalars(
             select(Sighting).where(
                 Sighting.kind == "missing",
@@ -643,23 +653,37 @@ def notify_missing_owners(
             if not owner or owner in exclude:
                 continue
             dist = _haversine_km(missing.lat, missing.lng, lat, lng)
-            if dist > MISSING_MATCH_RADIUS_KM:
+            if dist > MISSING_LOOKALIKE_RADIUS_KM:
                 continue
-            if owner not in alerted or dist < alerted[owner][0]:
-                alerted[owner] = (dist, missing)
+            score = match_score(db, spotted, missing) if spotted is not None else None
+            looks_alike = score is not None and score >= MATCH_STRONG
+            if dist > MISSING_MATCH_RADIUS_KM and not looks_alike:
+                continue
+            rank = (0 if looks_alike else 1, dist)
+            if owner not in alerted or rank < alerted[owner][0]:
+                alerted[owner] = (rank, dist, score, missing)
+        db.commit()  # keep embeddings computed for older posts
         targets = [
-            (owner, round(dist, 1), missing.id, missing.cat_name)
-            for owner, (dist, missing) in alerted.items()
+            (owner, round(dist, 1), score, missing.id, missing.cat_name)
+            for owner, (_rank, dist, score, missing) in alerted.items()
         ]
     finally:
         db.close()
 
-    for owner, dist, missing_id, cat_name in targets:
+    for owner, dist, score, missing_id, cat_name in targets:
         name = (cat_name or "").strip()
-        title = f"Cat spotted near where {name} went missing" if name else (
-            "Cat spotted near your missing cat"
-        )
-        body = f"{dist} km from your report. Could it be {name or 'your cat'}?"
+        looks_alike = score is not None and score >= MATCH_STRONG
+        if looks_alike:
+            title = f"A cat that looks like {name or 'your missing cat'} was spotted"
+            body = (
+                f"{dist} km from your report. "
+                f"Check the photo — could it be {name or 'your cat'}?"
+            )
+        else:
+            title = f"Cat spotted near where {name} went missing" if name else (
+                "Cat spotted near your missing cat"
+            )
+            body = f"{dist} km from your report. Could it be {name or 'your cat'}?"
         notify_inbox_and_push(
             recipient_token=owner,
             ntype="missing_match",
@@ -670,6 +694,8 @@ def notify_missing_owners(
                 "distance_km": dist,
                 "missing_sighting_id": missing_id,
                 "cat_name": name or None,
+                "similarity": score,
+                "looks_alike": looks_alike,
             },
             url=f"/?s={sighting_id}",
         )

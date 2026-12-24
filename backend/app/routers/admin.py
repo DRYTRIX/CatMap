@@ -70,6 +70,20 @@ def run_weekly_digest() -> dict:
     return {"sent": send_weekly_digest()}
 
 
+@router.post("/jobs/index-photos")
+def run_index_photos(limit: int = Query(100, ge=1, le=500)) -> dict:
+    """Describe older photos for missing-cat matching, newest first, in batches."""
+    from ..cat_match import get_match_status
+    from ..database import SessionLocal
+    from ..matching import backfill
+
+    db = SessionLocal()
+    try:
+        return {"indexed": backfill(db, limit=limit), "matching": get_match_status()}
+    finally:
+        db.close()
+
+
 MAX_PAGE_SIZE = 200
 METRICS_TREND_DAYS = 14
 METRICS_ACTIONS_WINDOW_DAYS = 7

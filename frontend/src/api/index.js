@@ -76,6 +76,12 @@ export async function fetchNearbySinceMissing(id, signal) {
   return handle(res);
 }
 
+/** Open missing-cat reports nearby that a sighting's photo looks like. */
+export async function fetchMissingMatches(id, signal) {
+  const res = await fetch(`${API_BASE}/api/sightings/${id}/missing-matches`, { signal });
+  return handle(res);
+}
+
 export async function fetchCatProfile(id, signal) {
   const res = await fetch(`${API_BASE}/api/cats/${id}`, {
     headers: authHeaders(),

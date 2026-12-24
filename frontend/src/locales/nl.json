@@ -428,7 +428,11 @@
         "title": "Kat gezien bij je vermiste kat",
         "titleNamed": "Kat gezien waar {{name}} vermist raakte",
         "body": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het je kat kunnen zijn?",
-        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het {{name}} kunnen zijn?"
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Zou het {{name}} kunnen zijn?",
+        "titleLookalike": "Kat gezien die op je vermiste kat lijkt",
+        "titleLookalikeNamed": "Kat gezien die op {{name}} lijkt",
+        "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het je kat kunnen zijn?",
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?"
       }
     }
   },
@@ -707,7 +711,18 @@
   "missingNearby": {
     "title": "Gezien in de buurt sinds de vermissing",
     "empty": "Nog geen meldingen binnen 3 km sindsdien.",
-    "emptyMine": "Nog geen meldingen binnen 3 km. We laten het je weten zodra er een is.",
-    "distance": "{{distance, number(maximumFractionDigits: 1)}} km verderop"
+    "emptyMine": "Nog geen meldingen binnen 3 km. We waarschuwen je zodra er een is — en ook bij lijkende katten tot 10 km.",
+    "distance": "{{distance, number(maximumFractionDigits: 1)}} km verderop",
+    "looksLike": "Lijkt erop",
+    "looksLikeNamed": "Lijkt op {{name}}"
+  },
+  "missingMatches": {
+    "title": "Zou dit een vermiste kat kunnen zijn?",
+    "titleNamed": "Zou dit {{name}} kunnen zijn?",
+    "hint": "Een kat die in de buurt vermist is, lijkt op deze. Vergelijk de foto's voor je de eigenaar contacteert.",
+    "veryAlike": "Lijkt heel sterk",
+    "alike": "Lijkt erop",
+    "unnamed": "Vermiste kat",
+    "meta": "Vermist · {{distance, number(maximumFractionDigits: 1)}} km verderop"
   }
 }

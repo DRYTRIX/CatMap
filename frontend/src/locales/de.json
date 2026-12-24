@@ -428,7 +428,11 @@
         "title": "Katze nahe deiner vermissten Katze gesehen",
         "titleNamed": "Katze gesehen, wo {{name}} verschwunden ist",
         "body": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es deine Katze sein?",
-        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es {{name}} sein?"
+        "bodyNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Könnte es {{name}} sein?",
+        "titleLookalike": "Katze gesehen, die deiner vermissten Katze ähnelt",
+        "titleLookalikeNamed": "Katze gesehen, die {{name}} ähnelt",
+        "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es deine Katze sein?",
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?"
       }
     }
   },
@@ -707,7 +711,18 @@
   "missingNearby": {
     "title": "In der Nähe gesehen, seit sie vermisst wird",
     "empty": "Seitdem noch keine Sichtungen im Umkreis von 3 km.",
-    "emptyMine": "Noch keine Sichtungen im Umkreis von 3 km. Wir benachrichtigen dich, sobald es eine gibt.",
-    "distance": "{{distance, number(maximumFractionDigits: 1)}} km entfernt"
+    "emptyMine": "Noch keine Sichtungen im Umkreis von 3 km. Wir melden uns, sobald es eine gibt — auch bei ähnlich aussehenden Katzen bis 10 km.",
+    "distance": "{{distance, number(maximumFractionDigits: 1)}} km entfernt",
+    "looksLike": "Sieht ähnlich aus",
+    "looksLikeNamed": "Sieht aus wie {{name}}"
+  },
+  "missingMatches": {
+    "title": "Könnte das eine vermisste Katze sein?",
+    "titleNamed": "Könnte das {{name}} sein?",
+    "hint": "Eine in der Nähe vermisste Katze sieht dieser ähnlich. Vergleiche die Fotos, bevor du die Besitzer kontaktierst.",
+    "veryAlike": "Sehr ähnlich",
+    "alike": "Ähnlich",
+    "unnamed": "Vermisste Katze",
+    "meta": "Vermisst · {{distance, number(maximumFractionDigits: 1)}} km entfernt"
   }
 }

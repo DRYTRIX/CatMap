@@ -61,6 +61,24 @@ run daily by `.github/workflows/reminders.yml`. To enable it, add the
 `CATMAP_ADMIN_TOKEN` repository secrets. Reminders are throttled per post, so
 running the job more often is harmless.
 
+## Photo matching for missing cats
+
+Every uploaded photo gets an appearance embedding: the cat is located with the
+detection model and described by DINOv2-small (quantised ONNX, ~24 MB,
+`models/dinov2-small-q.onnx`, downloaded by `scripts/fetch_model.py` at build
+and start; set `CAT_MATCH_ENABLED=false` to turn it off). It powers:
+
+- owner alerts — every sighting within 3 km, plus sightings whose photo looks
+  like the missing cat up to 10 km ("A cat that looks like Luna was spotted");
+- look-alikes first in "Spotted nearby since it went missing";
+- "Could this be Luna?" on sightings that look like a missing cat nearby.
+
+`/healthz` reports `cat_matching` (`ready`, `unavailable`, `disabled`). Without
+the model everything works as before, just without photo matching. Older
+photos are described in batches by the admin-only
+`POST /api/admin/jobs/index-photos?limit=200`, which the daily reminders
+workflow also calls. Memory: both models together peak around 360 MB.
+
 ## Area watches and the weekly digest
 
 Users can watch up to 5 areas (centre + radius) from the Watching screen. New
