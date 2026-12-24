@@ -42,11 +42,10 @@ export default function SimilarSheet({ similar, linking, onClose, onPick }) {
       {similar && similar.length > 0 && (
         <div className="sighting-list" role="list">
           {similar.map((s) => (
+            <div key={s.id} role="listitem">
             <button
-              key={s.id}
               type="button"
               className="sighting-list-item"
-              role="listitem"
               disabled={linking}
               onClick={() => onPick(s.id)}
             >
@@ -63,6 +62,7 @@ export default function SimilarSheet({ similar, linking, onClose, onPick }) {
                 </p>
               </div>
             </button>
+            </div>
           ))}
         </div>
       )}

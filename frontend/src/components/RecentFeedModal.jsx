@@ -172,11 +172,10 @@ export default function RecentFeedModal({ onClose, onSelect }) {
       {items && items.length > 0 && (
         <div className="sighting-list" role="list">
           {items.map((d) => (
+            <div key={d.id} role="listitem">
             <button
-              key={d.id}
               type="button"
               className="sighting-list-item"
-              role="listitem"
               onClick={() => onSelect(d.id)}
             >
               <img
@@ -203,6 +202,7 @@ export default function RecentFeedModal({ onClose, onSelect }) {
                 </p>
               </div>
             </button>
+            </div>
           ))}
         </div>
       )}
