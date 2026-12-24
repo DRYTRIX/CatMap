@@ -299,7 +299,9 @@ export function createSighting({
     form.append("kind", kind || "sighting");
     if (catName) form.append("cat_name", catName);
     if (contact) form.append("contact", contact);
-    if (kind === "missing") form.append("contact_public", contactPublic ? "true" : "false");
+    if (kind === "missing" || kind === "found") {
+      form.append("contact_public", contactPublic ? "true" : "false");
+    }
     if (color) form.append("color", color);
     if (isEarTipped !== "") form.append("is_ear_tipped", isEarTipped);
     if (isStray !== "") form.append("is_stray", isStray);

@@ -113,6 +113,15 @@ def render_notification(
             name=name or texts["yourCat"],
             other=_clean(p.get("other_name")) or texts["anotherProfile"],
         )
+    if ntype == "missing_match" and p.get("found"):
+        distance = p.get("distance_km") or 0
+        # Someone has the cat safe: its own wording, look-alike or not.
+        v = "Lookalike" if p.get("looks_alike") else ""
+        title = t(f"titleFound{v}Named", name=name) if name else t(f"titleFound{v}")
+        body = t("bodyFoundNamed", name=name, distance=distance) if name else t(
+            "bodyFound", distance=distance
+        )
+        return title, body
     if ntype == "missing_match":
         distance = p.get("distance_km") or 0
         # A photo match gets "looks like" wording (older payloads: plain).
@@ -122,7 +131,7 @@ def render_notification(
                 f"body{v}Named" if v else "bodyNamed", name=name, distance=distance
             )
         return t(f"title{v}" if v else "title"), t(f"body{v}" if v else "body", distance=distance)
-    if ntype in ("missing_nearby", "sighting_nearby"):
+    if ntype in ("missing_nearby", "sighting_nearby", "found_nearby"):
         description = _clean(p.get("description")) if "description" in p else _clean(p.get("body"))
         return t("title"), description or t("body")
     return t("title"), t("body")

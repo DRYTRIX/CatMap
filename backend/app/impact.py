@@ -6,6 +6,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from .models import CareLogEntry, Cat, CatCaretaker, Comment, Confirmation, Sighting
+from .routers.stats import _reunited
 
 VISIBLE = ("active", "found", "gone")
 
@@ -41,9 +42,7 @@ def compute_impact(db: Session, *, tokens: frozenset[str], user_id: str) -> dict
     reunions_helped = _count(
         db,
         select(func.count(Sighting.id)).where(
-            Sighting.kind == "missing",
-            Sighting.status == "found",
-            or_(Sighting.found_outcome.is_(None), Sighting.found_outcome != "deceased"),
+            *_reunited(),
             ~mine,
             or_(Sighting.id.in_(tipped), Sighting.id.in_(confirmed)),
         ),

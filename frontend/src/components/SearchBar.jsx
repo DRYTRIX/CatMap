@@ -61,7 +61,12 @@ export default function SearchBar({ map, onSelectSighting }) {
             type: "cat",
             id: c.id,
             title: c.cat_name || c.description || t("common.catSighting"),
-            sub: c.kind === "missing" ? t("sighting.missingBadge") : t("common.catSighting"),
+            sub:
+              c.kind === "missing"
+                ? t("sighting.missingBadge")
+                : c.kind === "found"
+                  ? t("sighting.foundCatBadge")
+                  : t("common.catSighting"),
             lat: c.lat,
             lng: c.lng,
           })),

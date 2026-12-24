@@ -9,6 +9,7 @@ const A4_H = 1123;
 const AMBER = "#f59e0b";
 const INK = "#0f172a";
 const RED = "#dc2626";
+const GREEN = "#15803d";
 
 // Vertical budget (A4_H minus padding/border ≈ 1081px). Text blocks have a
 // fixed size (flexShrink 0). The photo is 380px but gives up height (down to
@@ -182,16 +183,22 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
     phone,
     answersTo,
     tearOffs,
+    found = false,
   } = props;
   // A strip needs something to call: the extra phone, else the post's contact.
   const tearContact = (phone || contact || "").trim();
   const showTears = Boolean(tearOffs && tearContact);
-  const named = catName ? t("poster.tearName", { name: catName }) : "";
-  const tearLabel = named && named.length <= 22 ? named : t("poster.banner");
+  const banner = found ? t("poster.bannerFound") : t("poster.banner");
+  const named = catName
+    ? t(found ? "poster.tearNameFound" : "poster.tearName", { name: catName })
+    : "";
+  const tearLabel = named && named.length <= 22 ? named : banner;
 
   return (
     <div ref={ref} style={S.page}>
-      <div style={S.banner}>{t("poster.banner")}</div>
+      <div style={{ ...S.banner, ...(found ? { background: GREEN } : null) }}>
+        {banner}
+      </div>
 
       {catName && <div style={S.name}>{catName}</div>}
 
@@ -206,7 +213,7 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
       <div style={S.detailGrid}>
         {lastSeenLabel && (
           <div style={S.detailFull}>
-            <span style={S.label}>{t("poster.lastSeen")}: </span>
+            <span style={S.label}>{found ? t("poster.foundOn") : t("poster.lastSeen")}: </span>
             {lastSeenLabel}
           </div>
         )}

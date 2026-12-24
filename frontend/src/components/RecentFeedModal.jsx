@@ -9,11 +9,13 @@ import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
 import { useToast } from "./Toast";
 import { sightingTitle } from "../lib/sightingTitle";
+import KindBadge from "./KindBadge";
 
 const TABS = [
   { id: "all", kind: "", status: "active" },
   { id: "sightings", kind: "sighting", status: "active" },
   { id: "missing", kind: "missing", status: "active" },
+  { id: "found", kind: "found", status: "active" },
   { id: "reunited", kind: "missing", status: "found", exclude_outcome: "deceased" },
 ];
 
@@ -223,11 +225,7 @@ export default function RecentFeedModal({ onClose, onSelect }) {
               />
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">
-                  {d.kind === "missing" && d.status !== "found" && (
-                    <span className="kind-badge kind-badge--missing kind-badge--sm">
-                      {t("sighting.missingBadge")}
-                    </span>
-                  )}
+                  <KindBadge kind={d.kind} status={d.status} />
                   {sightingTitle(d, t)}
                 </p>
                 {d.kind === "missing" && d.status === "found" ? (

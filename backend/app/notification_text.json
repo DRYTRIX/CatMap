@@ -70,12 +70,22 @@
         "titleLookalike": "A cat that looks like your missing cat was spotted",
         "titleLookalikeNamed": "A cat that looks like {{name}} was spotted",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be your cat?",
-        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?"
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?",
+        "titleFound": "A cat was found near your missing cat",
+        "titleFoundNamed": "A cat was found near where {{name}} went missing",
+        "titleFoundLookalike": "A cat that looks like your missing cat was found",
+        "titleFoundLookalikeNamed": "A cat that looks like {{name}} was found",
+        "bodyFound": "{{distance}} km from your report. Someone has it safe — could it be your cat?",
+        "bodyFoundNamed": "{{distance}} km from your report. Someone has it safe — could it be {{name}}?"
       },
       "cat_sighting": {
         "title": "New sighting of a cat you follow",
         "titleNamed": "New sighting of {{name}}",
         "body": "Open CatMap to see where they were spotted."
+      },
+      "found_nearby": {
+        "title": "Cat found near you",
+        "body": "Someone found a cat nearby and is looking for its owner."
       }
     },
     "nl": {
@@ -148,12 +158,22 @@
         "titleLookalike": "Kat gezien die op je vermiste kat lijkt",
         "titleLookalikeNamed": "Kat gezien die op {{name}} lijkt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het je kat kunnen zijn?",
-        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?"
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?",
+        "titleFound": "Er is een kat gevonden in de buurt van je vermiste kat",
+        "titleFoundNamed": "Er is een kat gevonden in de buurt van waar {{name}} verdween",
+        "titleFoundLookalike": "Er is een kat gevonden die op je vermiste kat lijkt",
+        "titleFoundLookalikeNamed": "Er is een kat gevonden die op {{name}} lijkt",
+        "bodyFound": "{{distance}} km van je melding. Iemand vangt ze veilig op — zou het jouw kat zijn?",
+        "bodyFoundNamed": "{{distance}} km van je melding. Iemand vangt ze veilig op — zou het {{name}} zijn?"
       },
       "cat_sighting": {
         "title": "Nieuwe melding van een kat die je volgt",
         "titleNamed": "Nieuwe melding van {{name}}",
         "body": "Open CatMap om te zien waar ze gezien zijn."
+      },
+      "found_nearby": {
+        "title": "Kat gevonden bij jou in de buurt",
+        "body": "Iemand heeft in de buurt een kat gevonden en zoekt de eigenaar."
       }
     },
     "de": {
@@ -226,12 +246,22 @@
         "titleLookalike": "Katze gesehen, die deiner vermissten Katze ähnelt",
         "titleLookalikeNamed": "Katze gesehen, die {{name}} ähnelt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es deine Katze sein?",
-        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?"
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?",
+        "titleFound": "In der Nähe deiner vermissten Katze wurde eine Katze gefunden",
+        "titleFoundNamed": "Eine Katze wurde in der Nähe gefunden, wo {{name}} verschwand",
+        "titleFoundLookalike": "Eine Katze, die wie deine vermisste Katze aussieht, wurde gefunden",
+        "titleFoundLookalikeNamed": "Eine Katze, die wie {{name}} aussieht, wurde gefunden",
+        "bodyFound": "{{distance}} km von deiner Meldung. Jemand hat sie in Sicherheit — könnte es deine Katze sein?",
+        "bodyFoundNamed": "{{distance}} km von deiner Meldung. Jemand hat sie in Sicherheit — könnte es {{name}} sein?"
       },
       "cat_sighting": {
         "title": "Neue Sichtung einer Katze, der du folgst",
         "titleNamed": "Neue Sichtung von {{name}}",
         "body": "Öffne CatMap, um zu sehen, wo sie gesehen wurde."
+      },
+      "found_nearby": {
+        "title": "Katze in deiner Nähe gefunden",
+        "body": "Jemand hat in der Nähe eine Katze gefunden und sucht den Besitzer."
       }
     },
     "fr": {
@@ -304,12 +334,22 @@
         "titleLookalike": "Un chat qui ressemble à votre chat disparu a été vu",
         "titleLookalikeNamed": "Un chat qui ressemble à {{name}} a été vu",
         "bodyLookalike": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce votre chat ?",
-        "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?"
+        "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?",
+        "titleFound": "Un chat a été trouvé près de votre chat perdu",
+        "titleFoundNamed": "Un chat a été trouvé près de l'endroit où {{name}} a disparu",
+        "titleFoundLookalike": "Un chat qui ressemble à votre chat perdu a été trouvé",
+        "titleFoundLookalikeNamed": "Un chat qui ressemble à {{name}} a été trouvé",
+        "bodyFound": "À {{distance}} km de votre signalement. Quelqu'un l'a en sécurité — serait-ce votre chat ?",
+        "bodyFoundNamed": "À {{distance}} km de votre signalement. Quelqu'un l'a en sécurité — serait-ce {{name}} ?"
       },
       "cat_sighting": {
         "title": "Nouveau signalement d'un chat que vous suivez",
         "titleNamed": "Nouveau signalement de {{name}}",
         "body": "Ouvrez CatMap pour voir où il a été vu."
+      },
+      "found_nearby": {
+        "title": "Chat trouvé près de chez vous",
+        "body": "Quelqu'un a trouvé un chat près de chez vous et cherche son propriétaire."
       }
     }
   },

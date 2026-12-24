@@ -32,6 +32,9 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
   const { t } = useTranslation();
   const toast = useToast();
   const isMissing = data.kind === "missing";
+  const isFoundCat = data.kind === "found";
+  // Missing and found posts have a name and a contact to edit.
+  const hasContact = isMissing || isFoundCat;
   const [description, setDescription] = useState(data.description || "");
   const [catName, setCatName] = useState(data.cat_name || "");
   const [contact, setContact] = useState(data.contact || "");
@@ -62,7 +65,7 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
         fields.lat = location.lat;
         fields.lng = location.lng;
       }
-      if (isMissing) {
+      if (hasContact) {
         fields.cat_name = catName;
         fields.contact = contact;
         fields.contact_public = contactPublic;
@@ -108,7 +111,11 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
 
       <div className="field">
         <label htmlFor="edit-seen-at">
-          {isMissing ? t("addSighting.whenMissing") : t("addSighting.when")}
+          {isMissing
+            ? t("addSighting.whenMissing")
+            : isFoundCat
+              ? t("addSighting.whenFound")
+              : t("addSighting.when")}
         </label>
         <div className="row">
           <input
@@ -137,10 +144,12 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
         <LocationPicker value={location} onChange={setLocation} />
       </div>
 
-      {isMissing && (
+      {hasContact && (
         <>
           <div className="field">
-            <label htmlFor="edit-cat-name">{t("addSighting.catName")}</label>
+            <label htmlFor="edit-cat-name">
+              {isFoundCat ? t("addSighting.catNameFound") : t("addSighting.catName")}
+            </label>
             <input
               id="edit-cat-name"
               type="text"
@@ -150,7 +159,9 @@ export default function EditSightingModal({ data, onClose, onSaved }) {
             />
           </div>
           <div className="field">
-            <label htmlFor="edit-contact">{t("addSighting.contact")}</label>
+            <label htmlFor="edit-contact">
+              {isFoundCat ? t("addSighting.contactFound") : t("addSighting.contact")}
+            </label>
             <input
               id="edit-contact"
               type="text"

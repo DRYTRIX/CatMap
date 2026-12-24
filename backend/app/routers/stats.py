@@ -24,11 +24,15 @@ def get_stats(db: Session = Depends(get_db), _: None = Depends(no_cache)) -> dic
 
 
 def _reunited(*extra):
-    """Missing-cat posts that ended well."""
+    """Cats back with their people: missing posts that ended well, and found
+    cats whose owner turned up."""
     return (
         Sighting.status == "found",
-        Sighting.kind == "missing",
-        (Sighting.found_outcome.is_(None)) | (Sighting.found_outcome != "deceased"),
+        (
+            (Sighting.kind == "missing")
+            & ((Sighting.found_outcome.is_(None)) | (Sighting.found_outcome != "deceased"))
+        )
+        | ((Sighting.kind == "found") & (Sighting.found_outcome == "owner_found")),
         *extra,
     )
 

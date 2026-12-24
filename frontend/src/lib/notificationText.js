@@ -3,7 +3,7 @@
 // language from the type and payload instead, falling back to the stored text
 // for types this build doesn't know yet.
 
-const NEARBY = new Set(["missing_nearby", "sighting_nearby"]);
+const NEARBY = new Set(["missing_nearby", "sighting_nearby", "found_nearby"]);
 
 function clean(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -48,6 +48,16 @@ export function notificationText(type, payload, t, i18n) {
       };
     case "missing_match": {
       const distance = Number(p.distance_km) || 0;
+      if (p.found) {
+        // Someone has the cat safe: its own wording, look-alike or not.
+        const f = p.looks_alike ? "FoundLookalike" : "Found";
+        return {
+          title: name ? t(`${base}.title${f}Named`, { name }) : t(`${base}.title${f}`),
+          body: name
+            ? t(`${base}.bodyFoundNamed`, { name, distance })
+            : t(`${base}.bodyFound`, { distance }),
+        };
+      }
       // A photo match gets "looks like" wording (older payloads: plain).
       const v = p.looks_alike ? "Lookalike" : "";
       return {

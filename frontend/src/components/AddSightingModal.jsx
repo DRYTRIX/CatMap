@@ -43,6 +43,7 @@ const TRI_STATE_KEYS = [
 const KIND_OPTIONS = [
   { value: "sighting", labelKey: "addSighting.kindSighting" },
   { value: "missing", labelKey: "addSighting.kindMissing" },
+  { value: "found", labelKey: "addSighting.kindFound" },
 ];
 
 // Returns requirement rows with i18n keys (resolved by the component via `t`)
@@ -204,6 +205,11 @@ export default function AddSightingModal({
   }
 
   const isMissing = kind === "missing";
+  const isFound = kind === "found";
+  // Missing and found posts both have a person to contact.
+  const hasContact = isMissing || isFound;
+  // Wording per kind: "<key>Missing" / "<key>Found" / "<key>".
+  const k = (key) => t(`addSighting.${key}${isMissing ? "Missing" : isFound ? "Found" : ""}`);
   const photoRequirements = getPhotoRequirements({ photos, processing });
   const photoRequirementsMet = photos.length > 0 && !processing;
 
@@ -340,9 +346,9 @@ export default function AddSightingModal({
         isEarTipped,
         isStray,
         kind,
-        catName: isMissing ? catName : "",
-        contact: isMissing ? contact : "",
-        contactPublic: isMissing ? contactPublic : false,
+        catName: hasContact ? catName : "",
+        contact: hasContact ? contact : "",
+        contactPublic: hasContact ? contactPublic : false,
         seenAt: fromLocalInput(seenAt),
         onProgress: setProgress,
       });
@@ -352,7 +358,13 @@ export default function AddSightingModal({
         toast.success(t("addSighting.pendingReview"));
         onClose();
       } else {
-        toast.success(isMissing ? t("addSighting.missingSuccess") : t("addSighting.success"));
+        toast.success(
+          isMissing
+            ? t("addSighting.missingSuccess")
+            : isFound
+              ? t("addSighting.foundSuccess")
+              : t("addSighting.success"),
+        );
         onCreated(created, {
           location_source: fromExif ? "exif" : fromDeviceLocation ? "device" : "manual",
           has_description: Boolean(description.trim()),
@@ -374,9 +386,9 @@ export default function AddSightingModal({
             isEarTipped,
             isStray,
             kind,
-            catName: isMissing ? catName : "",
-            contact: isMissing ? contact : "",
-            contactPublic: isMissing ? contactPublic : false,
+            catName: hasContact ? catName : "",
+            contact: hasContact ? contact : "",
+            contactPublic: hasContact ? contactPublic : false,
             // Sent later, so keep when this happened rather than when it uploads.
             seenAt: fromLocalInput(seenAt) || new Date().toISOString(),
           });
@@ -421,7 +433,7 @@ export default function AddSightingModal({
       <div className="sheet-handle" aria-hidden="true" />
       <div className="wizard-head">
         <h2 id="add-title">
-          {isMissing ? t("addSighting.titleMissing") : t("addSighting.title")}
+          {k("title")}
         </h2>
         <button className="icon-btn" aria-label={t("common.close")} onClick={closeModal}>
           <FontAwesomeIcon icon={faXmark} />
@@ -546,7 +558,7 @@ export default function AddSightingModal({
       {step === 1 && (
         <div className="field">
           <label>
-            {isMissing ? t("addSighting.locationMissing") : t("addSighting.location")}{" "}
+            {k("location")}{" "}
             {fromExif && <span className="gps-badge">{t("addSighting.fromGps")}</span>}
             {!fromExif && fromDeviceLocation && (
               <span className="gps-badge">{t("addSighting.fromDeviceLocation")}</span>
@@ -555,7 +567,9 @@ export default function AddSightingModal({
           <p className="hint">
             {isMissing
               ? t("addSighting.locationMissingHint")
-              : fromExif
+              : isFound
+                ? t("addSighting.locationFoundHint")
+                : fromExif
                 ? t("addSighting.gpsFound")
                 : fromDeviceLocation
                   ? t("addSighting.deviceLocationFound")
@@ -572,7 +586,7 @@ export default function AddSightingModal({
         <div className="field">
           <div className="seen-at-field">
             <label htmlFor="seen-at">
-              {isMissing ? t("addSighting.whenMissing") : t("addSighting.when")}{" "}
+              {k("when")}{" "}
               {seenFromPhoto && <span className="gps-badge">{t("addSighting.fromPhotoTime")}</span>}
             </label>
             <div className="row">
@@ -611,7 +625,9 @@ export default function AddSightingModal({
                   ? t("addSighting.whenSetHint")
                   : isMissing
                     ? t("addSighting.whenMissingHint")
-                    : seenAt
+                    : isFound
+                      ? t("addSighting.whenFoundHint")
+                      : seenAt
                       ? ""
                       : t("addSighting.whenHint")}
             </p>
@@ -620,30 +636,34 @@ export default function AddSightingModal({
           <label htmlFor="desc">{t("addSighting.description")}</label>
           <textarea
             id="desc"
-            placeholder={
-              isMissing
-                ? t("addSighting.descriptionPlaceholderMissing")
-                : t("addSighting.descriptionPlaceholder")
-            }
+            placeholder={k("descriptionPlaceholder")}
             value={description}
             maxLength={1000}
             onChange={(e) => setDescription(e.target.value)}
           />
           <p className="hint char-count">{description.length}/1000</p>
 
-          {isMissing && (
+          {hasContact && (
             <>
-              <label htmlFor="cat-name">{t("addSighting.catName")}</label>
+              <label htmlFor="cat-name">
+                {isFound ? t("addSighting.catNameFound") : t("addSighting.catName")}
+              </label>
               <input
                 id="cat-name"
                 type="text"
-                placeholder={t("addSighting.catNamePlaceholder")}
+                placeholder={
+                  isFound
+                    ? t("addSighting.catNamePlaceholderFound")
+                    : t("addSighting.catNamePlaceholder")
+                }
                 value={catName}
                 maxLength={50}
                 onChange={(e) => setCatName(e.target.value)}
               />
 
-              <label htmlFor="contact">{t("addSighting.contact")}</label>
+              <label htmlFor="contact">
+                {isFound ? t("addSighting.contactFound") : t("addSighting.contact")}
+              </label>
               <input
                 id="contact"
                 type="text"
@@ -682,7 +702,7 @@ export default function AddSightingModal({
             onChange={setIsEarTipped}
           />
 
-          {!isMissing && (
+          {!hasContact && (
             <>
               <label>{t("addSighting.stray")}</label>
               <SegmentedControl
@@ -734,9 +754,7 @@ export default function AddSightingModal({
           >
             {submitting
               ? t("addSighting.posting")
-              : isMissing
-                ? t("addSighting.postMissing")
-                : t("addSighting.post")}
+              : k("post")}
           </button>
         )}
       </div>

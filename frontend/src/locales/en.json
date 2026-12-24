@@ -124,7 +124,8 @@
       "all": "All",
       "sightings": "Sightings",
       "missing": "Missing",
-      "reunited": "Reunited"
+      "reunited": "Reunited",
+      "found": "Found"
     },
     "reunitedCount_one": "{{count}} cat reunited through CatMap",
     "reunitedCount_other": "{{count}} cats reunited through CatMap",
@@ -224,7 +225,19 @@
       "tuxedo": "Tuxedo",
       "tortoiseshell": "Tortoiseshell",
       "siamese": "Siamese"
-    }
+    },
+    "kindFound": "I found a cat",
+    "titleFound": "🏠 I found a cat",
+    "locationFound": "Where did you find it?",
+    "locationFoundHint": "Where the cat was when you found it: owners search near where their cat went missing.",
+    "whenFound": "When did you find it?",
+    "whenFoundHint": "Leave empty if it was just now.",
+    "descriptionPlaceholderFound": "Collar, markings, friendly or shy… Keep one detail back: ask the owner to describe it.",
+    "catNameFound": "Name on its collar or tag (optional)",
+    "catNamePlaceholderFound": "e.g. Tigger",
+    "contactFound": "How can the owner reach you?",
+    "postFound": "Post found cat",
+    "foundSuccess": "Posted! Owners of missing cats nearby have been alerted."
   },
   "sighting": {
     "title": "Cat sighting",
@@ -318,9 +331,24 @@
     "outcome": {
       "returned_home": "Returned home",
       "found_by_others": "Found by someone else",
-      "deceased": "Sadly, the cat passed away"
+      "deceased": "Sadly, the cat passed away",
+      "owner_found": "Back with its owner",
+      "shelter": "Brought to a shelter or vet",
+      "rehomed": "Found a new home"
     },
-    "storyPublic": "Feature our story on CatMap's “Reunited” page"
+    "storyPublic": "Feature our story on CatMap's “Reunited” page",
+    "titleFound": "Found cat",
+    "foundCatBadge": "Found cat",
+    "foundNear": "Found near {{place}}",
+    "foundAgo": "Found {{time}}",
+    "closeFound": "Close post",
+    "closeFoundTitle": "Close this post?",
+    "closeFoundMessage": "It leaves the map but stays in My cats.",
+    "closeFoundConfirm": "Close post",
+    "missingHelpFinder": "Is this your cat, or do you know whose it is? Contact the finder.",
+    "contactPrivateHintFinder": "The finder kept their contact private. Send them a message below.",
+    "privateTipFinder": "This is my cat! Message the finder",
+    "privateTipPlaceholderFinder": "Describe your cat so the finder knows it's yours: markings, collar, microchip…"
   },
   "catProfile": {
     "title": "Cat profile",
@@ -437,12 +465,22 @@
         "titleLookalike": "A cat that looks like your missing cat was spotted",
         "titleLookalikeNamed": "A cat that looks like {{name}} was spotted",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be your cat?",
-        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?"
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?",
+        "titleFound": "A cat was found near your missing cat",
+        "titleFoundNamed": "A cat was found near where {{name}} went missing",
+        "titleFoundLookalike": "A cat that looks like your missing cat was found",
+        "titleFoundLookalikeNamed": "A cat that looks like {{name}} was found",
+        "bodyFound": "{{distance}} km from your report. Someone has it safe — could it be your cat?",
+        "bodyFoundNamed": "{{distance}} km from your report. Someone has it safe — could it be {{name}}?"
       },
       "cat_sighting": {
         "title": "New sighting of a cat you follow",
         "titleNamed": "New sighting of {{name}}",
         "body": "Open CatMap to see where they were spotted."
+      },
+      "found_nearby": {
+        "title": "Cat found near you",
+        "body": "Someone found a cat nearby and is looking for its owner."
       }
     }
   },
@@ -552,7 +590,10 @@
     "shareTitle": "Missing cat: {{name}}",
     "tearOffs": "Tear-off strips with your phone number",
     "tearOffsNeedPhone": "Add a phone number above to print tear-off strips.",
-    "tearName": "Missing: {{name}}"
+    "tearName": "Missing: {{name}}",
+    "bannerFound": "FOUND CAT",
+    "tearNameFound": "Found: {{name}}",
+    "foundOn": "Found on"
   },
   "addPhotos": {
     "title": "Add photos",
@@ -578,7 +619,8 @@
     "confidence": "Min. cat-detection confidence: {{pct}}%",
     "confidenceHint": "Higher values hide sightings the detector was less confident about.",
     "reset": "Reset",
-    "apply": "Apply"
+    "apply": "Apply",
+    "typeFound": "Found cats"
   },
   "locationPicker": {
     "hint": "Tap the map or drag the pin to set the location.",

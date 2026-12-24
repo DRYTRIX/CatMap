@@ -9,5 +9,7 @@ export function sightingTitle(d, t) {
   if (name) return name;
   const description = (d?.description || "").trim().replace(/^[\s,;:.·–—-]+/, "");
   if (description) return description;
-  return d?.kind === "missing" ? t("sighting.titleMissing") : t("common.catSighting");
+  if (d?.kind === "missing") return t("sighting.titleMissing");
+  if (d?.kind === "found") return t("sighting.titleFound");
+  return t("common.catSighting");
 }

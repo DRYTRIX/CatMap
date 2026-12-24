@@ -327,6 +327,7 @@ export default function SightingSheet({
   }
 
   async function onMarkFound() {
+    setFoundOutcome(data?.kind === "found" ? "owner_found" : "returned_home");
     setConfirmAction("found");
   }
 
@@ -365,7 +366,7 @@ export default function SightingSheet({
         await markFound(id, {
           outcome: foundOutcome,
           story: foundStory,
-          storyPublic: foundStoryPublic && foundOutcome !== "deceased",
+          storyPublic: foundStoryPublic && happyOutcome,
         });
         track("sighting_found");
         toast.success(t("sighting.foundSuccess"));
@@ -385,8 +386,21 @@ export default function SightingSheet({
   }
 
   const isMissing = data?.kind === "missing";
+  // kind "found": someone has this cat safe and looks for its owner.
+  // (isFound below means the post was resolved.)
+  const isFoundCat = data?.kind === "found";
   const isFound = data?.status === "found";
-  const titleKey = isMissing ? "sighting.titleMissing" : "sighting.title";
+  const titleKey = isMissing
+    ? "sighting.titleMissing"
+    : isFoundCat
+      ? "sighting.titleFound"
+      : "sighting.title";
+  const outcomes = isFoundCat
+    ? ["owner_found", "shelter", "rehomed"]
+    : ["returned_home", "found_by_others", "deceased"];
+  // Only happy endings can be featured on the Reunited page.
+  const happyOutcome = foundOutcome === "returned_home" || foundOutcome === "found_by_others"
+    || foundOutcome === "owner_found";
 
   return (
     <Modal onClose={onClose} labelledBy="sheet-title" className="sheet detail-sheet">
@@ -432,7 +446,7 @@ export default function SightingSheet({
 
           {/* data.id, not id: for one render after switching sightings, `id`
               is already the next one while `data` is still this one. */}
-          {isMissing && (
+          {(isMissing || isFoundCat) && (
             <MissingCard data={data} sightingId={data.id} mine={mine} isFound={isFound} />
           )}
           {isMissing && !isFound && (
@@ -468,6 +482,8 @@ export default function SightingSheet({
               <FontAwesomeIcon icon={faLocationDot} aria-hidden="true" />{" "}
               {isMissing
                 ? t("sighting.lastSeenNear", { place: address })
+                : isFoundCat
+                  ? t("sighting.foundNear", { place: address })
                 : t("sighting.near", { place: address })}
             </p>
           )}
@@ -488,11 +504,14 @@ export default function SightingSheet({
             🐱{" "}
             {isMissing
               ? t("sighting.missingSince", { time: timeAgo(seenTime(data)) })
-              : t("sighting.spotted", { time: timeAgo(seenTime(data)) })}
+              : isFoundCat
+                ? t("sighting.foundAgo", { time: timeAgo(seenTime(data)) })
+                : t("sighting.spotted", { time: timeAgo(seenTime(data)) })}
             {data.stale && <span className="stale-badge">{t("sighting.stale")}</span>}
           </div>
 
-          {!isFound && (
+          {/* "Still there" makes no sense for a cat safe indoors with the finder. */}
+          {!isFound && !isFoundCat && (
               <div className="confirm-row">
                 <button
                   className="btn btn-primary btn-confirm"
@@ -558,7 +577,7 @@ export default function SightingSheet({
                 <FontAwesomeIcon icon={faDiamondTurnRight} /> {t("sighting.directions")}
               </a>
             )}
-            {isMissing && (
+            {(isMissing || isFoundCat) && (
               <button
                 className="btn btn-ghost"
                 onClick={() => setPosterOpen(true)}
@@ -601,9 +620,10 @@ export default function SightingSheet({
                 >
                   <FontAwesomeIcon icon={faPen} /> {t("sighting.edit")}
                 </button>
-                {isMissing ? (
+                {isMissing || isFoundCat ? (
                   <button className="btn btn-ghost" onClick={onMarkFound} disabled={busy}>
-                    <FontAwesomeIcon icon={faCat} /> {t("sighting.found")}
+                    <FontAwesomeIcon icon={faCat} />{" "}
+                    {isFoundCat ? t("sighting.closeFound") : t("sighting.found")}
                   </button>
                 ) : (
                   <button className="btn btn-ghost" onClick={onMarkGone} disabled={busy}>
@@ -682,9 +702,9 @@ export default function SightingSheet({
       />
       <ConfirmDialog
         open={confirmAction === "found"}
-        title={t("sighting.foundTitle")}
-        message={t("sighting.foundMessage")}
-        confirmLabel={t("sighting.foundConfirm")}
+        title={isFoundCat ? t("sighting.closeFoundTitle") : t("sighting.foundTitle")}
+        message={isFoundCat ? t("sighting.closeFoundMessage") : t("sighting.foundMessage")}
+        confirmLabel={isFoundCat ? t("sighting.closeFoundConfirm") : t("sighting.foundConfirm")}
         onConfirm={handleConfirmAction}
         onCancel={() => setConfirmAction(null)}
       >
@@ -695,7 +715,7 @@ export default function SightingSheet({
             value={foundOutcome}
             onChange={(e) => setFoundOutcome(e.target.value)}
           >
-            {["returned_home", "found_by_others", "deceased"].map((o) => (
+            {outcomes.map((o) => (
               <option key={o} value={o}>
                 {t(`sighting.outcome.${o}`)}
               </option>
@@ -712,7 +732,7 @@ export default function SightingSheet({
             onChange={(e) => setFoundStory(e.target.value)}
           />
         </div>
-        {foundOutcome !== "deceased" && (
+        {happyOutcome && (
           <label className="checkbox-row">
             <input
               type="checkbox"

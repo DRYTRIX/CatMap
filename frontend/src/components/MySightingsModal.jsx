@@ -7,6 +7,7 @@ import { assetUrl, fetchMine } from "../api";
 import { timeAgo } from "../lib/time";
 import Modal from "./Modal";
 import { sightingTitle } from "../lib/sightingTitle";
+import KindBadge from "./KindBadge";
 
 /**
  * Bottom sheet listing active sightings created by this device.
@@ -97,10 +98,10 @@ export default function MySightingsModal({ onClose, onSelect }) {
                 <p className="sighting-list-desc">{sightingTitle(d, t)}</p>
                 <p className="sighting-list-meta">
                   🐱 {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
-                  {d.kind === "missing" && (
+                  {(d.kind === "missing" || d.kind === "found") && d.status !== "found" && (
                     <>
                       {" · "}
-                      <span className="kind-badge kind-badge--missing">{t("sighting.missingBadge")}</span>
+                      <KindBadge kind={d.kind} small={false} />
                     </>
                   )}
                   {d.status === "found" && (

@@ -22,7 +22,7 @@ export const DEFAULT_FILTERS = {
   color: "",
   isEarTipped: "", // "" | "true" | "false"
   isStray: "", // "" | "true" | "false"
-  kind: "", // "" | "sighting" | "missing"
+  kind: "", // "" | "sighting" | "missing" | "found"
   minConfidence: 0, // 0..1, 0 = no filter
 };
 

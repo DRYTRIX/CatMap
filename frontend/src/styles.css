@@ -2862,3 +2862,21 @@ input[type="range"] {
   background: #451a03;
   color: #fef3c7;
 }
+
+/* Found cats: safe with the finder, waiting for their owner. */
+.cat-pin--found {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  border-color: #dcfce7;
+}
+.cat-pin-alert--found {
+  background: #fff;
+  font-size: 11px;
+}
+.kind-badge--foundcat {
+  background: #dcfce7;
+  color: #14532d;
+}
+[data-theme="dark"] .kind-badge--foundcat {
+  background: #14532d;
+  color: #dcfce7;
+}

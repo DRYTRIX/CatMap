@@ -42,6 +42,7 @@ MISSING_MATCH_WINDOW = timedelta(days=90)
 _NEARBY_COPY = {
     "missing": ("Missing cat near you", "A cat was reported missing nearby."),
     "sighting": ("Cat sighted near you", "Someone spotted a cat nearby."),
+    "found": ("Cat found near you", "Someone found a cat nearby and is looking for its owner."),
 }
 
 # Notification type → email preference category.
@@ -57,6 +58,7 @@ EMAIL_CATEGORY = {
     "missing_nearby": "nearby",
     "missing_match": "activity",
     "sighting_nearby": "nearby",
+    "found_nearby": "nearby",
     "sighting_approved": "moderation",
     "sighting_hidden": "moderation",
     "comment_hidden": "moderation",
@@ -618,8 +620,12 @@ def notify_missing_owners(
     lng: float,
     exclude_tokens: frozenset[str] | set[str] | None = None,
     now: datetime | None = None,
+    found: bool = False,
 ) -> set[str]:
-    """A cat was spotted: tell owners of active missing reports close by.
+    """A cat was spotted (or found): tell owners of active missing reports close by.
+
+    A found cat (someone has it safe) alerts owners up to
+    MISSING_LOOKALIKE_RADIUS_KM whatever it looks like: worth checking.
 
     Owners don't have to set up an area watch or push area for this; posting a
     missing report is enough. Within MISSING_MATCH_RADIUS_KM every sighting
@@ -659,7 +665,7 @@ def notify_missing_owners(
                 continue
             score = match_score(db, spotted, missing) if spotted is not None else None
             looks_alike = score is not None and score >= MATCH_STRONG
-            if dist > MISSING_MATCH_RADIUS_KM and not looks_alike:
+            if dist > MISSING_MATCH_RADIUS_KM and not (looks_alike or found):
                 continue
             rank = (0 if looks_alike else 1, dist)
             if owner not in alerted or rank < alerted[owner][0]:
@@ -675,7 +681,19 @@ def notify_missing_owners(
     for owner, dist, score, missing_id, cat_name in targets:
         name = (cat_name or "").strip()
         looks_alike = score is not None and score >= MATCH_STRONG
-        if looks_alike:
+        if found:
+            title = (
+                f"A cat that looks like {name or 'your missing cat'} was found"
+                if looks_alike
+                else f"A cat was found near where {name} went missing"
+                if name
+                else "A cat was found near your missing cat"
+            )
+            body = (
+                f"{dist} km from your report. Someone has it safe — "
+                f"could it be {name or 'your cat'}?"
+            )
+        elif looks_alike:
             title = f"A cat that looks like {name or 'your missing cat'} was spotted"
             body = (
                 f"{dist} km from your report. "
@@ -698,6 +716,7 @@ def notify_missing_owners(
                 "cat_name": name or None,
                 "similarity": score,
                 "looks_alike": looks_alike,
+                "found": found,
             },
             url=f"/?s={sighting_id}",
         )
@@ -721,10 +740,14 @@ def notify_nearby_sighting(
     don't also get the generic "cat near you" alert for it.
     """
     owners: set[str] = set()
-    if kind == "sighting":
+    if kind in ("sighting", "found"):
         try:
             owners = notify_missing_owners(
-                sighting_id=sighting_id, lat=lat, lng=lng, exclude_tokens=exclude_tokens
+                sighting_id=sighting_id,
+                lat=lat,
+                lng=lng,
+                exclude_tokens=exclude_tokens,
+                found=kind == "found",
             )
         except Exception:
             logger.exception("notify_missing_owners failed")
@@ -742,7 +765,7 @@ def notify_nearby_sighting(
             kind, ("Cat near you", "A cat was reported nearby.")
         )
         desc = (description or "").strip()[:120] or default_body
-        ntype = "missing_nearby" if kind == "missing" else "sighting_nearby"
+        ntype = {"missing": "missing_nearby", "found": "found_nearby"}.get(kind, "sighting_nearby")
         nearby_payload = {"kind": kind, "description": (description or "").strip()[:120]}
 
         note_ids: list[tuple[str, str]] = []
