@@ -62,7 +62,8 @@ test("the sighting detail sheet has no detectable accessibility violations", asy
 });
 
 test("the cat profile sheet has no detectable accessibility violations", async ({ page }) => {
-  const cat = catProfileFixture();
+  // With sightings, so the list of sightings is checked too.
+  const cat = catProfileFixture({ sighting_count: 1, sightings: [sightingFixture()] });
   await mockCatProfileApi(page, cat);
   await page.goto(`/?c=${cat.id}`);
   await dismissOnboarding(page);

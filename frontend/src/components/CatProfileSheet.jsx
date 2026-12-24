@@ -311,11 +311,10 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
 
           <div className="sighting-list" role="list">
             {data.sightings.map((s) => (
-              <div key={s.id} className="sighting-list-item-wrap">
+              <div key={s.id} className="sighting-list-item-wrap" role="listitem">
                 <button
                   type="button"
                   className="sighting-list-item"
-                  role="listitem"
                   onClick={() => onSelectSighting?.(s.id)}
                 >
                   <img

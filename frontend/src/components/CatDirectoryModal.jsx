@@ -127,11 +127,10 @@ export default function CatDirectoryModal({ onClose, onSelect }) {
       {items && items.length > 0 && (
         <div className="sighting-list" role="list">
           {items.map((c) => (
+            <div key={c.id} role="listitem">
             <button
-              key={c.id}
               type="button"
               className="sighting-list-item"
-              role="listitem"
               onClick={() => onSelect(c.id)}
             >
               {c.thumbnail_url ? (
@@ -154,6 +153,7 @@ export default function CatDirectoryModal({ onClose, onSelect }) {
                 </p>
               </div>
             </button>
+            </div>
           ))}
         </div>
       )}
