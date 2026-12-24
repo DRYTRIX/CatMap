@@ -535,7 +535,10 @@
     "share": "Share",
     "downloaded": "Poster downloaded",
     "error": "Could not generate the poster. Please try again.",
-    "shareTitle": "Missing cat: {{name}}"
+    "shareTitle": "Missing cat: {{name}}",
+    "tearOffs": "Tear-off strips with your phone number",
+    "tearOffsNeedPhone": "Add a phone number above to print tear-off strips.",
+    "tearName": "Missing: {{name}}"
   },
   "addPhotos": {
     "title": "Add photos",

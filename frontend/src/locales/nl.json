@@ -530,7 +530,10 @@
     "share": "Delen",
     "downloaded": "Poster gedownload",
     "error": "Kan de poster niet genereren. Probeer het opnieuw.",
-    "shareTitle": "Vermiste kat: {{name}}"
+    "shareTitle": "Vermiste kat: {{name}}",
+    "tearOffs": "Afscheurstrookjes met je telefoonnummer",
+    "tearOffsNeedPhone": "Vul hierboven een telefoonnummer in om afscheurstrookjes te printen.",
+    "tearName": "Vermist: {{name}}"
   },
   "addPhotos": {
     "title": "Foto's toevoegen",
