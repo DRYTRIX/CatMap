@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { busiestBounds, loadSavedView, saveView } from "./mapView";
+import { busiestBounds, loadSavedView, saveView, viewFromUrl } from "./mapView";
 
 function memoryStorage() {
   const data = new Map();
@@ -46,5 +46,19 @@ describe("busiestBounds", () => {
   it("returns null without cats", () => {
     expect(busiestBounds([])).toBeNull();
     expect(busiestBounds([{ lat: 1, lng: 1, count: 0 }])).toBeNull();
+  });
+});
+
+describe("viewFromUrl", () => {
+  it("reads ?at=lat,lng,zoom", () => {
+    expect(viewFromUrl("?at=51.0259,4.4776,14")).toEqual({ center: [51.0259, 4.4776], zoom: 14 });
+    expect(viewFromUrl("?at=51,4")).toEqual({ center: [51, 4], zoom: 13 });
+    expect(viewFromUrl("?at=51,4,40").zoom).toBe(18);
+  });
+
+  it("ignores missing or bad values", () => {
+    expect(viewFromUrl("")).toBeNull();
+    expect(viewFromUrl("?at=abc")).toBeNull();
+    expect(viewFromUrl("?at=95,4,12")).toBeNull();
   });
 });

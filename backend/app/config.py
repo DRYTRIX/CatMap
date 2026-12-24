@@ -76,6 +76,9 @@ class Settings(BaseSettings):
     # Photo matching for missing cats (appearance embeddings).
     cat_match_enabled: bool = True
     cat_match_model_path: str = "models/dinov2-small-q.onnx"
+    # Town lookup for the public area pages (OSM Nominatim, 1 request/s).
+    places_enabled: bool = True
+    nominatim_url: str = "https://nominatim.openstreetmap.org"
 
     # Error tracking (Sentry). Empty DSN disables it entirely.
     sentry_dsn: str = ""

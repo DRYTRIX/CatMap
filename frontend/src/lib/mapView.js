@@ -25,6 +25,19 @@ export function loadSavedView(storage = globalThis.localStorage) {
   return null;
 }
 
+/**
+ * A view from the link itself: "?at=51.02,4.47,13" (lat, lng, zoom), used by
+ * the area pages' "Open the map" button. Wins over the saved view.
+ */
+export function viewFromUrl(search = globalThis.location?.search || "") {
+  const at = new URLSearchParams(search).get("at");
+  if (!at) return null;
+  const [lat, lng, zoom = 13] = at.split(",").map(Number);
+  if (![lat, lng, zoom].every(Number.isFinite)) return null;
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { center: [lat, lng], zoom: Math.min(18, Math.max(3, Math.round(zoom))) };
+}
+
 export function saveView(center, zoom, storage = globalThis.localStorage) {
   try {
     // Normalise longitude: worldCopyJump can report values outside ±180.

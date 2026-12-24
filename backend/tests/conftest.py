@@ -25,6 +25,7 @@ os.environ["ADMIN_TOKEN"] = "test-admin"
 os.environ["CORS_ORIGINS"] = "*"
 os.environ["CAT_DETECTION_ENABLED"] = "false"
 os.environ["CAT_MATCH_ENABLED"] = "false"
+os.environ["PLACES_ENABLED"] = "false"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

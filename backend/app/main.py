@@ -20,6 +20,7 @@ from .notifications import notify_startup
 from .ratelimit import limiter
 from .routers import (
     admin,
+    areas,
     auth,
     care,
     cats,
@@ -147,6 +148,7 @@ for api_prefix, in_schema in (("/api", True), ("/api/v1", False)):
     app.include_router(admin.router, prefix=api_prefix, include_in_schema=in_schema)
 
 app.include_router(share.router)
+app.include_router(areas.router)
 
 
 @app.get("/healthz", tags=["meta"])

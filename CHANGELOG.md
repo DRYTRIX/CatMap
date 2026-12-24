@@ -6,6 +6,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Town pages for search engines: `/lost-cats/{town}` ("Lost and found cats in Mechelen") lists the cats missing there, recent sightings and shared reunion stories, with tips for owners, nearby towns and buttons into the app; `/lost-cats` lists all towns by country. Server-rendered, in en/nl/fr/de (Accept-Language or `?lang=`), with hreflang, canonical and breadcrumb data; towns with fewer than 3 posts are `noindex`. The sitemap is now generated from live data (`/sitemap.xml`). Each post's town is looked up once with OSM Nominatim (migration 0028, daily `POST /admin/jobs/place-posts`, 1 request/s).
+- App links `?at=lat,lng,zoom` (open the map there) and `?add=missing|sighting` (open the report wizard).
 - Caretakers for community cats: signed-in users can say "I look after this cat" on a cat profile and keep a shared care log (fed, vet visit, neutered, vaccinated, medicine, note), with "last fed" shown to everyone. Caretakers follow the cat, and followers are alerted when a new sighting is added to it (`cat_sighting`). Care data moves along when profiles merge, is in the account export, and is anonymised or deleted with the account (migration 0027, `GET/POST/DELETE /cats/{id}/care`, `POST/DELETE /cats/{id}/care/log`).
 - "Your impact" in the account screen: cats spotted, tips, confirmations, reunions helped, cats you care for and hearts received across all your devices, plus ten badges with progress (`GET /auth/impact`).
 - Share cat profiles: a Share button (also for the owner) and `/c/{id}` links with a preview ("Luna is missing — can you help?" and the newest photo) in chat apps and social media.
