@@ -173,9 +173,32 @@ jobs:
           path: release-artifacts/
           retention-days: 90
 
+  # Decide on a cheap Linux runner whether an iOS build is possible, so a
+  # release without Apple secrets never waits for a scarce macOS runner.
+  ios-check:
+    runs-on: ubuntu-latest
+    needs: validate-tag
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY_BASE64 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [[ -z "$ASC_KEY_ID" || -z "$ASC_ISSUER_ID" || -z "$ASC_KEY_BASE64" || -z "$TEAM_ID" ]]; then
+            echo "::warning::iOS build skipped: set APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY_BASE64 and APPLE_TEAM_ID to build the iPhone app."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
   ios-release:
     runs-on: macos-latest
-    needs: validate-tag
+    needs: [validate-tag, ios-check]
+    if: needs.ios-check.outputs.ready == 'true'
     outputs:
       built: ${{ steps.asc_key.outputs.ready }}
     steps:
