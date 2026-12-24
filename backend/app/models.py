@@ -258,6 +258,10 @@ class Comment(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_now, nullable=False
     )
+    # Set when the author edits the text (shown as "edited").
+    edited_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     sighting: Mapped["Sighting"] = relationship(back_populates="comments")
     reports: Mapped[list["CommentReport"]] = relationship(

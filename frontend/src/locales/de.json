@@ -350,7 +350,10 @@
     "deleted": "Entfernt.",
     "reported": "Danke — gemeldet.",
     "tipMap": "Suchtrupp-Karte",
-    "tipMapHint": "Tipp-Standorte und die ursprüngliche Stecknadel."
+    "tipMapHint": "Tipp-Standorte und die ursprüngliche Stecknadel.",
+    "edited": "bearbeitet",
+    "saved": "Gespeichert.",
+    "editLabel": "Kommentar bearbeiten"
   },
   "notifications": {
     "delete": "Benachrichtigung löschen",

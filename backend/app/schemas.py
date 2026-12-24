@@ -289,6 +289,7 @@ class CommentOut(BaseModel):
     lat: float | None = None
     lng: float | None = None
     created_at: datetime
+    edited_at: datetime | None = None
     is_mine: bool = False
 
 

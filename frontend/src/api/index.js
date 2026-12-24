@@ -517,6 +517,17 @@ export async function createComment(sightingId, { text, lat, lng }) {
   return handle(res);
 }
 
+export async function editComment(sightingId, commentId, text) {
+  const form = new FormData();
+  form.append("text", text);
+  const res = await fetch(`${API_BASE}/api/sightings/${sightingId}/comments/${commentId}`, {
+    method: "PATCH",
+    headers: authHeaders(),
+    body: form,
+  });
+  return handle(res);
+}
+
 export async function deleteComment(sightingId, commentId) {
   const res = await fetch(`${API_BASE}/api/sightings/${sightingId}/comments/${commentId}`, {
     method: "DELETE",

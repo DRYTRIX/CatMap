@@ -5,6 +5,7 @@ import L from "leaflet";
 import {
   createComment,
   deleteComment,
+  editComment,
   fetchComments,
   reportComment,
 } from "../api";
@@ -46,6 +47,8 @@ export default function CommentThread({
   const [withLocation, setWithLocation] = useState(false);
   const [location, setLocation] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState("");
 
   function reload() {
     setLoading(true);
@@ -74,6 +77,28 @@ export default function CommentThread({
       reload();
       onChanged?.();
       toast.success(t("comments.posted"));
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function startEdit(c) {
+    setEditingId(c.id);
+    setEditText(c.text);
+  }
+
+  async function onSaveEdit(e) {
+    e.preventDefault();
+    const body = editText.trim();
+    if (!body || busy) return;
+    setBusy(true);
+    try {
+      const updated = await editComment(sightingId, editingId, body);
+      setItems((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+      setEditingId(null);
+      toast.success(t("comments.saved"));
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -175,14 +200,57 @@ export default function CommentThread({
       <ul className="comment-list">
         {items.map((c) => (
           <li key={c.id} className="comment-item">
-            <p className="comment-text">{c.text}</p>
+            {editingId === c.id ? (
+              <form className="comment-edit" onSubmit={onSaveEdit}>
+                <textarea
+                  value={editText}
+                  onChange={(e) => setEditText(e.target.value)}
+                  maxLength={500}
+                  rows={3}
+                  aria-label={t("comments.editLabel")}
+                  autoFocus
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      e.stopPropagation();
+                      setEditingId(null);
+                    }
+                  }}
+                />
+                <div className="comment-actions">
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-sm"
+                    disabled={busy || !editText.trim() || editText.trim() === c.text}
+                  >
+                    {t("sighting.save")}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setEditingId(null)}
+                    disabled={busy}
+                  >
+                    {t("common.cancel")}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <p className="comment-text">{c.text}</p>
+            )}
             <p className="comment-meta">
               {timeAgo(c.created_at)}
+              {c.edited_at && <> · {t("comments.edited")}</>}
               {c.lat != null && c.lng != null && (
                 <> · {t("comments.seenAt", { lat: c.lat.toFixed(4), lng: c.lng.toFixed(4) })}</>
               )}
             </p>
+            {editingId !== c.id && (
             <div className="comment-actions">
+              {c.is_mine && (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => startEdit(c)} disabled={busy}>
+                  {t("sighting.edit")}
+                </button>
+              )}
               {(c.is_mine || canDeleteOwn) && (
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => onDelete(c.id)} disabled={busy}>
                   {t("common.delete")}
@@ -194,6 +262,7 @@ export default function CommentThread({
                 </button>
               )}
             </div>
+            )}
           </li>
         ))}
       </ul>
