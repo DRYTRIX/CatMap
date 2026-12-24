@@ -63,8 +63,7 @@ test("the Reunited tab celebrates found cats, with stories only when shared", as
   await expect(page).toHaveURL(/tab=reunited/);
 
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
-  // aria-allowed-role: list buttons, fixed separately (#159).
-  expect(results.violations.filter((v) => v.id !== "aria-allowed-role")).toEqual([]);
+  expect(results.violations).toEqual([]);
 });
 
 test("statistics link to the reunion stories", async ({ page }) => {
