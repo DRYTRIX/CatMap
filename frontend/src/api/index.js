@@ -808,3 +808,43 @@ export async function syncLanguagePreference(language) {
     /* offline or storage unavailable: retried on the next start */
   }
 }
+
+// --- Caretakers & care log (accounts only for writing) ---
+
+export async function fetchCare(catId, signal) {
+  const res = await fetch(`${API_BASE}/api/cats/${catId}/care`, { headers: authHeaders(), signal });
+  return handle(res);
+}
+
+export async function setCaretaker(catId, on) {
+  const res = await fetch(`${API_BASE}/api/cats/${catId}/care`, {
+    method: on ? "POST" : "DELETE",
+    headers: authHeaders(),
+  });
+  return handle(res);
+}
+
+export async function addCareEntry(catId, { kind, note = "" }) {
+  const form = new FormData();
+  form.append("kind", kind);
+  if (note.trim()) form.append("note", note.trim());
+  const res = await fetch(`${API_BASE}/api/cats/${catId}/care/log`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: form,
+  });
+  return handle(res);
+}
+
+export async function deleteCareEntry(catId, entryId) {
+  const res = await fetch(`${API_BASE}/api/cats/${catId}/care/log/${entryId}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  return handle(res);
+}
+
+export async function fetchImpact(signal) {
+  const res = await fetch(`${API_BASE}/api/auth/impact`, { headers: authHeaders(), signal });
+  return handle(res);
+}

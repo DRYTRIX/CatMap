@@ -20,6 +20,7 @@ import {
 import Modal from "./Modal";
 import ConfirmDialog from "./ConfirmDialog";
 import { useToast } from "./Toast";
+import ImpactSection from "./ImpactSection";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faXmark,
@@ -471,6 +472,8 @@ export default function AccountModal({
               </div>
             )}
           </section>
+
+          <ImpactSection />
 
           <section className="settings-section">
             <h3>{t("account.emailPrefs")}</h3>

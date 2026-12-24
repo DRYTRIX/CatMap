@@ -21,6 +21,7 @@ from ..schemas import (
     MergeSuggestionOut,
     ReportResult,
 )
+from ..user_notifications import notify_cat_sighting
 
 router = APIRouter(prefix="/cats", tags=["cats"])
 settings = get_settings()
@@ -316,6 +317,7 @@ def rename_cat(
 def link_sighting(
     request: Request,
     cat_id: str,
+    background: BackgroundTasks,
     sighting_id: str = Form(...),
     ident: Identity = Depends(writable_identity),
     db: Session = Depends(get_db),
@@ -327,6 +329,9 @@ def link_sighting(
         raise HTTPException(status_code=404, detail="Sighting not found.")
     sighting.cat_id = cat.id
     db.commit()
+    background.add_task(
+        notify_cat_sighting, cat_id=cat.id, sighting_id=sighting.id, exclude_tokens=ident.tokens
+    )
 
     sightings = _active_sightings(db, cat_id)
     db.refresh(cat)

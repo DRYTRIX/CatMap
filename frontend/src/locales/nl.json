@@ -438,6 +438,11 @@
         "titleLookalikeNamed": "Kat gezien die op {{name}} lijkt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het je kat kunnen zijn?",
         "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?"
+      },
+      "cat_sighting": {
+        "title": "Nieuwe melding van een kat die je volgt",
+        "titleNamed": "Nieuwe melding van {{name}}",
+        "body": "Open CatMap om te zien waar ze gezien zijn."
       }
     }
   },
@@ -733,5 +738,87 @@
     "alike": "Lijkt erop",
     "unnamed": "Vermiste kat",
     "meta": "Vermist · {{distance, number(maximumFractionDigits: 1)}} km verderop"
+  },
+  "care": {
+    "title": "Verzorging",
+    "caretakers_one": "Verzorgd door {{count}} buur",
+    "caretakers_other": "Verzorgd door {{count}} buren",
+    "noCaretakers": "Nog geen verzorgers",
+    "lastFed": "laatst gevoerd {{ago}}",
+    "become": "Ik zorg voor deze kat",
+    "signIn": "Log in om voor deze kat te zorgen",
+    "joined": "Bedankt dat je voor deze kat zorgt! Je hoort het als ze weer gezien wordt.",
+    "leave": "Stoppen als verzorger",
+    "kindLabel": "Wat heb je gedaan?",
+    "kinds": {
+      "fed": "Gevoerd",
+      "vet": "Dierenarts",
+      "neutered": "Gesteriliseerd",
+      "vaccinated": "Gevaccineerd",
+      "medicine": "Medicijnen",
+      "note": "Notitie"
+    },
+    "notePlaceholder": "Notitie toevoegen (optioneel)",
+    "noteRequired": "Schrijf je notitie",
+    "add": "Toevoegen aan logboek",
+    "added": "Toegevoegd aan het logboek",
+    "byYou": "jij",
+    "delete": "Verwijderen"
+  },
+  "impact": {
+    "title": "Jouw bijdrage",
+    "progress": "Voortgang",
+    "earned": "Behaald",
+    "badges": "Badges · {{earned}} van {{total}}",
+    "stats": {
+      "spotted": "Katten gemeld",
+      "tips": "Tips & reacties",
+      "confirmations": "Bevestigingen",
+      "reunions_helped": "Herenigingen geholpen",
+      "caring_for": "Katten die je verzorgt",
+      "hearts_received": "Hartjes gekregen"
+    },
+    "badge": {
+      "first_sighting": {
+        "name": "Eerste melding",
+        "desc": "Meld je eerste kat"
+      },
+      "spotter": {
+        "name": "Spotter",
+        "desc": "Meld 10 katten"
+      },
+      "scout": {
+        "name": "Verkenner",
+        "desc": "Meld 50 katten"
+      },
+      "confirmer": {
+        "name": "Extra paar ogen",
+        "desc": "Bevestig 10 meldingen"
+      },
+      "tipster": {
+        "name": "Tipgever",
+        "desc": "Laat 5 tips of reacties achter"
+      },
+      "namer": {
+        "name": "Naamgever",
+        "desc": "Geef een kattenprofiel een naam"
+      },
+      "caretaker": {
+        "name": "Verzorger",
+        "desc": "Zorg voor een kat"
+      },
+      "devoted": {
+        "name": "Toegewijd",
+        "desc": "Log 30 keer verzorging"
+      },
+      "reunion_helper": {
+        "name": "Herenigingshelper",
+        "desc": "Help een vermiste kat thuis te komen"
+      },
+      "hero": {
+        "name": "Buurtheld",
+        "desc": "Help 5 vermiste katten thuis te komen"
+      }
+    }
   }
 }

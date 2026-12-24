@@ -438,6 +438,11 @@
         "titleLookalikeNamed": "A cat that looks like {{name}} was spotted",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be your cat?",
         "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km from your report. Check the photo — could it be {{name}}?"
+      },
+      "cat_sighting": {
+        "title": "New sighting of a cat you follow",
+        "titleNamed": "New sighting of {{name}}",
+        "body": "Open CatMap to see where they were spotted."
       }
     }
   },
@@ -733,5 +738,87 @@
     "alike": "Looks alike",
     "unnamed": "Missing cat",
     "meta": "Missing · {{distance, number(maximumFractionDigits: 1)}} km away"
+  },
+  "care": {
+    "title": "Care",
+    "caretakers_one": "Looked after by {{count}} neighbour",
+    "caretakers_other": "Looked after by {{count}} neighbours",
+    "noCaretakers": "No caretakers yet",
+    "lastFed": "last fed {{ago}}",
+    "become": "I look after this cat",
+    "signIn": "Sign in to look after this cat",
+    "joined": "Thanks for looking after this cat! You'll be told about new sightings.",
+    "leave": "Stop being a caretaker",
+    "kindLabel": "What did you do?",
+    "kinds": {
+      "fed": "Fed",
+      "vet": "Vet visit",
+      "neutered": "Neutered",
+      "vaccinated": "Vaccinated",
+      "medicine": "Medicine",
+      "note": "Note"
+    },
+    "notePlaceholder": "Add a note (optional)",
+    "noteRequired": "Write your note",
+    "add": "Add to care log",
+    "added": "Added to the care log",
+    "byYou": "you",
+    "delete": "Delete entry"
+  },
+  "impact": {
+    "title": "Your impact",
+    "progress": "Progress",
+    "earned": "Earned",
+    "badges": "Badges · {{earned}} of {{total}}",
+    "stats": {
+      "spotted": "Cats spotted",
+      "tips": "Tips & comments",
+      "confirmations": "Confirmations",
+      "reunions_helped": "Reunions helped",
+      "caring_for": "Cats you care for",
+      "hearts_received": "Hearts received"
+    },
+    "badge": {
+      "first_sighting": {
+        "name": "First sighting",
+        "desc": "Post your first cat"
+      },
+      "spotter": {
+        "name": "Spotter",
+        "desc": "Post 10 cats"
+      },
+      "scout": {
+        "name": "Scout",
+        "desc": "Post 50 cats"
+      },
+      "confirmer": {
+        "name": "Second pair of eyes",
+        "desc": "Confirm 10 sightings"
+      },
+      "tipster": {
+        "name": "Tipster",
+        "desc": "Leave 5 tips or comments"
+      },
+      "namer": {
+        "name": "Name giver",
+        "desc": "Name a cat profile"
+      },
+      "caretaker": {
+        "name": "Caretaker",
+        "desc": "Look after a cat"
+      },
+      "devoted": {
+        "name": "Devoted",
+        "desc": "Log care 30 times"
+      },
+      "reunion_helper": {
+        "name": "Reunion helper",
+        "desc": "Help a missing cat get home"
+      },
+      "hero": {
+        "name": "Neighbourhood hero",
+        "desc": "Help 5 missing cats get home"
+      }
+    }
   }
 }

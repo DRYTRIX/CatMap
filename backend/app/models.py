@@ -584,3 +584,44 @@ class Heart(Base):
         ),
         Index("ix_hearts_target", "target_type", "target_id"),
     )
+
+
+class CatCaretaker(Base):
+    """A signed-in user who looks after a (community) cat."""
+
+    __tablename__ = "cat_caretakers"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    cat_id: Mapped[str] = mapped_column(
+        ForeignKey("cats.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+
+    __table_args__ = (UniqueConstraint("cat_id", "user_id", name="uq_caretaker_once"),)
+
+
+class CareLogEntry(Base):
+    """Shared care log on a cat profile (fed, vet visit, ...), written by caretakers."""
+
+    __tablename__ = "care_log"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    cat_id: Mapped[str] = mapped_column(
+        ForeignKey("cats.id", ondelete="CASCADE"), nullable=False
+    )
+    # Entries outlive a deleted account (anonymous), unless content is deleted.
+    user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(280), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+
+    __table_args__ = (Index("ix_care_log_cat_time", "cat_id", "created_at"),)

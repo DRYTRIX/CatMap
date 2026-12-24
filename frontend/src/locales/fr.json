@@ -438,6 +438,11 @@
         "titleLookalikeNamed": "Un chat qui ressemble à {{name}} a été vu",
         "bodyLookalike": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce votre chat ?",
         "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?"
+      },
+      "cat_sighting": {
+        "title": "Nouveau signalement d'un chat que vous suivez",
+        "titleNamed": "Nouveau signalement de {{name}}",
+        "body": "Ouvrez CatMap pour voir où il a été vu."
       }
     }
   },
@@ -733,5 +738,87 @@
     "alike": "Ressemblant",
     "unnamed": "Chat disparu",
     "meta": "Disparu · à {{distance, number(maximumFractionDigits: 1)}} km"
+  },
+  "care": {
+    "title": "Soins",
+    "caretakers_one": "Pris en charge par {{count}} voisin",
+    "caretakers_other": "Pris en charge par {{count}} voisins",
+    "noCaretakers": "Pas encore de soigneur",
+    "lastFed": "nourri {{ago}}",
+    "become": "Je m'occupe de ce chat",
+    "signIn": "Connectez-vous pour vous occuper de ce chat",
+    "joined": "Merci de vous occuper de ce chat ! Vous serez prévenu des nouveaux signalements.",
+    "leave": "Ne plus m'en occuper",
+    "kindLabel": "Qu'avez-vous fait ?",
+    "kinds": {
+      "fed": "Nourri",
+      "vet": "Vétérinaire",
+      "neutered": "Stérilisé",
+      "vaccinated": "Vacciné",
+      "medicine": "Médicament",
+      "note": "Note"
+    },
+    "notePlaceholder": "Ajouter une note (facultatif)",
+    "noteRequired": "Écrivez votre note",
+    "add": "Ajouter au carnet",
+    "added": "Ajouté au carnet de soins",
+    "byYou": "vous",
+    "delete": "Supprimer"
+  },
+  "impact": {
+    "title": "Votre contribution",
+    "progress": "Progression",
+    "earned": "Obtenu",
+    "badges": "Badges · {{earned}} sur {{total}}",
+    "stats": {
+      "spotted": "Chats signalés",
+      "tips": "Indices & commentaires",
+      "confirmations": "Confirmations",
+      "reunions_helped": "Retrouvailles aidées",
+      "caring_for": "Chats dont vous vous occupez",
+      "hearts_received": "Cœurs reçus"
+    },
+    "badge": {
+      "first_sighting": {
+        "name": "Premier signalement",
+        "desc": "Signalez votre premier chat"
+      },
+      "spotter": {
+        "name": "Observateur",
+        "desc": "Signalez 10 chats"
+      },
+      "scout": {
+        "name": "Éclaireur",
+        "desc": "Signalez 50 chats"
+      },
+      "confirmer": {
+        "name": "Deuxième regard",
+        "desc": "Confirmez 10 signalements"
+      },
+      "tipster": {
+        "name": "Informateur",
+        "desc": "Laissez 5 indices ou commentaires"
+      },
+      "namer": {
+        "name": "Parrain",
+        "desc": "Nommez un profil de chat"
+      },
+      "caretaker": {
+        "name": "Soigneur",
+        "desc": "Occupez-vous d'un chat"
+      },
+      "devoted": {
+        "name": "Dévoué",
+        "desc": "Notez 30 soins"
+      },
+      "reunion_helper": {
+        "name": "Aide aux retrouvailles",
+        "desc": "Aidez un chat perdu à rentrer"
+      },
+      "hero": {
+        "name": "Héros du quartier",
+        "desc": "Aidez 5 chats perdus à rentrer"
+      }
+    }
   }
 }

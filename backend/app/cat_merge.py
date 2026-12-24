@@ -8,7 +8,16 @@ device), and the source profile is removed.
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
-from .models import Cat, CatMergeSuggestion, CatReport, Heart, Sighting, Watch
+from .models import (
+    CareLogEntry,
+    Cat,
+    CatCaretaker,
+    CatMergeSuggestion,
+    CatReport,
+    Heart,
+    Sighting,
+    Watch,
+)
 
 
 def _move_unique(db: Session, model, source_id: str, target_id: str, key: str) -> None:
@@ -43,6 +52,16 @@ def merge_cats(db: Session, source: Cat, target: Cat) -> Cat:
     db.execute(update(Sighting).where(Sighting.cat_id == source_id).values(cat_id=target_id))
     _move_unique(db, Heart, source_id, target_id, "device_token")
     _move_unique(db, Watch, source_id, target_id, "device_token")
+    db.execute(
+        update(CareLogEntry).where(CareLogEntry.cat_id == source_id).values(cat_id=target_id)
+    )
+    already = select(CatCaretaker.user_id).where(CatCaretaker.cat_id == target_id)
+    db.execute(
+        update(CatCaretaker)
+        .where(CatCaretaker.cat_id == source_id, CatCaretaker.user_id.not_in(already))
+        .values(cat_id=target_id)
+    )
+    db.execute(delete(CatCaretaker).where(CatCaretaker.cat_id == source_id))
 
     target.hearts_count = int(
         db.scalar(

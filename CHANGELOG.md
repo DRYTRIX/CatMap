@@ -6,6 +6,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Caretakers for community cats: signed-in users can say "I look after this cat" on a cat profile and keep a shared care log (fed, vet visit, neutered, vaccinated, medicine, note), with "last fed" shown to everyone. Caretakers follow the cat, and followers are alerted when a new sighting is added to it (`cat_sighting`). Care data moves along when profiles merge, is in the account export, and is anonymised or deleted with the account (migration 0027, `GET/POST/DELETE /cats/{id}/care`, `POST/DELETE /cats/{id}/care/log`).
+- "Your impact" in the account screen: cats spotted, tips, confirmations, reunions helped, cats you care for and hearts received across all your devices, plus ten badges with progress (`GET /auth/impact`).
 - Share cat profiles: a Share button (also for the owner) and `/c/{id}` links with a preview ("Luna is missing — can you help?" and the newest photo) in chat apps and social media.
 - Active filters are shown on the map ("2 filters on", one tap to clear). Filters are remembered between visits, so the map no longer looks emptier without explanation; the empty-area message also says when filters hide cats.
 - Swipe a bottom sheet down from its top to close it, as with native sheets. The handle is hidden for mouse users, who can't drag it.

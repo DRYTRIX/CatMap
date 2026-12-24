@@ -438,6 +438,11 @@
         "titleLookalikeNamed": "Katze gesehen, die {{name}} ähnelt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es deine Katze sein?",
         "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?"
+      },
+      "cat_sighting": {
+        "title": "Neue Sichtung einer Katze, der du folgst",
+        "titleNamed": "Neue Sichtung von {{name}}",
+        "body": "Öffne CatMap, um zu sehen, wo sie gesehen wurde."
       }
     }
   },
@@ -733,5 +738,87 @@
     "alike": "Ähnlich",
     "unnamed": "Vermisste Katze",
     "meta": "Vermisst · {{distance, number(maximumFractionDigits: 1)}} km entfernt"
+  },
+  "care": {
+    "title": "Pflege",
+    "caretakers_one": "Versorgt von {{count}} Nachbarn",
+    "caretakers_other": "Versorgt von {{count}} Nachbarn",
+    "noCaretakers": "Noch keine Betreuer",
+    "lastFed": "zuletzt gefüttert {{ago}}",
+    "become": "Ich kümmere mich um diese Katze",
+    "signIn": "Melde dich an, um dich um diese Katze zu kümmern",
+    "joined": "Danke, dass du dich um diese Katze kümmerst! Du erfährst von neuen Sichtungen.",
+    "leave": "Nicht mehr betreuen",
+    "kindLabel": "Was hast du gemacht?",
+    "kinds": {
+      "fed": "Gefüttert",
+      "vet": "Tierarzt",
+      "neutered": "Kastriert",
+      "vaccinated": "Geimpft",
+      "medicine": "Medikamente",
+      "note": "Notiz"
+    },
+    "notePlaceholder": "Notiz hinzufügen (optional)",
+    "noteRequired": "Schreib deine Notiz",
+    "add": "Ins Pflegeprotokoll",
+    "added": "Zum Pflegeprotokoll hinzugefügt",
+    "byYou": "du",
+    "delete": "Eintrag löschen"
+  },
+  "impact": {
+    "title": "Dein Beitrag",
+    "progress": "Fortschritt",
+    "earned": "Erreicht",
+    "badges": "Abzeichen · {{earned}} von {{total}}",
+    "stats": {
+      "spotted": "Katzen gemeldet",
+      "tips": "Hinweise & Kommentare",
+      "confirmations": "Bestätigungen",
+      "reunions_helped": "Wiedervereinigungen",
+      "caring_for": "Katzen, die du betreust",
+      "hearts_received": "Erhaltene Herzen"
+    },
+    "badge": {
+      "first_sighting": {
+        "name": "Erste Sichtung",
+        "desc": "Melde deine erste Katze"
+      },
+      "spotter": {
+        "name": "Späher",
+        "desc": "Melde 10 Katzen"
+      },
+      "scout": {
+        "name": "Kundschafter",
+        "desc": "Melde 50 Katzen"
+      },
+      "confirmer": {
+        "name": "Zweites Augenpaar",
+        "desc": "Bestätige 10 Sichtungen"
+      },
+      "tipster": {
+        "name": "Tippgeber",
+        "desc": "Hinterlasse 5 Hinweise oder Kommentare"
+      },
+      "namer": {
+        "name": "Namensgeber",
+        "desc": "Benenne ein Katzenprofil"
+      },
+      "caretaker": {
+        "name": "Betreuer",
+        "desc": "Kümmere dich um eine Katze"
+      },
+      "devoted": {
+        "name": "Hingebungsvoll",
+        "desc": "Trage 30-mal Pflege ein"
+      },
+      "reunion_helper": {
+        "name": "Wiedersehenshelfer",
+        "desc": "Hilf einer vermissten Katze nach Hause"
+      },
+      "hero": {
+        "name": "Held der Nachbarschaft",
+        "desc": "Hilf 5 vermissten Katzen nach Hause"
+      }
+    }
   }
 }
