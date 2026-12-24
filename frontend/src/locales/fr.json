@@ -539,7 +539,10 @@
     "share": "Partager",
     "downloaded": "Affiche téléchargée",
     "error": "Impossible de générer l'affiche. Veuillez réessayer.",
-    "shareTitle": "Chat perdu : {{name}}"
+    "shareTitle": "Chat perdu : {{name}}",
+    "tearOffs": "Languettes détachables avec votre numéro",
+    "tearOffsNeedPhone": "Ajoutez un numéro de téléphone ci-dessus pour imprimer des languettes.",
+    "tearName": "Disparu : {{name}}"
   },
   "addPhotos": {
     "title": "Ajouter des photos",

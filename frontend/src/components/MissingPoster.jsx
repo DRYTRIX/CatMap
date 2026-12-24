@@ -10,6 +10,10 @@ const AMBER = "#f59e0b";
 const INK = "#0f172a";
 const RED = "#dc2626";
 
+// Vertical budget (A4_H minus padding/border ≈ 1081px). Text blocks have a
+// fixed size (flexShrink 0). The photo is 380px but gives up height (down to
+// 280px) when optional parts need room; the map takes whatever is left over.
+// Tear-off strips replace the map.
 const S = {
   page: {
     width: A4_W,
@@ -20,31 +24,36 @@ const S = {
     fontFamily: "'Segoe UI', system-ui, -apple-system, Arial, sans-serif",
     display: "flex",
     flexDirection: "column",
-    padding: "36px 40px",
+    padding: "30px 36px 0",
     border: `6px solid ${INK}`,
     overflow: "hidden",
   },
+  fixed: { flexShrink: 0 },
   banner: {
+    flexShrink: 0,
     background: RED,
     color: "#ffffff",
     textAlign: "center",
     fontWeight: 900,
-    fontSize: 68,
+    fontSize: 64,
     letterSpacing: 4,
     lineHeight: 1.05,
-    padding: "10px 0",
+    padding: "8px 0",
     borderRadius: 8,
   },
   name: {
+    flexShrink: 0,
     textAlign: "center",
     fontWeight: 800,
     fontSize: 40,
-    margin: "14px 0 6px",
+    lineHeight: 1.15,
+    margin: "10px 0 6px",
   },
   photoWrap: {
+    flex: "0 1 380px",
+    minHeight: 280,
     width: "100%",
-    height: 420,
-    margin: "8px 0 14px",
+    marginBottom: 12,
     background: "#f1f5f9",
     borderRadius: 10,
     overflow: "hidden",
@@ -56,56 +65,100 @@ const S = {
   photo: { width: "100%", height: "100%", objectFit: "cover" },
   photoPlaceholder: { color: "#94a3b8", fontSize: 22 },
   detailGrid: {
+    flexShrink: 0,
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
-    gap: "6px 20px",
-    fontSize: 20,
-    margin: "2px 0 10px",
+    gap: "4px 20px",
+    fontSize: 19,
+    lineHeight: 1.3,
+    marginBottom: 8,
   },
   detailFull: { gridColumn: "1 / -1" },
   label: { fontWeight: 700, color: "#475569" },
   desc: {
-    fontSize: 21,
-    lineHeight: 1.4,
-    margin: "4px 0 12px",
+    flexShrink: 0,
+    fontSize: 19,
+    lineHeight: 1.35,
+    marginBottom: 10,
     display: "-webkit-box",
-    WebkitLineClamp: 4,
+    WebkitLineClamp: 3,
     WebkitBoxOrient: "vertical",
     overflow: "hidden",
   },
-  map: {
-    width: "100%",
-    height: 190,
-    objectFit: "cover",
-    borderRadius: 10,
-    border: "2px solid #e2e8f0",
-    margin: "2px 0 12px",
-  },
+  // Takes the leftover height (may be small; hidden entirely with tear-offs).
+  mapWrap: { flex: "1 1 0", minHeight: 0, marginBottom: 10, overflow: "hidden", borderRadius: 10 },
+  map: { width: "100%", height: "100%", objectFit: "cover", border: "2px solid #e2e8f0", borderRadius: 10 },
+  spacer: { flex: "1 1 0", minHeight: 0 },
   reward: {
+    flexShrink: 0,
     background: AMBER,
     color: INK,
     fontWeight: 800,
     fontSize: 26,
     textAlign: "center",
-    padding: "10px 0",
+    padding: "8px 0",
     borderRadius: 8,
-    margin: "2px 0 12px",
+    marginBottom: 10,
   },
-  spacer: { flex: 1 },
   footer: {
+    flexShrink: 0,
     display: "flex",
     alignItems: "center",
     gap: 20,
     borderTop: `3px solid ${INK}`,
-    paddingTop: 16,
+    paddingTop: 12,
   },
-  contactBlock: { flex: 1 },
-  contactHeading: { fontWeight: 800, fontSize: 24, marginBottom: 4 },
+  contactBlock: { flex: 1, minWidth: 0 },
+  contactHeading: { fontWeight: 800, fontSize: 22, marginBottom: 4 },
   contactValue: { fontSize: 28, fontWeight: 800, color: RED, wordBreak: "break-word" },
-  qr: { width: 150, height: 150 },
-  qrCaption: { fontSize: 13, textAlign: "center", color: "#475569", maxWidth: 160, marginTop: 4 },
-  brand: { textAlign: "center", fontSize: 13, color: "#94a3b8", marginTop: 10, letterSpacing: 2 },
+  qr: { width: 140, height: 140, display: "block" },
+  qrCaption: { fontSize: 12, textAlign: "center", color: "#475569", maxWidth: 150, marginTop: 2 },
+  brand: {
+    flexShrink: 0,
+    textAlign: "center",
+    fontSize: 12,
+    color: "#94a3b8",
+    margin: "8px 0",
+    letterSpacing: 2,
+  },
+  // Tear-off strips: cut along the dashed lines, people take one with them.
+  tearRow: {
+    flexShrink: 0,
+    display: "flex",
+    height: 136,
+    margin: "0 -36px",
+    borderTop: "2px dashed #64748b",
+  },
+  tear: {
+    flex: 1,
+    borderLeft: "2px dashed #94a3b8",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
+  // Fixed width = the strip's height once rotated; very long contacts wrap.
+  tearText: {
+    flexShrink: 0,
+    width: 124,
+    transform: "rotate(-90deg)",
+    textAlign: "center",
+    lineHeight: 1.2,
+    overflowWrap: "anywhere",
+  },
+  tearName: { fontSize: 12, fontWeight: 700, color: "#475569" },
+  tearPhone: { fontSize: 14, fontWeight: 800, color: INK },
 };
+
+const TEAR_OFFS = 9;
+// Rotated text runs along the strip's height (136px, minus a margin).
+const TEAR_TEXT_PX = 124;
+
+/** Font size that fits `text` on one rotated strip line (≈0.6em per glyph). */
+export function tearFontSize(text, max) {
+  const fit = TEAR_TEXT_PX / (Math.max(1, text.length) * 0.6);
+  return Math.max(8, Math.min(max, Math.floor(fit)));
+}
 
 /**
  * Presentational-only missing-cat poster. All strings arrive pre-formatted and
@@ -128,7 +181,13 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
     reward,
     phone,
     answersTo,
+    tearOffs,
   } = props;
+  // A strip needs something to call: the extra phone, else the post's contact.
+  const tearContact = (phone || contact || "").trim();
+  const showTears = Boolean(tearOffs && tearContact);
+  const named = catName ? t("poster.tearName", { name: catName }) : "";
+  const tearLabel = named && named.length <= 22 ? named : t("poster.banner");
 
   return (
     <div ref={ref} style={S.page}>
@@ -169,7 +228,8 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
             {address}
           </div>
         )}
-        {coords && (
+        {/* Coordinates only when there's no address to read; the QR has the spot. */}
+        {coords && !address && (
           <div style={S.detailFull}>
             <span style={S.label}>{t("poster.coords")}: </span>
             {coords}
@@ -179,15 +239,19 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
 
       {description && <div style={S.desc}>{description}</div>}
 
-      {mapDataUrl && <img src={mapDataUrl} alt="" style={S.map} />}
+      {mapDataUrl && !showTears ? (
+        <div style={S.mapWrap}>
+          <img src={mapDataUrl} alt="" style={S.map} />
+        </div>
+      ) : (
+        <div style={S.spacer} />
+      )}
 
       {reward && (
         <div style={S.reward}>
           {t("poster.reward")}: {reward}
         </div>
       )}
-
-      <div style={S.spacer} />
 
       <div style={S.footer}>
         <div style={S.contactBlock}>
@@ -204,6 +268,23 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
       </div>
 
       <div style={S.brand}>CatMap · catmap.drytrix.com</div>
+
+      {showTears && (
+        <div style={S.tearRow} data-testid="tear-offs">
+          {Array.from({ length: TEAR_OFFS }, (_, i) => (
+            <div key={i} style={{ ...S.tear, ...(i === 0 ? { borderLeft: "none" } : null) }}>
+              <div style={S.tearText}>
+                <div style={{ ...S.tearName, fontSize: tearFontSize(tearLabel, 12) }}>
+                  {tearLabel}
+                </div>
+                <div style={{ ...S.tearPhone, fontSize: tearFontSize(tearContact, 14) }}>
+                  {tearContact}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 });

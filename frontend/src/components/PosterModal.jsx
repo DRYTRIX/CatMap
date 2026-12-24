@@ -30,6 +30,7 @@ export default function PosterModal({ data, address, onClose }) {
   const [reward, setReward] = useState("");
   const [phone, setPhone] = useState("");
   const [answersTo, setAnswersTo] = useState("");
+  const [tearOffs, setTearOffs] = useState(true);
   const [assets, setAssets] = useState({ photoDataUrl: null, qrDataUrl: null });
   const [mapDataUrl, setMapDataUrl] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -74,7 +75,9 @@ export default function PosterModal({ data, address, onClose }) {
     t,
     catName: data.cat_name,
     description: data.description,
-    colorLabel: capitalize(data.color),
+    colorLabel: data.color
+      ? t(`addSighting.colors.${data.color}`, { defaultValue: capitalize(data.color) })
+      : "",
     lastSeenLabel,
     address,
     coords,
@@ -85,6 +88,7 @@ export default function PosterModal({ data, address, onClose }) {
     reward: reward.trim(),
     phone: phone.trim(),
     answersTo: answersTo.trim(),
+    tearOffs,
   };
 
   async function onDownload() {
@@ -165,6 +169,13 @@ export default function PosterModal({ data, address, onClose }) {
           maxLength={40}
         />
       </div>
+      <label className="checkbox-row">
+        <input type="checkbox" checked={tearOffs} onChange={(e) => setTearOffs(e.target.checked)} />
+        {t("poster.tearOffs")}
+      </label>
+      {tearOffs && !phone.trim() && !data.contact && (
+        <p className="hint">{t("poster.tearOffsNeedPhone")}</p>
+      )}
 
       <div className="poster-preview">
         <div className="poster-preview-scale">

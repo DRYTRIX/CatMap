@@ -539,7 +539,10 @@
     "share": "Teilen",
     "downloaded": "Poster heruntergeladen",
     "error": "Poster konnte nicht erstellt werden. Bitte erneut versuchen.",
-    "shareTitle": "Vermisste Katze: {{name}}"
+    "shareTitle": "Vermisste Katze: {{name}}",
+    "tearOffs": "Abreißstreifen mit deiner Telefonnummer",
+    "tearOffsNeedPhone": "Gib oben eine Telefonnummer ein, um Abreißstreifen zu drucken.",
+    "tearName": "Vermisst: {{name}}"
   },
   "addPhotos": {
     "title": "Fotos hinzufügen",
