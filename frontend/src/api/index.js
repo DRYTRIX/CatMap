@@ -442,10 +442,14 @@ export async function markGone(id) {
   return handle(res);
 }
 
-export async function markFound(id, { outcome = "returned_home", story = "" } = {}) {
+export async function markFound(
+  id,
+  { outcome = "returned_home", story = "", storyPublic = false } = {},
+) {
   const form = new FormData();
   form.append("outcome", outcome);
   if (story.trim()) form.append("story", story.trim());
+  form.append("story_public", storyPublic ? "true" : "false");
   const res = await fetch(`${API_BASE}/api/sightings/${id}/found`, {
     method: "POST",
     headers: authHeaders(),

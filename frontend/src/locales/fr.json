@@ -125,7 +125,11 @@
       "missing": "Disparus",
       "reunited": "Retrouvés"
     },
-    "loadMore": "Charger plus"
+    "loadMore": "Charger plus",
+    "reunitedCount_one": "{{count}} chat retrouvé grâce à CatMap",
+    "reunitedCount_other": "{{count}} chats retrouvés grâce à CatMap",
+    "missingFor_one": "après {{count}} jour",
+    "missingFor_other": "après {{count}} jours"
   },
   "reportIssue": {
     "title": "Signaler un problème",
@@ -315,7 +319,8 @@
       "returned_home": "Rentré à la maison",
       "found_by_others": "Retrouvé par quelqu'un d'autre",
       "deceased": "Malheureusement décédé"
-    }
+    },
+    "storyPublic": "Mettre notre histoire en avant sur la page « Retrouvés » de CatMap"
   },
   "catProfile": {
     "title": "Profil du chat",
@@ -691,7 +696,8 @@
     "exportHint": "Télécharger les signalements publics (sans données personnelles).",
     "exportArea": "Zone",
     "areaView": "Vue actuelle de la carte",
-    "areaWorld": "Monde entier (5000 derniers)"
+    "areaWorld": "Monde entier (5000 derniers)",
+    "readStories": "Lire leurs histoires"
   },
   "merge": {
     "button": "Même chat qu'un autre profil ?",

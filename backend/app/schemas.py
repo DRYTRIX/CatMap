@@ -79,6 +79,7 @@ class SightingDetail(BaseModel):
     hearts_count: int = 0
     found_outcome: str | None = None
     found_story: str | None = None
+    story_public: bool = False
     resolved_at: datetime | None = None
 
 
