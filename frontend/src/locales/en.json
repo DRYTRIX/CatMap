@@ -547,7 +547,7 @@
   },
   "filters": {
     "title": "Filter cats",
-    "postedBetween": "Posted between",
+    "seenBetween": "Seen between",
     "fromDate": "From date",
     "toDate": "To date",
     "type": "Type",

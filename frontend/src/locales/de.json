@@ -542,7 +542,7 @@
   },
   "filters": {
     "title": "Katzen filtern",
-    "postedBetween": "Veröffentlicht zwischen",
+    "seenBetween": "Gesehen zwischen",
     "fromDate": "Von Datum",
     "toDate": "Bis Datum",
     "type": "Typ",

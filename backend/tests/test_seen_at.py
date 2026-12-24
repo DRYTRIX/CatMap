@@ -85,3 +85,19 @@ def test_export_includes_seen_at(client):
     )
     assert res.status_code == 200, res.text
     assert "seen_at" in res.text.splitlines()[0]
+
+
+def test_date_filters_go_by_seen_time(client):
+    old = create_sighting(
+        client, "seen-device-06", lat=7.0, seen_at=_iso(datetime.now(UTC) - timedelta(days=10))
+    ).json()["id"]
+    fresh = create_sighting(client, "seen-device-06", lat=7.001).json()["id"]
+    bbox = {"min_lat": 6, "max_lat": 8, "min_lng": -4, "max_lng": -2}
+
+    since = _iso(datetime.now(UTC) - timedelta(days=5))
+    ids = [d["id"] for d in client.get("/api/sightings", params={**bbox, "since": since}).json()]
+    assert fresh in ids and old not in ids
+
+    until = _iso(datetime.now(UTC) - timedelta(days=5))
+    ids = [d["id"] for d in client.get("/api/sightings", params={**bbox, "until": until}).json()]
+    assert ids == [old]
