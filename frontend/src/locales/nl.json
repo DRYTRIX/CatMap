@@ -862,5 +862,54 @@
         "desc": "Help 5 vermiste katten thuis te komen"
       }
     }
+  },
+  "checklist": {
+    "title": "Wat nu doen",
+    "progress": "{{done}} van {{total}} gedaan",
+    "when": {
+      "now": "Meteen",
+      "today": "Vandaag",
+      "later": "Blijf zoeken"
+    },
+    "steps": {
+      "home": {
+        "title": "Doorzoek eerst je huis",
+        "desc": "Kasten, achter toestellen, de zolder, onder bedden. Bange katten verstoppen zich in stilte."
+      },
+      "neighbours": {
+        "title": "Vraag het de buren",
+        "desc": "Vraag hen tuinhuizen, garages en kelders na te kijken: katten raken vaak opgesloten."
+      },
+      "chip": {
+        "title": "Controleer de chipregistratie",
+        "desc": "Kijk of je telefoonnummer klopt en meld de kat als vermist in de chipdatabank."
+      },
+      "vets": {
+        "title": "Bel dierenartsen en asielen",
+        "desc": "Geef een beschrijving en de affiche, en vraag hen elke kat die op de jouwe lijkt te scannen."
+      },
+      "poster": {
+        "title": "Hang affiches op",
+        "desc": "Binnen een paar honderd meter: winkels, bushaltes, lantaarnpalen op ooghoogte.",
+        "action": "Maak een affiche"
+      },
+      "share": {
+        "title": "Deel je melding",
+        "desc": "In lokale groepen en chats: mensen in de buurt krijgen de link met foto en kaart.",
+        "action": "Delen"
+      },
+      "dusk": {
+        "title": "Zoek in de schemering en 's nachts",
+        "desc": "Dan is het stil. Neem een zaklamp mee voor oplichtende ogen, roep zacht en rammel met snoepjes."
+      },
+      "scent": {
+        "title": "Leg vertrouwde geuren buiten",
+        "desc": "Een gedragen T-shirt of hun dekentje bij de deur kan helpen de weg naar huis te vinden."
+      },
+      "keep": {
+        "title": "Blijf meldingen bekijken",
+        "desc": "Bekijk elke dag de katten die in de buurt gezien zijn en werk je melding bij. Veel katten komen na weken terug."
+      }
+    }
   }
 }

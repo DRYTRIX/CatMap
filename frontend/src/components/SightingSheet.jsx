@@ -23,6 +23,7 @@ import SightingPhotos from "./SightingPhotos";
 import MissingCard from "./MissingCard";
 import MissingNearby from "./MissingNearby";
 import MissingMatches from "./MissingMatches";
+import OwnerChecklist from "./OwnerChecklist";
 import ReportSheet from "./ReportSheet";
 import SimilarSheet from "./SimilarSheet";
 // Lazy-loaded: pulls jspdf / html-to-image / qrcode / map compositor out of the
@@ -448,6 +449,13 @@ export default function SightingSheet({
               is already the next one while `data` is still this one. */}
           {(isMissing || isFoundCat) && (
             <MissingCard data={data} sightingId={data.id} mine={mine} isFound={isFound} />
+          )}
+          {isMissing && mine && data.status === "active" && (
+            <OwnerChecklist
+              postId={data.id}
+              onPoster={() => setPosterOpen(true)}
+              onShare={onShare}
+            />
           )}
           {isMissing && !isFound && (
             <MissingNearby

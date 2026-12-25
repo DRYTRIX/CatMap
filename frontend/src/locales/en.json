@@ -862,5 +862,54 @@
         "desc": "Help 5 missing cats get home"
       }
     }
+  },
+  "checklist": {
+    "title": "What to do now",
+    "progress": "{{done}} of {{total}} done",
+    "when": {
+      "now": "Right away",
+      "today": "Today",
+      "later": "Keep going"
+    },
+    "steps": {
+      "home": {
+        "title": "Search your home first",
+        "desc": "Cupboards, behind appliances, the attic, under beds. Scared cats hide in silence."
+      },
+      "neighbours": {
+        "title": "Ask the neighbours",
+        "desc": "Ask them to check sheds, garages and cellars: cats often get shut in."
+      },
+      "chip": {
+        "title": "Check the microchip registration",
+        "desc": "Make sure your phone number is current and report the cat missing in the chip database."
+      },
+      "vets": {
+        "title": "Call vets and shelters",
+        "desc": "Give them a description and the poster; ask them to scan any cat brought in that looks like yours."
+      },
+      "poster": {
+        "title": "Put up posters",
+        "desc": "Within a few hundred metres: shops, bus stops, lamp posts at eye level.",
+        "action": "Make a poster"
+      },
+      "share": {
+        "title": "Share your post",
+        "desc": "In local groups and chats: people nearby get the link with photo and map.",
+        "action": "Share"
+      },
+      "dusk": {
+        "title": "Search at dusk and night",
+        "desc": "It's quiet then. Bring a torch to catch eye shine, call softly and shake treats."
+      },
+      "scent": {
+        "title": "Leave familiar smells outside",
+        "desc": "A worn T-shirt or their blanket by the door can help them find their way home."
+      },
+      "keep": {
+        "title": "Keep checking sightings",
+        "desc": "Look at cats spotted nearby every day and update your post. Many cats come home after weeks."
+      }
+    }
   }
 }
