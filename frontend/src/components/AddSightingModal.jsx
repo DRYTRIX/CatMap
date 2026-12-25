@@ -100,13 +100,14 @@ export default function AddSightingModal({
   onCreated,
   initialLocation = null,
   initialView = null,
+  initialKind = "sighting",
 }) {
   const { t } = useTranslation();
   const toast = useToast();
   const submittedRef = useRef(false);
   const nextPhotoId = useRef(0);
   const [step, setStep] = useState(0);
-  const [kind, setKind] = useState("sighting");
+  const [kind, setKind] = useState(initialKind === "missing" ? "missing" : "sighting");
 
   // Each photo: { id, file, previewUrl, sizeBefore, sizeAfter, catDetected, possibleAnimal, catCheckError }
   const [photos, setPhotos] = useState([]);

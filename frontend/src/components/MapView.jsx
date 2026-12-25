@@ -15,7 +15,7 @@ const MarkerClusterGroup =
 import { DOTS_PAGE_SIZE, fetchClusters, fetchDots } from "../api";
 import { useDebouncedCallback } from "../hooks/useDebouncedCallback";
 import { getPosition } from "../lib/geolocate";
-import { busiestBounds, loadSavedView, saveView, WORLD_VIEW } from "../lib/mapView";
+import { busiestBounds, loadSavedView, saveView, viewFromUrl, WORLD_VIEW } from "../lib/mapView";
 import { catIcon, clusterIcon, serverClusterIcon } from "../lib/markers";
 import { OSM_TILE_PROPS } from "../lib/osmTiles";
 import SightingList from "./SightingList";
@@ -88,7 +88,9 @@ export default function MapView({
   const mapRef = useRef(null);
   // Returning visitors reopen where they left off; first-timers get located,
   // or failing that, shown where most cats are (see busiestBounds).
-  const [savedView] = useState(() => (locateOnStart ? loadSavedView() : null));
+  const [savedView] = useState(
+    () => viewFromUrl() || (locateOnStart ? loadSavedView() : null),
+  );
   const autoFitRef = useRef(locateOnStart && !savedView);
   const toast = useToast();
   const { t } = useTranslation();

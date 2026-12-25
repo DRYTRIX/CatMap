@@ -39,3 +39,17 @@ jobs:
           curl --fail-with-body -sS -X POST --max-time 600 \
             -H "X-Admin-Token: $ADMIN_TOKEN" \
             "${API_URL%/}/api/admin/jobs/index-photos?limit=200"
+
+      - name: Look up the town of posts for the area pages
+        # New posts are placed when created; this catches up older and moved
+        # ones (one OSM Nominatim request per second, per its usage policy).
+        env:
+          API_URL: ${{ secrets.CATMAP_API_URL }}
+          ADMIN_TOKEN: ${{ secrets.CATMAP_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$API_URL" ] || [ -z "$ADMIN_TOKEN" ]; then
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST --max-time 600 \
+            -H "X-Admin-Token: $ADMIN_TOKEN" \
+            "${API_URL%/}/api/admin/jobs/place-posts?limit=200"
