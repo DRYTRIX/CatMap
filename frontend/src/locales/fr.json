@@ -905,5 +905,54 @@
         "desc": "Aidez 5 chats perdus à rentrer"
       }
     }
+  },
+  "checklist": {
+    "title": "Que faire maintenant",
+    "progress": "{{done}} sur {{total}} fait",
+    "when": {
+      "now": "Tout de suite",
+      "today": "Aujourd'hui",
+      "later": "Continuez"
+    },
+    "steps": {
+      "home": {
+        "title": "Fouillez d'abord la maison",
+        "desc": "Placards, derrière les appareils, le grenier, sous les lits. Un chat apeuré se cache en silence."
+      },
+      "neighbours": {
+        "title": "Demandez aux voisins",
+        "desc": "Demandez-leur de vérifier abris de jardin, garages et caves : les chats s'y retrouvent souvent enfermés."
+      },
+      "chip": {
+        "title": "Vérifiez l'enregistrement de la puce",
+        "desc": "Assurez-vous que votre numéro est à jour et signalez la disparition dans la base de données de la puce."
+      },
+      "vets": {
+        "title": "Appelez vétérinaires et refuges",
+        "desc": "Donnez une description et l'affiche ; demandez-leur de scanner tout chat qui ressemble au vôtre."
+      },
+      "poster": {
+        "title": "Posez des affiches",
+        "desc": "Dans un rayon de quelques centaines de mètres : commerces, arrêts de bus, poteaux à hauteur des yeux.",
+        "action": "Créer une affiche"
+      },
+      "share": {
+        "title": "Partagez votre annonce",
+        "desc": "Dans les groupes et discussions locales : les gens du coin reçoivent le lien avec photo et carte.",
+        "action": "Partager"
+      },
+      "dusk": {
+        "title": "Cherchez au crépuscule et la nuit",
+        "desc": "C'est calme. Prenez une lampe pour repérer le reflet des yeux, appelez doucement et secouez des friandises."
+      },
+      "scent": {
+        "title": "Laissez des odeurs familières dehors",
+        "desc": "Un t-shirt porté ou sa couverture près de la porte peut l'aider à retrouver la maison."
+      },
+      "keep": {
+        "title": "Continuez à suivre les signalements",
+        "desc": "Regardez chaque jour les chats vus aux alentours et mettez votre annonce à jour. Beaucoup de chats rentrent après des semaines."
+      }
+    }
   }
 }

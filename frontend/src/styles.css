@@ -2963,3 +2963,93 @@ input[type="range"] {
 .search-recent {
   margin-top: 12px;
 }
+
+/* ---------- Owner's "what to do now" checklist ---------- */
+.owner-checklist {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md, 12px);
+  background: var(--surface-2);
+  border: 1px solid var(--amber-600, #d97706);
+}
+.owner-checklist summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.owner-checklist-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.owner-checklist-count {
+  font-size: 13px;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+.owner-checklist-bar {
+  height: 6px;
+  margin: 6px 0 4px;
+  border-radius: 999px;
+  background: var(--line, #e2e8f0);
+  overflow: hidden;
+}
+.owner-checklist-bar span {
+  display: block;
+  height: 100%;
+  background: var(--amber-600, #d97706);
+  transition: width 0.2s ease;
+}
+.owner-checklist-group h3 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+.owner-checklist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.owner-checklist li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.owner-checklist li input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--amber-600, #d97706);
+}
+.owner-checklist li span {
+  display: grid;
+  gap: 1px;
+}
+.owner-checklist li small {
+  color: var(--ink-500);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.owner-checklist li.is-done strong {
+  text-decoration: line-through;
+  color: var(--ink-500);
+}
+.owner-checklist li.is-done small {
+  display: none;
+}
+.owner-checklist li > .btn {
+  margin: 4px 0 0 30px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-checklist-bar span {
+    transition: none;
+  }
+}

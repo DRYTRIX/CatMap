@@ -905,5 +905,54 @@
         "desc": "Hilf 5 vermissten Katzen nach Hause"
       }
     }
+  },
+  "checklist": {
+    "title": "Was jetzt zu tun ist",
+    "progress": "{{done}} von {{total}} erledigt",
+    "when": {
+      "now": "Sofort",
+      "today": "Heute",
+      "later": "Dranbleiben"
+    },
+    "steps": {
+      "home": {
+        "title": "Zuerst das Haus durchsuchen",
+        "desc": "Schränke, hinter Geräten, Dachboden, unter Betten. Verängstigte Katzen verstecken sich lautlos."
+      },
+      "neighbours": {
+        "title": "Die Nachbarn fragen",
+        "desc": "Bitte sie, Schuppen, Garagen und Keller zu prüfen: Katzen werden oft eingesperrt."
+      },
+      "chip": {
+        "title": "Chip-Registrierung prüfen",
+        "desc": "Stimmt deine Telefonnummer? Melde die Katze in der Chip-Datenbank als vermisst."
+      },
+      "vets": {
+        "title": "Tierärzte und Tierheime anrufen",
+        "desc": "Gib eine Beschreibung und das Plakat weiter und bitte darum, jede ähnliche Katze zu scannen."
+      },
+      "poster": {
+        "title": "Plakate aufhängen",
+        "desc": "Im Umkreis von einigen hundert Metern: Geschäfte, Bushaltestellen, Laternen auf Augenhöhe.",
+        "action": "Plakat erstellen"
+      },
+      "share": {
+        "title": "Deine Meldung teilen",
+        "desc": "In lokalen Gruppen und Chats: Leute in der Nähe bekommen den Link mit Foto und Karte.",
+        "action": "Teilen"
+      },
+      "dusk": {
+        "title": "In der Dämmerung und nachts suchen",
+        "desc": "Dann ist es ruhig. Nimm eine Taschenlampe für leuchtende Augen mit, ruf leise und raschle mit Leckerlis."
+      },
+      "scent": {
+        "title": "Vertraute Gerüche nach draußen legen",
+        "desc": "Ein getragenes T-Shirt oder ihre Decke an der Tür kann helfen, den Heimweg zu finden."
+      },
+      "keep": {
+        "title": "Sichtungen weiter prüfen",
+        "desc": "Schau jeden Tag nach Katzen, die in der Nähe gesehen wurden, und aktualisiere deine Meldung. Viele Katzen kommen nach Wochen zurück."
+      }
+    }
   }
 }
