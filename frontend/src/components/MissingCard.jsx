@@ -17,6 +17,9 @@ export function contactHref(contact) {
 
 /** Missing-cat details: contact, and a private-tip form for non-owners. */
 export default function MissingCard({ data, sightingId, mine, isFound }) {
+  // "I found a cat" posts: the same card, written for the owner looking for it.
+  const finder = data.kind === "found";
+  const w = (key) => t(finder ? `${key}Finder` : key);
   const { t } = useTranslation();
   const toast = useToast();
   const [tip, setTip] = useState("");
@@ -41,16 +44,22 @@ export default function MissingCard({ data, sightingId, mine, isFound }) {
   }
 
   return (
-    <div className={`missing-card ${isFound ? "is-found" : ""}`}>
+    <div className={`missing-card ${isFound || finder ? "is-found" : ""}`}>
       <div className="missing-card-head">
         <span
-          className={`kind-badge ${isFound ? "kind-badge--found" : "kind-badge--missing"}`}
+          className={`kind-badge ${
+            isFound ? "kind-badge--found" : finder ? "kind-badge--foundcat" : "kind-badge--missing"
+          }`}
         >
-          {isFound ? t("sighting.foundBadge") : t("sighting.missingBadge")}
+          {isFound
+            ? t("sighting.foundBadge")
+            : finder
+              ? t("sighting.foundCatBadge")
+              : t("sighting.missingBadge")}
         </span>
         {data.cat_name && <span className="missing-card-name">{data.cat_name}</span>}
       </div>
-      {!isFound && <p className="missing-card-sub">{t("sighting.missingHelp")}</p>}
+      {!isFound && <p className="missing-card-sub">{w("sighting.missingHelp")}</p>}
       {data.contact &&
         (contactHref(data.contact) ? (
           <a
@@ -65,7 +74,7 @@ export default function MissingCard({ data, sightingId, mine, isFound }) {
           </p>
         ))}
       {!mine && !isFound && !data.contact && (
-        <p className="hint">{t("sighting.contactPrivateHint")}</p>
+        <p className="hint">{w("sighting.contactPrivateHint")}</p>
       )}
       {!mine && !isFound && (
         <button
@@ -73,7 +82,7 @@ export default function MissingCard({ data, sightingId, mine, isFound }) {
           className="btn btn-ghost btn-block"
           onClick={() => setTipOpen((v) => !v)}
         >
-          {t("sighting.privateTip")}
+          {w("sighting.privateTip")}
         </button>
       )}
       {tipOpen && (
@@ -81,7 +90,7 @@ export default function MissingCard({ data, sightingId, mine, isFound }) {
           <textarea
             value={tip}
             onChange={(e) => setTip(e.target.value)}
-            placeholder={t("sighting.privateTipPlaceholder")}
+            placeholder={w("sighting.privateTipPlaceholder")}
             maxLength={500}
             rows={3}
           />

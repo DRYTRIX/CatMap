@@ -56,13 +56,17 @@ MAX_PHOTOS_PER_SIGHTING = 6
 ALLOWED_REPORT_REASONS = {"not_a_cat", "spam", "wrong_location", "duplicate", "other"}
 
 # Post types: spotted cat vs lost-cat seeking help.
-ALLOWED_KINDS = {"sighting", "missing"}
+ALLOWED_KINDS = {"sighting", "missing", "found"}
+# Posts with an owner/finder to contact: "my cat is missing", "I found a cat".
+CONTACT_KINDS = ("missing", "found")
 
 # Statuses that are still fetchable by id / photo (map only shows "active").
 VIEWABLE_STATUSES = {"active", "found"}
 
 # How a missing-cat post ended (POST /{id}/found).
 FOUND_OUTCOMES = {"returned_home", "found_by_others", "deceased"}
+# How an "I found a cat" post ends.
+FINDER_OUTCOMES = {"owner_found", "shelter", "rehomed"}
 
 # Creator can still open their own posts that are off the public map.
 OWNER_VIEWABLE_STATUSES = {"active", "found", "pending", "gone", "hidden"}
@@ -610,9 +614,9 @@ async def create_sighting(
         is_ear_tipped=is_ear_tipped,
         is_stray=is_stray,
         kind=post_kind,
-        cat_name=_normalize_cat_name(cat_name) if post_kind == "missing" else None,
-        contact=_normalize_contact(contact) if post_kind == "missing" else None,
-        contact_public=bool(contact_public) if post_kind == "missing" else False,
+        cat_name=_normalize_cat_name(cat_name) if post_kind in CONTACT_KINDS else None,
+        contact=_normalize_contact(contact) if post_kind in CONTACT_KINDS else None,
+        contact_public=bool(contact_public) if post_kind in CONTACT_KINDS else False,
         status="pending" if pending else "active",
         seen_at=seen,
     )
@@ -970,7 +974,7 @@ def nearby_since_missing(
             Sighting.hearts_count,
         )
         .where(
-            Sighting.kind == "sighting",
+            Sighting.kind.in_(("sighting", "found")),
             Sighting.status == "active",
             func.coalesce(Sighting.seen_at, Sighting.created_at)
             >= _effective_seen(missing),
@@ -995,7 +999,8 @@ def nearby_since_missing(
         score = scores.get(r.id)
         return score is not None and score >= MATCH_STRONG
 
-    keep = {r.id for r in near} | {r.id for r in far if _alike(r)}
+    # A found cat (safe with someone) is worth a look anywhere in range.
+    keep = {r.id for r in near} | {r.id for r in far if _alike(r) or r.kind == "found"}
     out: list[NearbyDot] = []
     for r in rows:  # still newest first
         if r.id not in keep:
@@ -1047,7 +1052,7 @@ def missing_matches(
     )
 
     spotted = db.get(Sighting, sighting_id)
-    if spotted is None or spotted.kind != "sighting" or spotted.status != "active":
+    if spotted is None or spotted.kind not in ("sighting", "found") or spotted.status != "active":
         raise HTTPException(status_code=404, detail="Sighting not found.")
 
     seen = _aware(_effective_seen(spotted))
@@ -1488,7 +1493,7 @@ def update_sighting(
         sighting.seen_at = new_seen
         if sighting.confirmations_count == 0:
             sighting.last_seen_at = new_seen or sighting.created_at
-    if sighting.kind == "missing":
+    if sighting.kind in CONTACT_KINDS:
         if cat_name is not None:
             sighting.cat_name = _normalize_cat_name(cat_name)
         if contact is not None:
@@ -1567,17 +1572,20 @@ def mark_found(
     ident: Identity = Depends(writable_identity),
     db: Session = Depends(get_db),
 ) -> dict:
-    """Mark your own missing-cat post as resolved (off the map, still in /mine)."""
-    if outcome not in FOUND_OUTCOMES:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Invalid outcome (expected one of: {', '.join(sorted(FOUND_OUTCOMES))}).",
-        )
+    """Resolve your own missing-cat or found-cat post (off the map, still in /mine)."""
     sighting = _get_own_sighting(db, sighting_id, ident)
-    if sighting.kind != "missing":
+    if sighting.kind not in CONTACT_KINDS:
         raise HTTPException(
             status_code=400,
             detail="Only missing-cat posts can be marked as found.",
+        )
+    if sighting.kind == "found" and outcome == "returned_home":
+        outcome = "owner_found"  # older clients send the missing-cat default
+    allowed = FINDER_OUTCOMES if sighting.kind == "found" else FOUND_OUTCOMES
+    if outcome not in allowed:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid outcome (expected one of: {', '.join(sorted(allowed))}).",
         )
     if sighting.status not in ("active", "pending"):
         raise HTTPException(status_code=404, detail="Sighting not found.")
@@ -1613,7 +1621,7 @@ def private_message(
 ) -> PrivateMessageResult:
     """Send a private tip to the missing-cat owner (not shown publicly on the map)."""
     sighting = _get_viewable_sighting(db, sighting_id, ident.tokens)
-    if sighting.kind != "missing":
+    if sighting.kind not in CONTACT_KINDS:
         raise HTTPException(
             status_code=400, detail="Private tips are only for missing-cat posts."
         )

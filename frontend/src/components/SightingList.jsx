@@ -3,6 +3,7 @@ import { seenTime } from "../lib/seenAt";
 import { assetUrl } from "../api";
 import { timeAgo } from "../lib/time";
 import { sightingTitle } from "../lib/sightingTitle";
+import KindBadge from "./KindBadge";
 
 /**
  * Scrollable feed of sightings in the current map view, as an alternative to
@@ -39,11 +40,7 @@ export default function SightingList({
           />
           <div className="sighting-list-body">
             <p className="sighting-list-desc">
-              {d.kind === "missing" && (
-                <span className="kind-badge kind-badge--missing kind-badge--sm">
-                  {t("sighting.missingBadge")}
-                </span>
-              )}
+              <KindBadge kind={d.kind} />
               {sightingTitle(d, t)}
             </p>
             <p className="sighting-list-meta">

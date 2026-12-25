@@ -29,6 +29,8 @@ def _share_description(sighting: Sighting) -> str:
     text = (sighting.description or "").strip()
     if sighting.status == "found":
         base = "This missing cat was reunited"
+    elif sighting.kind == "found":
+        base = "Found cat — do you know its owner?"
     elif sighting.kind == "missing":
         base = "Missing cat — can you help?"
     else:
@@ -45,6 +47,8 @@ def _share_title(sighting: Sighting) -> str:
         return "Missing cat found on CatMap"
     if sighting.kind == "missing":
         return "Missing cat on CatMap — can you help?"
+    if sighting.kind == "found":
+        return "Found cat on CatMap — is it yours?"
     return "Cat sighting on CatMap"
 
 

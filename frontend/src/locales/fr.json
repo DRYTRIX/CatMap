@@ -123,7 +123,8 @@
       "all": "Tous",
       "sightings": "Observations",
       "missing": "Disparus",
-      "reunited": "Retrouvés"
+      "reunited": "Retrouvés",
+      "found": "Trouvés"
     },
     "loadMore": "Charger plus",
     "reunitedCount_one": "{{count}} chat retrouvé grâce à CatMap",
@@ -224,7 +225,19 @@
       "tortoiseshell": "Écaille de tortue",
       "siamese": "Siamois"
     },
-    "contactPublic": "Afficher mon contact publiquement sur la carte"
+    "contactPublic": "Afficher mon contact publiquement sur la carte",
+    "kindFound": "J'ai trouvé un chat",
+    "titleFound": "🏠 J'ai trouvé un chat",
+    "locationFound": "Où l'avez-vous trouvé ?",
+    "locationFoundHint": "Là où était le chat quand vous l'avez trouvé : les propriétaires cherchent près de l'endroit où il a disparu.",
+    "whenFound": "Quand l'avez-vous trouvé ?",
+    "whenFoundHint": "Laissez vide si c'était à l'instant.",
+    "descriptionPlaceholderFound": "Collier, marques, sociable ou craintif… Gardez un détail pour vous : demandez au propriétaire de le décrire.",
+    "catNameFound": "Nom sur le collier ou la médaille (facultatif)",
+    "catNamePlaceholderFound": "ex. Tigrou",
+    "contactFound": "Comment le propriétaire peut-il vous joindre ?",
+    "postFound": "Publier le chat trouvé",
+    "foundSuccess": "Publié ! Les propriétaires de chats perdus aux alentours ont été prévenus."
   },
   "sighting": {
     "title": "Observation de chat",
@@ -318,9 +331,24 @@
     "outcome": {
       "returned_home": "Rentré à la maison",
       "found_by_others": "Retrouvé par quelqu'un d'autre",
-      "deceased": "Malheureusement décédé"
+      "deceased": "Malheureusement décédé",
+      "owner_found": "Rendu à son propriétaire",
+      "shelter": "Confié à un refuge ou un vétérinaire",
+      "rehomed": "A trouvé un nouveau foyer"
     },
-    "storyPublic": "Mettre notre histoire en avant sur la page « Retrouvés » de CatMap"
+    "storyPublic": "Mettre notre histoire en avant sur la page « Retrouvés » de CatMap",
+    "titleFound": "Chat trouvé",
+    "foundCatBadge": "Chat trouvé",
+    "foundNear": "Trouvé près de {{place}}",
+    "foundAgo": "Trouvé {{time}}",
+    "closeFound": "Clôturer",
+    "closeFoundTitle": "Clôturer cette annonce ?",
+    "closeFoundMessage": "Elle quitte la carte mais reste dans Mes chats.",
+    "closeFoundConfirm": "Clôturer",
+    "missingHelpFinder": "C'est votre chat, ou vous savez à qui il est ? Contactez la personne qui l'a trouvé.",
+    "contactPrivateHintFinder": "La personne a gardé ses coordonnées privées. Envoyez-lui un message ci-dessous.",
+    "privateTipFinder": "C'est mon chat ! Envoyer un message",
+    "privateTipPlaceholderFinder": "Décrivez votre chat pour prouver qu'il est à vous : marques, collier, puce…"
   },
   "catProfile": {
     "title": "Profil du chat",
@@ -437,12 +465,22 @@
         "titleLookalike": "Un chat qui ressemble à votre chat disparu a été vu",
         "titleLookalikeNamed": "Un chat qui ressemble à {{name}} a été vu",
         "bodyLookalike": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce votre chat ?",
-        "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?"
+        "bodyLookalikeNamed": "À {{distance, number(maximumFractionDigits: 1)}} km de votre signalement. Regardez la photo — serait-ce {{name}} ?",
+        "titleFound": "Un chat a été trouvé près de votre chat perdu",
+        "titleFoundNamed": "Un chat a été trouvé près de l'endroit où {{name}} a disparu",
+        "titleFoundLookalike": "Un chat qui ressemble à votre chat perdu a été trouvé",
+        "titleFoundLookalikeNamed": "Un chat qui ressemble à {{name}} a été trouvé",
+        "bodyFound": "À {{distance}} km de votre signalement. Quelqu'un l'a en sécurité — serait-ce votre chat ?",
+        "bodyFoundNamed": "À {{distance}} km de votre signalement. Quelqu'un l'a en sécurité — serait-ce {{name}} ?"
       },
       "cat_sighting": {
         "title": "Nouveau signalement d'un chat que vous suivez",
         "titleNamed": "Nouveau signalement de {{name}}",
         "body": "Ouvrez CatMap pour voir où il a été vu."
+      },
+      "found_nearby": {
+        "title": "Chat trouvé près de chez vous",
+        "body": "Quelqu'un a trouvé un chat près de chez vous et cherche son propriétaire."
       }
     }
   },
@@ -547,7 +585,10 @@
     "shareTitle": "Chat perdu : {{name}}",
     "tearOffs": "Languettes détachables avec votre numéro",
     "tearOffsNeedPhone": "Ajoutez un numéro de téléphone ci-dessus pour imprimer des languettes.",
-    "tearName": "Disparu : {{name}}"
+    "tearName": "Disparu : {{name}}",
+    "bannerFound": "CHAT TROUVÉ",
+    "tearNameFound": "Trouvé : {{name}}",
+    "foundOn": "Trouvé le"
   },
   "addPhotos": {
     "title": "Ajouter des photos",
@@ -573,7 +614,8 @@
     "confidence": "Confiance min. de détection : {{pct}} %",
     "confidenceHint": "Des valeurs plus élevées masquent les observations dont le détecteur était moins sûr.",
     "reset": "Réinitialiser",
-    "apply": "Appliquer"
+    "apply": "Appliquer",
+    "typeFound": "Chats trouvés"
   },
   "locationPicker": {
     "hint": "Touchez la carte ou faites glisser le repère pour définir le lieu.",

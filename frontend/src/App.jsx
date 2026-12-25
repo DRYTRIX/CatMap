@@ -225,9 +225,9 @@ function AppShell() {
     if (catId) setSelectedCatId(catId);
     if (SCREENS.has(screenParam)) setScreen(screenParam);
 
-    // "?add=missing" / "?add=sighting" (area pages): open the report wizard.
+    // "?add=missing" / "?add=found" / "?add=sighting" (area pages): open the report wizard.
     const addParam = params.get("add");
-    if (addParam === "missing" || addParam === "sighting") {
+    if (["missing", "found", "sighting"].includes(addParam)) {
       track("deep_link_add", { kind: addParam });
       setAddKind(addParam);
       setAdding(true);

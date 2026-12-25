@@ -26,6 +26,7 @@ export default function FilterPanel({ value, onApply, onClose }) {
     { value: "", label: t("filters.typeAll") },
     { value: "sighting", label: t("filters.typeSightings") },
     { value: "missing", label: t("filters.typeMissing") },
+    { value: "found", label: t("filters.typeFound") },
   ];
 
   function set(key, val) {

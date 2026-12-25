@@ -89,6 +89,7 @@ export default function PosterModal({ data, address, onClose }) {
     phone: phone.trim(),
     answersTo: answersTo.trim(),
     tearOffs,
+    found: data.kind === "found",
   };
 
   async function onDownload() {

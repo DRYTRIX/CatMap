@@ -123,7 +123,8 @@
       "all": "Alle",
       "sightings": "Sichtungen",
       "missing": "Vermisst",
-      "reunited": "Wieder vereint"
+      "reunited": "Wieder vereint",
+      "found": "Gefunden"
     },
     "loadMore": "Mehr laden",
     "reunitedCount_one": "{{count}} Katze über CatMap wiedervereint",
@@ -224,7 +225,19 @@
       "tortoiseshell": "Schildpatt",
       "siamese": "Siam"
     },
-    "contactPublic": "Meinen Kontakt öffentlich auf der Karte zeigen"
+    "contactPublic": "Meinen Kontakt öffentlich auf der Karte zeigen",
+    "kindFound": "Ich habe eine Katze gefunden",
+    "titleFound": "🏠 Ich habe eine Katze gefunden",
+    "locationFound": "Wo hast du sie gefunden?",
+    "locationFoundHint": "Wo die Katze war, als du sie gefunden hast: Besitzer suchen dort, wo ihre Katze verschwand.",
+    "whenFound": "Wann hast du sie gefunden?",
+    "whenFoundHint": "Leer lassen, wenn es gerade eben war.",
+    "descriptionPlaceholderFound": "Halsband, Zeichnung, zutraulich oder scheu… Behalte ein Detail für dich: Lass es den Besitzer beschreiben.",
+    "catNameFound": "Name auf Halsband oder Marke (optional)",
+    "catNamePlaceholderFound": "z. B. Tigger",
+    "contactFound": "Wie kann der Besitzer dich erreichen?",
+    "postFound": "Gefundene Katze melden",
+    "foundSuccess": "Veröffentlicht! Besitzer vermisster Katzen in der Nähe wurden benachrichtigt."
   },
   "sighting": {
     "title": "Katzensichtung",
@@ -318,9 +331,24 @@
     "outcome": {
       "returned_home": "Wieder zu Hause",
       "found_by_others": "Von jemand anderem gefunden",
-      "deceased": "Leider verstorben"
+      "deceased": "Leider verstorben",
+      "owner_found": "Zurück beim Besitzer",
+      "shelter": "Ins Tierheim oder zum Tierarzt gebracht",
+      "rehomed": "Ein neues Zuhause gefunden"
     },
-    "storyPublic": "Unsere Geschichte auf CatMaps Seite „Wiedervereint“ zeigen"
+    "storyPublic": "Unsere Geschichte auf CatMaps Seite „Wiedervereint“ zeigen",
+    "titleFound": "Gefundene Katze",
+    "foundCatBadge": "Gefundene Katze",
+    "foundNear": "Gefunden bei {{place}}",
+    "foundAgo": "Gefunden {{time}}",
+    "closeFound": "Beitrag schließen",
+    "closeFoundTitle": "Diesen Beitrag schließen?",
+    "closeFoundMessage": "Er verschwindet von der Karte, bleibt aber in Meine Katzen.",
+    "closeFoundConfirm": "Schließen",
+    "missingHelpFinder": "Ist das deine Katze, oder weißt du, wem sie gehört? Kontaktiere die Person, die sie gefunden hat.",
+    "contactPrivateHintFinder": "Die Kontaktdaten sind privat. Schick unten eine Nachricht.",
+    "privateTipFinder": "Das ist meine Katze! Nachricht senden",
+    "privateTipPlaceholderFinder": "Beschreibe deine Katze, damit klar ist, dass sie dir gehört: Zeichnung, Halsband, Chip…"
   },
   "catProfile": {
     "title": "Katzenprofil",
@@ -437,12 +465,22 @@
         "titleLookalike": "Katze gesehen, die deiner vermissten Katze ähnelt",
         "titleLookalikeNamed": "Katze gesehen, die {{name}} ähnelt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es deine Katze sein?",
-        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?"
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km von deiner Meldung. Sieh dir das Foto an — könnte es {{name}} sein?",
+        "titleFound": "In der Nähe deiner vermissten Katze wurde eine Katze gefunden",
+        "titleFoundNamed": "Eine Katze wurde in der Nähe gefunden, wo {{name}} verschwand",
+        "titleFoundLookalike": "Eine Katze, die wie deine vermisste Katze aussieht, wurde gefunden",
+        "titleFoundLookalikeNamed": "Eine Katze, die wie {{name}} aussieht, wurde gefunden",
+        "bodyFound": "{{distance}} km von deiner Meldung. Jemand hat sie in Sicherheit — könnte es deine Katze sein?",
+        "bodyFoundNamed": "{{distance}} km von deiner Meldung. Jemand hat sie in Sicherheit — könnte es {{name}} sein?"
       },
       "cat_sighting": {
         "title": "Neue Sichtung einer Katze, der du folgst",
         "titleNamed": "Neue Sichtung von {{name}}",
         "body": "Öffne CatMap, um zu sehen, wo sie gesehen wurde."
+      },
+      "found_nearby": {
+        "title": "Katze in deiner Nähe gefunden",
+        "body": "Jemand hat in der Nähe eine Katze gefunden und sucht den Besitzer."
       }
     }
   },
@@ -547,7 +585,10 @@
     "shareTitle": "Vermisste Katze: {{name}}",
     "tearOffs": "Abreißstreifen mit deiner Telefonnummer",
     "tearOffsNeedPhone": "Gib oben eine Telefonnummer ein, um Abreißstreifen zu drucken.",
-    "tearName": "Vermisst: {{name}}"
+    "tearName": "Vermisst: {{name}}",
+    "bannerFound": "KATZE GEFUNDEN",
+    "tearNameFound": "Gefunden: {{name}}",
+    "foundOn": "Gefunden am"
   },
   "addPhotos": {
     "title": "Fotos hinzufügen",
@@ -573,7 +614,8 @@
     "confidence": "Min. Katzenerkennungs-Konfidenz: {{pct}}%",
     "confidenceHint": "Höhere Werte blenden Sichtungen aus, bei denen der Detektor weniger sicher war.",
     "reset": "Zurücksetzen",
-    "apply": "Anwenden"
+    "apply": "Anwenden",
+    "typeFound": "Gefundene Katzen"
   },
   "locationPicker": {
     "hint": "Tippe auf die Karte oder ziehe die Nadel, um den Ort festzulegen.",

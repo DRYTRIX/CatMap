@@ -187,8 +187,14 @@ def area_page(
         .limit(24)
     ).scalars().all()
     spotted_q = select(Sighting).where(
-        here, Sighting.kind != "missing", Sighting.status == "active", seen >= since
+        here, Sighting.kind == "sighting", Sighting.status == "active", seen >= since
     )
+    found = db.execute(
+        select(Sighting)
+        .where(here, Sighting.kind == "found", Sighting.status == "active")
+        .order_by(Sighting.created_at.desc())
+        .limit(12)
+    ).scalars().all()
     spotted_count = db.scalar(select(func.count()).select_from(spotted_q.subquery())) or 0
     spotted = db.execute(spotted_q.order_by(seen.desc()).limit(12)).scalars().all()
     reunited_count = db.scalar(select(func.count(Sighting.id)).where(here, *_happy())) or 0
@@ -225,7 +231,9 @@ def area_page(
         f'<a class="btn" href="/?add=missing&at={lat:.4f},{lng:.4f},13">'
         f'{esc(tx["report_missing"])}</a>'
         f'<a class="btn" href="/?add=sighting&at={lat:.4f},{lng:.4f},13">'
-        f'{esc(tx["report_sighting"])}</a></p>',
+        f'{esc(tx["report_sighting"])}</a>'
+        f'<a class="btn" href="/?add=found&at={lat:.4f},{lng:.4f},13">'
+        f'{esc(tx["report_found"])}</a></p>',
     ]
     if missing:
         heading = esc(tx["missing_now"].format(place=place))
@@ -238,6 +246,19 @@ def area_page(
                 line=tx["missing_since"].format(date=_date(s.seen_at or s.created_at, lg)),
             )
             for s in missing
+        ]
+        parts.append("    </ul>")
+    if found:
+        heading = esc(tx["found_here"].format(place=place))
+        parts.append(f'    <h2>{heading}</h2>\n    <ul class="cards">')
+        parts += [
+            _card(
+                s,
+                lang=lg,
+                title=s.cat_name or tx["found_cat"],
+                line=tx["found_on"].format(date=_date(s.seen_at or s.created_at, lg)),
+            )
+            for s in found
         ]
         parts.append("    </ul>")
     if spotted:

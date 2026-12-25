@@ -71,6 +71,16 @@ def test_area_page_lists_missing_spotted_and_reunited(client):
     assert res.headers["cache-control"].startswith("public")
 
 
+def test_area_page_lists_found_cats_separately(client):
+    found = _post(client, "area-finder-1", kind="found", cat_name="Tiger", contact="f@example.com")
+    _place([found])
+    page = client.get("/lost-cats/mechelen-be").text
+    assert "Found in Mechelen, looking for their owner" in page
+    assert "Tiger" in page and f'href="/s/{found}"' in page
+    assert "Recently spotted" not in page  # a found cat isn't a sighting
+    assert "add=found" in page and "f@example.com" not in page
+
+
 def test_area_page_language_and_unknown_areas(client):
     sid = _post(client, "area-spot-002")
     _place([sid], name="Gent")

@@ -123,7 +123,8 @@
       "all": "Alles",
       "sightings": "Meldingen",
       "missing": "Vermist",
-      "reunited": "Teruggevonden"
+      "reunited": "Teruggevonden",
+      "found": "Gevonden"
     },
     "loadMore": "Meer laden",
     "reunitedCount_one": "{{count}} kat herenigd via CatMap",
@@ -224,7 +225,19 @@
       "tortoiseshell": "Schildpad",
       "siamese": "Siamees"
     },
-    "contactPublic": "Toon mijn contact publiek op de kaart"
+    "contactPublic": "Toon mijn contact publiek op de kaart",
+    "kindFound": "Ik vond een kat",
+    "titleFound": "🏠 Ik vond een kat",
+    "locationFound": "Waar heb je ze gevonden?",
+    "locationFoundHint": "Waar de kat was toen je ze vond: eigenaars zoeken in de buurt waar hun kat verdween.",
+    "whenFound": "Wanneer heb je ze gevonden?",
+    "whenFoundHint": "Laat leeg als het net gebeurd is.",
+    "descriptionPlaceholderFound": "Halsband, tekening, vriendelijk of schuw… Hou één detail achter: vraag de eigenaar om het te beschrijven.",
+    "catNameFound": "Naam op de halsband of penning (optioneel)",
+    "catNamePlaceholderFound": "bv. Tijger",
+    "contactFound": "Hoe kan de eigenaar je bereiken?",
+    "postFound": "Gevonden kat plaatsen",
+    "foundSuccess": "Geplaatst! Eigenaars van vermiste katten in de buurt zijn verwittigd."
   },
   "sighting": {
     "title": "Katwaarneming",
@@ -318,9 +331,24 @@
     "outcome": {
       "returned_home": "Thuisgekomen",
       "found_by_others": "Door iemand anders gevonden",
-      "deceased": "Helaas overleden"
+      "deceased": "Helaas overleden",
+      "owner_found": "Terug bij de eigenaar",
+      "shelter": "Naar een asiel of dierenarts gebracht",
+      "rehomed": "Een nieuwe thuis gevonden"
     },
-    "storyPublic": "Ons verhaal tonen op CatMaps pagina ‘Herenigd’"
+    "storyPublic": "Ons verhaal tonen op CatMaps pagina ‘Herenigd’",
+    "titleFound": "Gevonden kat",
+    "foundCatBadge": "Gevonden kat",
+    "foundNear": "Gevonden bij {{place}}",
+    "foundAgo": "Gevonden {{time}}",
+    "closeFound": "Melding sluiten",
+    "closeFoundTitle": "Deze melding sluiten?",
+    "closeFoundMessage": "Ze verdwijnt van de kaart maar blijft in Mijn katten.",
+    "closeFoundConfirm": "Sluiten",
+    "missingHelpFinder": "Is dit jouw kat, of weet je van wie ze is? Neem contact op met de vinder.",
+    "contactPrivateHintFinder": "De vinder hield de contactgegevens privé. Stuur hieronder een bericht.",
+    "privateTipFinder": "Dit is mijn kat! Stuur de vinder een bericht",
+    "privateTipPlaceholderFinder": "Beschrijf je kat zodat de vinder weet dat ze van jou is: tekening, halsband, chip…"
   },
   "catProfile": {
     "title": "Kattenprofiel",
@@ -437,12 +465,22 @@
         "titleLookalike": "Kat gezien die op je vermiste kat lijkt",
         "titleLookalikeNamed": "Kat gezien die op {{name}} lijkt",
         "bodyLookalike": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het je kat kunnen zijn?",
-        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?"
+        "bodyLookalikeNamed": "{{distance, number(maximumFractionDigits: 1)}} km van je melding. Bekijk de foto — zou het {{name}} kunnen zijn?",
+        "titleFound": "Er is een kat gevonden in de buurt van je vermiste kat",
+        "titleFoundNamed": "Er is een kat gevonden in de buurt van waar {{name}} verdween",
+        "titleFoundLookalike": "Er is een kat gevonden die op je vermiste kat lijkt",
+        "titleFoundLookalikeNamed": "Er is een kat gevonden die op {{name}} lijkt",
+        "bodyFound": "{{distance}} km van je melding. Iemand vangt ze veilig op — zou het jouw kat zijn?",
+        "bodyFoundNamed": "{{distance}} km van je melding. Iemand vangt ze veilig op — zou het {{name}} zijn?"
       },
       "cat_sighting": {
         "title": "Nieuwe melding van een kat die je volgt",
         "titleNamed": "Nieuwe melding van {{name}}",
         "body": "Open CatMap om te zien waar ze gezien zijn."
+      },
+      "found_nearby": {
+        "title": "Kat gevonden bij jou in de buurt",
+        "body": "Iemand heeft in de buurt een kat gevonden en zoekt de eigenaar."
       }
     }
   },
@@ -547,7 +585,10 @@
     "shareTitle": "Vermiste kat: {{name}}",
     "tearOffs": "Afscheurstrookjes met je telefoonnummer",
     "tearOffsNeedPhone": "Vul hierboven een telefoonnummer in om afscheurstrookjes te printen.",
-    "tearName": "Vermist: {{name}}"
+    "tearName": "Vermist: {{name}}",
+    "bannerFound": "KAT GEVONDEN",
+    "tearNameFound": "Gevonden: {{name}}",
+    "foundOn": "Gevonden op"
   },
   "addPhotos": {
     "title": "Foto's toevoegen",
@@ -573,7 +614,8 @@
     "confidence": "Min. kat-detectiezekerheid: {{pct}}%",
     "confidenceHint": "Hogere waarden verbergen waarnemingen waar de detector minder zeker van was.",
     "reset": "Herstellen",
-    "apply": "Toepassen"
+    "apply": "Toepassen",
+    "typeFound": "Gevonden katten"
   },
   "locationPicker": {
     "hint": "Tik op de kaart of sleep de pin om de locatie in te stellen.",
