@@ -12,6 +12,8 @@ receive email notifications.
   present, otherwise you pin the location on a map.
 - Runs in Docker and deploys to **Render** via a Blueprint.
 
+**Try it:** [catmap.drytrix.com](https://catmap.drytrix.com/) · **Enjoying it?** CatMap is free and has no ads; you can [buy me a coffee](https://buymeacoffee.com/drytrix) to help keep the map running.
+
 ---
 
 ## How it works
