@@ -481,6 +481,14 @@
       "found_nearby": {
         "title": "Chat trouvé près de chez vous",
         "body": "Quelqu'un a trouvé un chat près de chez vous et cherche son propriétaire."
+      },
+      "search_help": {
+        "title": "Quelqu'un aide à chercher votre chat",
+        "titleNamed": "Quelqu'un aide à chercher {{name}}",
+        "body": "Ouvrez CatMap pour voir la carte des recherches.",
+        "body_searched": "Cette personne a fouillé un coin près de l'endroit où votre chat a été vu pour la dernière fois.",
+        "body_poster": "Cette personne a posé une affiche.",
+        "body_asked": "Cette personne a interrogé les voisins."
       }
     }
   },
@@ -624,8 +632,38 @@
     "selected": "Sélectionné : {{lat}}, {{lng}}"
   },
   "search": {
-    "placeholder": "Rechercher un lieu…",
-    "ariaLabel": "Rechercher un lieu"
+    "title": "Chercher ensemble",
+    "empty": "Personne n'a encore indiqué de recherche. Vous avez cherché quelque part, posé une affiche ou interrogé les voisins ? Ajoutez-le pour que d'autres couvrent d'autres rues.",
+    "helpers_one": "{{count}} personne aide",
+    "helpers_other": "{{count}} personnes aident",
+    "last": "dernière {{ago}}",
+    "countsLabel": "Recherches jusqu'ici",
+    "count": {
+      "searched_one": "{{count}} endroit fouillé",
+      "searched_other": "{{count}} endroits fouillés",
+      "poster_one": "{{count}} affiche",
+      "poster_other": "{{count}} affiches",
+      "asked_one": "voisins interrogés {{count}} fois",
+      "asked_other": "voisins interrogés {{count}} fois"
+    },
+    "kinds": {
+      "searched": "Cherché ici",
+      "poster": "Affiche posée",
+      "asked": "Voisins interrogés"
+    },
+    "kindLabel": "Qu'avez-vous fait ?",
+    "radius": "Le cercle en pointillés fait {{distance}} m autour de l'endroit où le chat a été vu pour la dernière fois : la plupart des chats sont retrouvés à l'intérieur.",
+    "radiusNamed": "Le cercle en pointillés fait {{distance}} m autour de l'endroit où {{name}} a été vu pour la dernière fois : la plupart des chats sont retrouvés à l'intérieur.",
+    "add": "J'ai aidé à chercher",
+    "tapMap": "Touchez la carte là où vous étiez, ou utilisez votre position.",
+    "placed": "Endroit choisi. Touchez la carte pour le déplacer.",
+    "notePlaceholder": "Note (facultatif), p. ex. garages de la rue de l'Église vérifiés",
+    "save": "Ajouter à la carte",
+    "added": "Merci ! C'est sur la carte des recherches.",
+    "removed": "Retiré de la carte des recherches.",
+    "remove": "Retirer",
+    "byYou": "par vous",
+    "recent": "Dernières"
   },
   "photoPick": {
     "opening": "Ouverture…",
@@ -818,7 +856,8 @@
       "confirmations": "Confirmations",
       "reunions_helped": "Retrouvailles aidées",
       "caring_for": "Chats dont vous vous occupez",
-      "hearts_received": "Cœurs reçus"
+      "hearts_received": "Cœurs reçus",
+      "search_marks": "Endroits de recherche ajoutés"
     },
     "badge": {
       "first_sighting": {
@@ -840,6 +879,10 @@
       "tipster": {
         "name": "Informateur",
         "desc": "Laissez 5 indices ou commentaires"
+      },
+      "search_party": {
+        "name": "Équipe de recherche",
+        "desc": "Ajoutez 5 endroits aux cartes de recherche"
       },
       "namer": {
         "name": "Parrain",

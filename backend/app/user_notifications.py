@@ -55,6 +55,7 @@ EMAIL_CATEGORY = {
     "sighting_found": "following",
     "sighting_gone": "following",
     "cat_sighting": "following",
+    "search_help": "activity",
     "missing_nearby": "nearby",
     "missing_match": "activity",
     "sighting_nearby": "nearby",
@@ -1060,3 +1061,49 @@ def notify_cat_sighting(*, cat_id: str, sighting_id: str, exclude_tokens: frozen
             payload={"cat_name": name, "cat_id": cat_id},
             url=f"/?c={cat_id}",
         )
+
+
+# At most one "someone is helping search" alert per post in this window, so a
+# busy search afternoon doesn't buzz the owner for every poster.
+SEARCH_HELP_QUIET = timedelta(hours=3)
+
+
+def notify_search_help(*, sighting_id: str, search_kind: str) -> None:
+    """Tell the owner of a missing cat that someone is helping search."""
+    db = _session()
+    try:
+        sighting = db.get(Sighting, sighting_id)
+        if sighting is None or not sighting.creator_token:
+            return
+        recent = db.execute(
+            select(Notification.id).where(
+                Notification.sighting_id == sighting_id,
+                Notification.type == "search_help",
+                Notification.created_at >= datetime.now(UTC) - SEARCH_HELP_QUIET,
+            )
+        ).first()
+        if recent is not None:
+            return
+        name = (sighting.cat_name or "").strip()
+        title = (
+            f"Someone is helping search for {name}"
+            if name
+            else "Someone is helping search for your cat"
+        )
+        body = {
+            "searched": "They searched an area near where your cat was last seen.",
+            "poster": "They put up a poster.",
+            "asked": "They asked the neighbours.",
+        }.get(search_kind, "Open CatMap to see the search map.")
+        creator = sighting.creator_token
+    finally:
+        db.close()
+    notify_inbox_and_push(
+        recipient_token=creator,
+        ntype="search_help",
+        title=title,
+        body=body,
+        sighting_id=sighting_id,
+        payload={"cat_name": name, "search_kind": search_kind},
+        url=f"/?s={sighting_id}",
+    )

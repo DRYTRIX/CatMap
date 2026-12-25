@@ -105,6 +105,10 @@ def render_notification(
         return t("title"), _clean(p.get("message"))[:120] or t("body")
     if ntype == "cat_sighting":
         return (t("titleNamed", name=name) if name else t("title")), t("body")
+    if ntype == "search_help":
+        kind = _clean(p.get("search_kind"))
+        body = texts.get(f"body_{kind}") and t(f"body_{kind}")
+        return (t("titleNamed", name=name) if name else t("title")), body or t("body")
     if ntype == "missing_reminder":
         return t("title"), (t("bodyNamed", name=name) if name else t("body"))
     if ntype == "cat_merge_suggested":

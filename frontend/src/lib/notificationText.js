@@ -33,6 +33,14 @@ export function notificationText(type, payload, t, i18n) {
         title: name ? t(`${base}.titleNamed`, { name }) : t(`${base}.title`),
         body: t(`${base}.body`),
       };
+    case "search_help": {
+      const kind = clean(p.search_kind);
+      const bodyKey = `${base}.body_${kind}`;
+      return {
+        title: name ? t(`${base}.titleNamed`, { name }) : t(`${base}.title`),
+        body: kind && i18n.exists(bodyKey) ? t(bodyKey) : t(`${base}.body`),
+      };
+    }
     case "missing_reminder":
       return {
         title: t(`${base}.title`),

@@ -481,6 +481,14 @@
       "found_nearby": {
         "title": "Katze in deiner Nähe gefunden",
         "body": "Jemand hat in der Nähe eine Katze gefunden und sucht den Besitzer."
+      },
+      "search_help": {
+        "title": "Jemand hilft bei der Suche nach deiner Katze",
+        "titleNamed": "Jemand hilft bei der Suche nach {{name}}",
+        "body": "Öffne CatMap, um die Suchkarte zu sehen.",
+        "body_searched": "Die Person hat in der Nähe gesucht, wo deine Katze zuletzt gesehen wurde.",
+        "body_poster": "Die Person hat ein Plakat aufgehängt.",
+        "body_asked": "Die Person hat die Nachbarn gefragt."
       }
     }
   },
@@ -624,8 +632,38 @@
     "selected": "Ausgewählt: {{lat}}, {{lng}}"
   },
   "search": {
-    "placeholder": "Ort suchen…",
-    "ariaLabel": "Nach einem Ort suchen"
+    "title": "Gemeinsam suchen",
+    "empty": "Noch hat niemand eine Suche eingetragen. Irgendwo gesucht, ein Plakat aufgehängt oder die Nachbarn gefragt? Trag es ein, damit andere andere Straßen übernehmen.",
+    "helpers_one": "{{count}} Person hilft",
+    "helpers_other": "{{count}} Personen helfen",
+    "last": "zuletzt {{ago}}",
+    "countsLabel": "Bisherige Suche",
+    "count": {
+      "searched_one": "{{count}} Ort abgesucht",
+      "searched_other": "{{count}} Orte abgesucht",
+      "poster_one": "{{count}} Plakat",
+      "poster_other": "{{count}} Plakate",
+      "asked_one": "einmal herumgefragt",
+      "asked_other": "{{count}}-mal herumgefragt"
+    },
+    "kinds": {
+      "searched": "Hier gesucht",
+      "poster": "Plakat aufgehängt",
+      "asked": "Nachbarn gefragt"
+    },
+    "kindLabel": "Was hast du gemacht?",
+    "radius": "Der gestrichelte Kreis zeigt {{distance}} m um den Ort, an dem die Katze zuletzt gesehen wurde: Die meisten Katzen werden darin gefunden.",
+    "radiusNamed": "Der gestrichelte Kreis zeigt {{distance}} m um den Ort, an dem {{name}} zuletzt gesehen wurde: Die meisten Katzen werden darin gefunden.",
+    "add": "Ich habe mitgesucht",
+    "tapMap": "Tippe auf die Karte, wo du warst, oder nutze deinen Standort.",
+    "placed": "Ort gesetzt. Tippe auf die Karte, um ihn zu verschieben.",
+    "notePlaceholder": "Notiz (optional), z. B. Garagen in der Kirchstraße geprüft",
+    "save": "Auf die Karte",
+    "added": "Danke! Es ist auf der Suchkarte.",
+    "removed": "Von der Suchkarte entfernt.",
+    "remove": "Entfernen",
+    "byYou": "von dir",
+    "recent": "Neueste"
   },
   "photoPick": {
     "opening": "Wird geöffnet…",
@@ -818,7 +856,8 @@
       "confirmations": "Bestätigungen",
       "reunions_helped": "Wiedervereinigungen",
       "caring_for": "Katzen, die du betreust",
-      "hearts_received": "Erhaltene Herzen"
+      "hearts_received": "Erhaltene Herzen",
+      "search_marks": "Eingetragene Suchorte"
     },
     "badge": {
       "first_sighting": {
@@ -840,6 +879,10 @@
       "tipster": {
         "name": "Tippgeber",
         "desc": "Hinterlasse 5 Hinweise oder Kommentare"
+      },
+      "search_party": {
+        "name": "Suchtrupp",
+        "desc": "Trag 5 Orte auf Suchkarten ein"
       },
       "namer": {
         "name": "Namensgeber",
