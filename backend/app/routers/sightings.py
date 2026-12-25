@@ -28,6 +28,7 @@ from ..images import InvalidImageError, extract_gps, process_upload
 from ..matching import index_post
 from ..models import Confirmation, Heart, Photo, Report, Sighting, Watch
 from ..notifications import notify_sighting_created, notify_sighting_reported
+from ..places import place_post
 from ..ratelimit import limiter
 from ..schemas import (
     ConfirmResult,
@@ -632,6 +633,7 @@ async def create_sighting(
     db.refresh(sighting)
     # Describe the photos for missing-cat matching first: the alerts below use it.
     background_tasks.add_task(index_post, sighting.id)
+    background_tasks.add_task(place_post, sighting.id)
     background_tasks.add_task(
         notify_sighting_created,
         sighting_id=sighting.id,
@@ -1480,6 +1482,9 @@ def update_sighting(
             raise HTTPException(status_code=400, detail="Coordinates out of range.")
         sighting.lat = lat
         sighting.lng = lng
+        # Its town may have changed: the daily place job looks it up again.
+        sighting.place_name = sighting.place_country = sighting.place_slug = None
+        sighting.place_checked_at = None
     if seen_at is not None:
         new_seen = _parse_seen_at(seen_at)
         if new_seen is not None and new_seen >= _aware(sighting.created_at):

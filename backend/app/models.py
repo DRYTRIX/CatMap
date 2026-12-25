@@ -97,6 +97,13 @@ class Sighting(Base):
     found_story: Mapped[str | None] = mapped_column(String(500), nullable=True)
     # Owner opted in to featuring the reunion on the public Reunited page.
     story_public: Mapped[bool] = mapped_column(default=False, nullable=False)
+    # Town the post is in (OSM Nominatim, looked up once), for area pages.
+    place_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    place_country: Mapped[str | None] = mapped_column(String(2), nullable=True)
+    place_slug: Mapped[str | None] = mapped_column(String(120), nullable=True, index=True)
+    place_checked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     resolved_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

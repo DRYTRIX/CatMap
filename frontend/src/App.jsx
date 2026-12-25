@@ -65,6 +65,7 @@ function AppShell() {
   // Main map view when the wizard opened: the location picker starts there
   // (without a pin) instead of on a world map when the photo has no GPS.
   const [addView, setAddView] = useState(null);
+  const [addKind, setAddKind] = useState("sighting");
   const [refreshKey, setRefreshKey] = useState(0);
   const [count, setCount] = useState(null);
   const [mapReady, setMapReady] = useState(false);
@@ -224,6 +225,17 @@ function AppShell() {
     if (catId) setSelectedCatId(catId);
     if (SCREENS.has(screenParam)) setScreen(screenParam);
 
+    // "?add=missing" / "?add=found" / "?add=sighting" (area pages): open the report wizard.
+    const addParam = params.get("add");
+    if (["missing", "found", "sighting"].includes(addParam)) {
+      track("deep_link_add", { kind: addParam });
+      setAddKind(addParam);
+      setAdding(true);
+      params.delete("add");
+      const qs = params.toString();
+      window.history.replaceState(window.history.state, "", qs ? `/?${qs}` : "/");
+    }
+
     if (verify) {
       setAccountVerifyToken(verify);
       setScreen("account");
@@ -362,6 +374,7 @@ function AppShell() {
     setAdding(false);
     setAddAt(null);
     setAddView(null);
+    setAddKind("sighting");
   }
 
   function locateMe() {
@@ -460,6 +473,7 @@ function AppShell() {
           onCreated={handleCreated}
           initialLocation={addAt}
           initialView={addView}
+          initialKind={addKind}
         />
       )}
 
