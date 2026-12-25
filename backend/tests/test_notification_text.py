@@ -201,3 +201,16 @@ def test_weekly_digest_in_the_account_language(client):
     assert kwargs["language"] == "fr"
     assert "Maison: 2 nouveaux (1 disparu)" in kwargs["body"]
     assert "Signalement de chat" in kwargs["body"]
+
+
+def test_search_help_wording():
+    from app.notification_text import render_notification
+
+    assert render_notification("search_help", {"cat_name": "Luna", "search_kind": "poster"}, "nl") == (
+        "Iemand helpt zoeken naar Luna",
+        "Ze hebben een affiche opgehangen.",
+    )
+    assert render_notification("search_help", {"search_kind": "weird"}, "en") == (
+        "Someone is helping search for your cat",
+        "Open CatMap to see the search map.",
+    )

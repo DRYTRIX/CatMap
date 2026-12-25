@@ -23,6 +23,7 @@ import SightingPhotos from "./SightingPhotos";
 import MissingCard from "./MissingCard";
 import MissingNearby from "./MissingNearby";
 import MissingMatches from "./MissingMatches";
+import SearchSection from "./SearchSection";
 import ReportSheet from "./ReportSheet";
 import SimilarSheet from "./SimilarSheet";
 // Lazy-loaded: pulls jspdf / html-to-image / qrcode / map compositor out of the
@@ -455,6 +456,14 @@ export default function SightingSheet({
               catName={data.cat_name}
               mine={mine}
               onSelect={onSightingSelect}
+            />
+          )}
+          {isMissing && (data.status === "active" || data.status === "found") && (
+            <SearchSection
+              sightingId={data.id}
+              lat={data.lat}
+              lng={data.lng}
+              catName={data.cat_name}
             />
           )}
           {!isMissing && data.status === "active" && (

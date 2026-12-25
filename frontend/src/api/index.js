@@ -813,6 +813,36 @@ export async function syncLanguagePreference(language) {
 
 // --- Caretakers & care log (accounts only for writing) ---
 
+export async function fetchSearch(sightingId, signal) {
+  const res = await fetch(`${API_BASE}/api/sightings/${sightingId}/search`, {
+    headers: authHeaders(),
+    signal,
+  });
+  return handle(res);
+}
+
+export async function addSearchMark(sightingId, { kind, lat, lng, note = "" }) {
+  const form = new FormData();
+  form.append("kind", kind);
+  form.append("lat", lat);
+  form.append("lng", lng);
+  if (note.trim()) form.append("note", note.trim());
+  const res = await fetch(`${API_BASE}/api/sightings/${sightingId}/search`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: form,
+  });
+  return handle(res);
+}
+
+export async function deleteSearchMark(sightingId, markId) {
+  const res = await fetch(`${API_BASE}/api/sightings/${sightingId}/search/${markId}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  return handle(res);
+}
+
 export async function fetchCare(catId, signal) {
   const res = await fetch(`${API_BASE}/api/cats/${catId}/care`, { headers: authHeaders(), signal });
   return handle(res);

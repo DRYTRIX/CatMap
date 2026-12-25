@@ -82,6 +82,9 @@
     "css-select@4": {
       "css-what": "^8.1.0",
       "domutils": "^4.1.0"
+    },
+    "workbox-build": {
+      "glob": "^15.0.12"
     }
   }
 }

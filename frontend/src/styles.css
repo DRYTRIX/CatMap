@@ -2880,3 +2880,86 @@ input[type="range"] {
   background: #14532d;
   color: #dcfce7;
 }
+
+/* ---------- Search together (missing-cat posts) ---------- */
+.search-section {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md, 12px);
+  background: var(--surface-2);
+}
+.search-section h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.search-section > .hint {
+  margin: 0 0 8px;
+}
+.search-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.search-map {
+  margin-bottom: 4px;
+}
+.search-map.is-placing .leaflet-container {
+  cursor: crosshair;
+  outline: 2px solid var(--amber-600, #d97706);
+  outline-offset: 2px;
+}
+.search-map .leaflet-control-attribution {
+  font-size: 9px;
+  line-height: 1.5;
+  padding: 0 4px;
+}
+.search-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #2563eb;
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.search-dot--poster {
+  border-color: #c45c26;
+}
+.search-dot--asked {
+  border-color: #7c3aed;
+}
+.search-dot.is-draft {
+  border-style: dashed;
+  transform: scale(1.15);
+}
+.search-radius-hint {
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+.search-form {
+  margin-top: 4px;
+}
+.search-place-row {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.search-place-row .hint {
+  margin: 0;
+  flex: 1;
+}
+.search-popup-note {
+  margin: 4px 0 0;
+}
+.search-recent {
+  margin-top: 12px;
+}
