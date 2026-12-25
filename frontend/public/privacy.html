@@ -72,6 +72,8 @@
         font-weight: 600;
       }
     </style>
+    <script src="/env-config.js"></script>
+    <script src="/umami.js"></script>
   </head>
   <body>
     <main>
@@ -163,6 +165,16 @@
             <strong>Anonymous analytics (optional)</strong> — if you accept the
             consent banner, Google Analytics 4 may collect aggregated usage data
             (page views, feature interactions). IP addresses are anonymized.
+          </li>
+          <li>
+            <strong>Visit statistics (Umami)</strong> — we count visits with
+            Umami, an open-source tool we run on our own server. It records the
+            page, the referring site, country, device and browser type, and
+            which features are used (for example "a sighting was posted"),
+            never what you wrote or where. It sets no cookies, does not store
+            your IP address and cannot identify you or follow you across
+            sites, so it needs no consent banner. If your browser sends "Do Not
+            Track", nothing is counted.
           </li>
         </ul>
       </section>

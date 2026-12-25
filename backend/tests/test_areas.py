@@ -69,6 +69,7 @@ def test_area_page_lists_missing_spotted_and_reunited(client):
     assert '<meta name="robots"' not in page  # 3 posts: indexable
     assert "/?at=51.03" in page and "add=missing" in page
     assert res.headers["cache-control"].startswith("public")
+    assert '<script src="/umami.js"></script>' in page  # visit counting (same origin)
 
 
 def test_area_page_lists_found_cats_separately(client):
