@@ -8,6 +8,7 @@ export const BADGE_ICONS = {
   scout: "🧭",
   confirmer: "✅",
   tipster: "💬",
+  search_party: "🔍",
   namer: "🏷️",
   caretaker: "🧡",
   devoted: "🍽️",
@@ -15,7 +16,15 @@ export const BADGE_ICONS = {
   hero: "🦸",
 };
 
-const STATS = ["spotted", "tips", "confirmations", "reunions_helped", "caring_for", "hearts_received"];
+const STATS = [
+  "spotted",
+  "tips",
+  "search_marks",
+  "confirmations",
+  "reunions_helped",
+  "caring_for",
+  "hearts_received",
+];
 
 /** "Your impact": what this account has done on CatMap, plus badges. */
 export default function ImpactSection() {

@@ -128,6 +128,9 @@ class Sighting(Base):
     comments: Mapped[list["Comment"]] = relationship(
         back_populates="sighting", cascade="all, delete-orphan", order_by="Comment.created_at"
     )
+    search_marks: Mapped[list["SearchMark"]] = relationship(
+        cascade="all, delete-orphan", passive_deletes=True
+    )
 
     __table_args__ = (
         Index("ix_sightings_lat", "lat"),
@@ -632,3 +635,29 @@ class CareLogEntry(Base):
     )
 
     __table_args__ = (Index("ix_care_log_cat_time", "cat_id", "created_at"),)
+
+
+class SearchMark(Base):
+    """A spot helpers covered while searching for a missing cat.
+
+    "searched" (looked around here), "poster" (put up a poster) or "asked"
+    (asked the neighbours), so the search can be shared out instead of
+    everyone checking the same streets.
+    """
+
+    __tablename__ = "search_marks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    sighting_id: Mapped[str] = mapped_column(
+        ForeignKey("sightings.id", ondelete="CASCADE"), nullable=False
+    )
+    device_token: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    lat: Mapped[float] = mapped_column(Float, nullable=False)
+    lng: Mapped[float] = mapped_column(Float, nullable=False)
+    note: Mapped[str | None] = mapped_column(String(140), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, nullable=False
+    )
+
+    __table_args__ = (Index("ix_search_marks_sighting_time", "sighting_id", "created_at"),)

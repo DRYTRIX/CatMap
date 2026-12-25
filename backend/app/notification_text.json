@@ -86,6 +86,14 @@
       "found_nearby": {
         "title": "Cat found near you",
         "body": "Someone found a cat nearby and is looking for its owner."
+      },
+      "search_help": {
+        "title": "Someone is helping search for your cat",
+        "titleNamed": "Someone is helping search for {{name}}",
+        "body": "Open CatMap to see the search map.",
+        "body_searched": "They searched an area near where your cat was last seen.",
+        "body_poster": "They put up a poster.",
+        "body_asked": "They asked the neighbours."
       }
     },
     "nl": {
@@ -174,6 +182,14 @@
       "found_nearby": {
         "title": "Kat gevonden bij jou in de buurt",
         "body": "Iemand heeft in de buurt een kat gevonden en zoekt de eigenaar."
+      },
+      "search_help": {
+        "title": "Iemand helpt zoeken naar je kat",
+        "titleNamed": "Iemand helpt zoeken naar {{name}}",
+        "body": "Open CatMap om de zoekkaart te bekijken.",
+        "body_searched": "Ze hebben gezocht in de buurt van waar je kat het laatst gezien is.",
+        "body_poster": "Ze hebben een affiche opgehangen.",
+        "body_asked": "Ze hebben de buren aangesproken."
       }
     },
     "de": {
@@ -262,6 +278,14 @@
       "found_nearby": {
         "title": "Katze in deiner Nähe gefunden",
         "body": "Jemand hat in der Nähe eine Katze gefunden und sucht den Besitzer."
+      },
+      "search_help": {
+        "title": "Jemand hilft bei der Suche nach deiner Katze",
+        "titleNamed": "Jemand hilft bei der Suche nach {{name}}",
+        "body": "Öffne CatMap, um die Suchkarte zu sehen.",
+        "body_searched": "Die Person hat in der Nähe gesucht, wo deine Katze zuletzt gesehen wurde.",
+        "body_poster": "Die Person hat ein Plakat aufgehängt.",
+        "body_asked": "Die Person hat die Nachbarn gefragt."
       }
     },
     "fr": {
@@ -350,6 +374,14 @@
       "found_nearby": {
         "title": "Chat trouvé près de chez vous",
         "body": "Quelqu'un a trouvé un chat près de chez vous et cherche son propriétaire."
+      },
+      "search_help": {
+        "title": "Quelqu'un aide à chercher votre chat",
+        "titleNamed": "Quelqu'un aide à chercher {{name}}",
+        "body": "Ouvrez CatMap pour voir la carte des recherches.",
+        "body_searched": "Cette personne a fouillé un coin près de l'endroit où votre chat a été vu pour la dernière fois.",
+        "body_poster": "Cette personne a posé une affiche.",
+        "body_asked": "Cette personne a interrogé les voisins."
       }
     }
   },

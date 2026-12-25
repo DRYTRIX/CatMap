@@ -444,6 +444,25 @@ class CareOut(BaseModel):
     log: list[CareEntryOut]
 
 
+class SearchMarkOut(BaseModel):
+    id: str
+    kind: str
+    lat: float
+    lng: float
+    note: str | None = None
+    created_at: datetime
+    is_mine: bool = False
+
+
+class SearchOut(BaseModel):
+    marks: list[SearchMarkOut]
+    counts: dict[str, int]
+    helpers: int
+    last_at: datetime | None = None
+    can_add: bool
+    can_moderate: bool
+
+
 class ImpactBadge(BaseModel):
     id: str
     earned: bool

@@ -5,7 +5,15 @@ from __future__ import annotations
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
-from .models import CareLogEntry, Cat, CatCaretaker, Comment, Confirmation, Sighting
+from .models import (
+    CareLogEntry,
+    Cat,
+    CatCaretaker,
+    Comment,
+    Confirmation,
+    SearchMark,
+    Sighting,
+)
 from .routers.stats import _reunited
 
 VISIBLE = ("active", "found", "gone")
@@ -17,6 +25,7 @@ BADGES: list[tuple[str, str, int]] = [
     ("scout", "spotted", 50),
     ("confirmer", "confirmations", 10),
     ("tipster", "tips", 5),
+    ("search_party", "search_marks", 5),
     ("namer", "cats_named", 1),
     ("caretaker", "caring_for", 1),
     ("devoted", "care_entries", 30),
@@ -39,12 +48,17 @@ def compute_impact(db: Session, *, tokens: frozenset[str], user_id: str) -> dict
         Comment.device_token.in_(tokens), Comment.status == "visible"
     )
     confirmed = select(Confirmation.sighting_id).where(Confirmation.device_token.in_(tokens))
+    searched = select(SearchMark.sighting_id).where(SearchMark.device_token.in_(tokens))
     reunions_helped = _count(
         db,
         select(func.count(Sighting.id)).where(
             *_reunited(),
             ~mine,
-            or_(Sighting.id.in_(tipped), Sighting.id.in_(confirmed)),
+            or_(
+                Sighting.id.in_(tipped),
+                Sighting.id.in_(confirmed),
+                Sighting.id.in_(searched),
+            ),
         ),
     )
 
@@ -61,6 +75,10 @@ def compute_impact(db: Session, *, tokens: frozenset[str], user_id: str) -> dict
             select(func.count(Comment.id)).where(
                 Comment.device_token.in_(tokens), Comment.status == "visible"
             ),
+        ),
+        "search_marks": _count(
+            db,
+            select(func.count(SearchMark.id)).where(SearchMark.device_token.in_(tokens)),
         ),
         "cats_named": _count(
             db,

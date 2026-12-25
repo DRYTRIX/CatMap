@@ -481,6 +481,14 @@
       "found_nearby": {
         "title": "Cat found near you",
         "body": "Someone found a cat nearby and is looking for its owner."
+      },
+      "search_help": {
+        "title": "Someone is helping search for your cat",
+        "titleNamed": "Someone is helping search for {{name}}",
+        "body": "Open CatMap to see the search map.",
+        "body_searched": "They searched an area near where your cat was last seen.",
+        "body_poster": "They put up a poster.",
+        "body_asked": "They asked the neighbours."
       }
     }
   },
@@ -629,8 +637,38 @@
     "selected": "Selected: {{lat}}, {{lng}}"
   },
   "search": {
-    "placeholder": "Search places or cats…",
-    "ariaLabel": "Search for a place or cat"
+    "title": "Search together",
+    "empty": "No one has marked a search yet. Searched somewhere, put up a poster or asked the neighbours? Add it, so others can cover other streets.",
+    "helpers_one": "{{count}} person helping",
+    "helpers_other": "{{count}} people helping",
+    "last": "last {{ago}}",
+    "countsLabel": "Search so far",
+    "count": {
+      "searched_one": "{{count}} spot searched",
+      "searched_other": "{{count}} spots searched",
+      "poster_one": "{{count}} poster",
+      "poster_other": "{{count}} posters",
+      "asked_one": "asked around once",
+      "asked_other": "asked around {{count}} times"
+    },
+    "kinds": {
+      "searched": "Searched here",
+      "poster": "Put up a poster",
+      "asked": "Asked neighbours"
+    },
+    "kindLabel": "What did you do?",
+    "radius": "The dashed circle is {{distance}} m around where the cat was last seen: most cats are found within it.",
+    "radiusNamed": "The dashed circle is {{distance}} m around where {{name}} was last seen: most cats are found within it.",
+    "add": "I helped search",
+    "tapMap": "Tap the map where you were, or use your location.",
+    "placed": "Spot set. Tap the map to move it.",
+    "notePlaceholder": "Note (optional), e.g. checked the garages on Kerkstraat",
+    "save": "Add to the map",
+    "added": "Thank you! It's on the search map.",
+    "removed": "Removed from the search map.",
+    "remove": "Remove",
+    "byYou": "by you",
+    "recent": "Latest"
   },
   "photoPick": {
     "opening": "Opening…",
@@ -818,7 +856,8 @@
       "confirmations": "Confirmations",
       "reunions_helped": "Reunions helped",
       "caring_for": "Cats you care for",
-      "hearts_received": "Hearts received"
+      "hearts_received": "Hearts received",
+      "search_marks": "Search spots added"
     },
     "badge": {
       "first_sighting": {
@@ -840,6 +879,10 @@
       "tipster": {
         "name": "Tipster",
         "desc": "Leave 5 tips or comments"
+      },
+      "search_party": {
+        "name": "Search party",
+        "desc": "Add 5 spots to search maps"
       },
       "namer": {
         "name": "Name giver",

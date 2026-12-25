@@ -26,6 +26,7 @@ from .models import (
     Confirmation,
     EmailToken,
     Heart,
+    SearchMark,
     Sighting,
     User,
     UserDevice,
@@ -564,6 +565,7 @@ def delete_account(
         ).scalars().all()
         for c in comments:
             db.delete(c)
+        db.execute(delete(SearchMark).where(SearchMark.device_token.in_(tokens)))
     # Explicit rather than relying on FK cascades (SQLite doesn't enforce them).
     db.execute(delete(CatCaretaker).where(CatCaretaker.user_id == user.id))
     if delete_content:
@@ -675,6 +677,19 @@ def export_account(db: Session, user: User) -> dict:
         "confirmations": confirmations,
         "watches": watches,
         "hearts": hearts,
+        "search_marks": [
+            {
+                "sighting_id": m.sighting_id,
+                "kind": m.kind,
+                "lat": m.lat,
+                "lng": m.lng,
+                "note": m.note,
+                "created_at": m.created_at.isoformat() if m.created_at else None,
+            }
+            for m in db.execute(
+                select(SearchMark).where(SearchMark.device_token.in_(tokens))
+            ).scalars().all()
+        ],
         "caring_for": [
             {"cat_id": c.cat_id, "since": c.created_at.isoformat() if c.created_at else None}
             for c in db.execute(

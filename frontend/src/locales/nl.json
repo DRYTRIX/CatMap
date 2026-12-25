@@ -481,6 +481,14 @@
       "found_nearby": {
         "title": "Kat gevonden bij jou in de buurt",
         "body": "Iemand heeft in de buurt een kat gevonden en zoekt de eigenaar."
+      },
+      "search_help": {
+        "title": "Iemand helpt zoeken naar je kat",
+        "titleNamed": "Iemand helpt zoeken naar {{name}}",
+        "body": "Open CatMap om de zoekkaart te bekijken.",
+        "body_searched": "Ze hebben gezocht in de buurt van waar je kat het laatst gezien is.",
+        "body_poster": "Ze hebben een affiche opgehangen.",
+        "body_asked": "Ze hebben de buren aangesproken."
       }
     }
   },
@@ -624,8 +632,38 @@
     "selected": "Geselecteerd: {{lat}}, {{lng}}"
   },
   "search": {
-    "placeholder": "Zoek een plaats…",
-    "ariaLabel": "Zoek een plaats"
+    "title": "Samen zoeken",
+    "empty": "Nog niemand heeft een zoektocht aangeduid. Ergens gezocht, een affiche opgehangen of de buren aangesproken? Voeg het toe, dan kunnen anderen andere straten doen.",
+    "helpers_one": "{{count}} persoon helpt",
+    "helpers_other": "{{count}} mensen helpen",
+    "last": "laatst {{ago}}",
+    "countsLabel": "Tot nu toe gezocht",
+    "count": {
+      "searched_one": "{{count}} plek doorzocht",
+      "searched_other": "{{count}} plekken doorzocht",
+      "poster_one": "{{count}} affiche",
+      "poster_other": "{{count}} affiches",
+      "asked_one": "1 keer rondgevraagd",
+      "asked_other": "{{count}} keer rondgevraagd"
+    },
+    "kinds": {
+      "searched": "Hier gezocht",
+      "poster": "Affiche opgehangen",
+      "asked": "Buren aangesproken"
+    },
+    "kindLabel": "Wat heb je gedaan?",
+    "radius": "De stippellijn is {{distance}} m rond de plek waar de kat het laatst gezien is: de meeste katten worden daarbinnen teruggevonden.",
+    "radiusNamed": "De stippellijn is {{distance}} m rond de plek waar {{name}} het laatst gezien is: de meeste katten worden daarbinnen teruggevonden.",
+    "add": "Ik heb helpen zoeken",
+    "tapMap": "Tik op de kaart waar je was, of gebruik je locatie.",
+    "placed": "Plek gekozen. Tik op de kaart om hem te verplaatsen.",
+    "notePlaceholder": "Notitie (optioneel), bv. garages in de Kerkstraat nagekeken",
+    "save": "Op de kaart zetten",
+    "added": "Bedankt! Het staat op de zoekkaart.",
+    "removed": "Verwijderd van de zoekkaart.",
+    "remove": "Verwijderen",
+    "byYou": "door jou",
+    "recent": "Laatste"
   },
   "photoPick": {
     "opening": "Openen…",
@@ -818,7 +856,8 @@
       "confirmations": "Bevestigingen",
       "reunions_helped": "Herenigingen geholpen",
       "caring_for": "Katten die je verzorgt",
-      "hearts_received": "Hartjes gekregen"
+      "hearts_received": "Hartjes gekregen",
+      "search_marks": "Zoekplekken toegevoegd"
     },
     "badge": {
       "first_sighting": {
@@ -840,6 +879,10 @@
       "tipster": {
         "name": "Tipgever",
         "desc": "Laat 5 tips of reacties achter"
+      },
+      "search_party": {
+        "name": "Zoekploeg",
+        "desc": "Zet 5 plekken op zoekkaarten"
       },
       "namer": {
         "name": "Naamgever",
