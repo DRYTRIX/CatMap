@@ -97,3 +97,8 @@ services:
       # Optional: set a Sentry DSN in the Render dashboard, then redeploy.
       - key: VITE_SENTRY_DSN
         sync: false
+      # Umami (self-hosted, cookieless): the website id from Umami → Settings → Websites.
+      # Empty = no Umami. Script URL, CSP origin and domain default to the DryTrix Umami
+      # (see frontend/Dockerfile); override them here if it moves.
+      - key: UMAMI_WEBSITE_ID
+        sync: false

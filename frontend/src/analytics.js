@@ -100,7 +100,23 @@ export function bootstrapAnalytics() {
   return { needsConsent: true };
 }
 
+/** Umami (cookieless, so no consent needed): sent now, or queued until it loads. */
+function trackUmami(event, params) {
+  if (typeof window === "undefined" || import.meta.env.DEV) return;
+  const data = params && Object.keys(params).length ? params : undefined;
+  if (window.umami?.track) {
+    try {
+      window.umami.track(event, data);
+    } catch {
+      /* analytics must never break the app */
+    }
+  } else if (Array.isArray(window.__umamiQueue) && window.__umamiQueue.length < 50) {
+    window.__umamiQueue.push([event, data]);
+  }
+}
+
 export function track(event, params = {}) {
+  trackUmami(event, params);
   if (!isAnalyticsConfigured() || !initialized || !window.gtag) return;
   window.gtag("event", event, params);
 }

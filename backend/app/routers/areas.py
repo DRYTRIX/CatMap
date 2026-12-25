@@ -141,6 +141,8 @@ def _page(*, lang: str, title: str, description: str, path: str, body: str,
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   {ld}
   <style>{CSS}</style>
+  <script src="/env-config.js"></script>
+  <script src="/umami.js"></script>
 </head>
 <body>
   <header class="top"><a class="brand" href="/">🐱 CatMap</a></header>
