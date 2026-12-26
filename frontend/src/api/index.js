@@ -880,3 +880,24 @@ export async function fetchImpact(signal) {
   const res = await fetch(`${API_BASE}/api/auth/impact`, { headers: authHeaders(), signal });
   return handle(res);
 }
+
+// Safety tips with affiliate partner links. Fetched once per page load.
+let partnersPromise = null;
+
+export function fetchPartners() {
+  if (!partnersPromise) {
+    partnersPromise = fetch(`${API_BASE}/api/partners`)
+      .then(handle)
+      .then((data) => data?.tips || [])
+      .catch(() => {
+        partnersPromise = null;
+        return [];
+      });
+  }
+  return partnersPromise;
+}
+
+/** Test hook: forget the cached partner list. */
+export function resetPartnersCache() {
+  partnersPromise = null;
+}

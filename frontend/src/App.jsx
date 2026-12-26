@@ -38,6 +38,7 @@ import { track } from "./analytics";
 import { countActiveFilters, DEFAULT_FILTERS, loadFilters, saveFilters } from "./lib/filters";
 import { AuthProvider } from "./context/AuthContext";
 import { migrateFavoritesToHearts } from "./lib/hearts";
+import { DONATE_URL } from "./lib/support";
 
 // Every "screen" reachable via a shareable/bookmarkable `?screen=` URL param.
 // Sighting/cat sheets (`s`/`c`) are handled separately since they can stack on
@@ -409,7 +410,7 @@ function AppShell() {
         map={map}
         onAdd={openAdd}
         refreshKey={refreshKey}
-        donateURL="https://buymeacoffee.com/drytrix"
+        donateURL={DONATE_URL}
         unreadCount={unreadCount}
         queueCount={queueCount}
         onNotifications={() => openScreen("notifications")}

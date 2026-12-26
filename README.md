@@ -95,6 +95,7 @@ clients should prefer `/api/v1`.
 | POST   | `/api/v1/auth/google`             | Google ID token login |
 | GET    | `/api/v1/auth/me`                 | Current account (Bearer session) |
 | POST   | `/api/v1/auth/logout`             | Revoke current session |
+| GET    | `/api/v1/partners`                | "Keep your cat safe" tips in order, with the affiliate link for slots that have one (`PARTNER_*` settings) |
 | GET    | `/api/v1/sightings/{id}`          | Full detail, including a `photos` list    |
 | PATCH  | `/api/v1/sightings/{id}`          | Edit your own sighting's description/attributes/location |
 | GET    | `/api/v1/sightings/{id}/photo`    | Primary image bytes                       |
@@ -202,6 +203,16 @@ tests + build, the Playwright e2e job, and Docker image builds.
    `CORS_ORIGINS` (backend) accordingly and redeploy. The frontend nginx proxies
    `/api` to the backend so the browser stays same-origin; add any custom frontend
    domain to `CORS_ORIGINS` only if you call the backend URL directly.
+
+**Earning a little (optional).** CatMap has no ads. On the web it asks for a
+coffee (Buy Me a Coffee) at grateful moments: right after a reunion, under
+"Your impact", on the Reunited tab and in the footer; donation prompts are
+hidden in the Android/iOS apps, as the app stores require. Next to the "keep
+your cat safe" tips (after a reunion, on reunited posts, on town pages) it can
+show affiliate links: set `PARTNER_TRACKER_URL`, `PARTNER_CATFLAP_URL` and
+`PARTNER_TAG_URL` (plus optional `*_NAME`) on `catmap-backend`. Links are
+`rel="sponsored"` with a disclosure; clicks are counted as Umami events
+`partner_click` and `support_coffee` (with a `placement`).
 
 The backend normalizes Render's `postgresql://` connection string to the
 `postgresql+psycopg://` driver form automatically (`app/database.py`).

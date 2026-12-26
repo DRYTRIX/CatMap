@@ -115,6 +115,16 @@ class Settings(BaseSettings):
     # Auth endpoint rate limit (signup / login / forgot-password).
     rate_limit_auth: str = "20/hour"
 
+    # Affiliate partner links shown next to "keep your cat safe" tips (after a
+    # reunion, on reunited posts and on town pages). Each slot is optional: an
+    # empty URL shows the tip without a link. Only https:// URLs are used.
+    partner_tracker_url: str = ""
+    partner_tracker_name: str = ""
+    partner_catflap_url: str = ""
+    partner_catflap_name: str = ""
+    partner_tag_url: str = ""
+    partner_tag_name: str = ""
+
     @property
     def google_client_id_list(self) -> list[str]:
         return [c.strip() for c in self.google_client_ids.split(",") if c.strip()]

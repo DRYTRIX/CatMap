@@ -22,6 +22,7 @@ from ..area_text import COUNTRIES, CSS, MONTHS, T
 from ..config import get_settings
 from ..database import get_db
 from ..models import Sighting
+from ..partners import DONATE_URL, TIPS, partner_links
 
 router = APIRouter(tags=["areas"])
 settings = get_settings()
@@ -151,9 +152,33 @@ def _page(*, lang: str, title: str, description: str, path: str, body: str,
   </main>
   <footer><a href="/lost-cats{suffix}">{esc(T[lang]["all_towns"])}</a>
     · <a href="/about">About</a> · <a href="/privacy.html">Privacy</a>
+    <p class="support">{esc(T[lang]["support"])}
+      <a href="{DONATE_URL}" rel="noopener" target="_blank" data-umami-event="support_coffee"
+         data-umami-event-placement="town_page">{esc(T[lang]["support_link"])}</a></p>
     <p class="osm">{esc(T[lang]["osm"])}</p></footer>
 </body>
 </html>"""
+
+
+def _safety(tx: dict) -> str:
+    """"Keep your cat safe" tips, with affiliate partner links when configured."""
+    links = partner_links()
+    out = [f'    <h2>{esc(tx["safe_title"])}</h2>', '    <ul class="safe">']
+    for key in TIPS:
+        item = f"      <li>{esc(tx['safe'][key])}"
+        if key in links:
+            name = links[key]["name"] or tx["partner_default"][key]
+            item += (
+                f' <a href="{esc(links[key]["url"])}" rel="sponsored noopener" target="_blank"'
+                f' data-umami-event="partner_click" data-umami-event-partner="{key}"'
+                f' data-umami-event-placement="town_page">'
+                f'{esc(tx["partner_see"].format(name=name))}</a>'
+            )
+        out.append(item + "</li>")
+    out.append("    </ul>")
+    if links:
+        out.append(f'    <p class="note">{esc(tx["partner_note"])}</p>')
+    return "\n".join(out)
 
 
 def _card(s: Sighting, *, lang: str, line: str, title: str, quote: str | None = None) -> str:
@@ -291,6 +316,7 @@ def area_page(
     parts.append(f'    <h2>{esc(tx["tips_title"].format(place=place))}</h2>\n    <ol class="tips">')
     parts += [f"      <li>{esc(tip)}</li>" for tip in tx["tips"]]
     parts.append("    </ol>")
+    parts.append(_safety(tx))
 
     near = sorted(
         (

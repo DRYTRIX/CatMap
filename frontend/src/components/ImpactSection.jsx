@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fetchImpact } from "../api";
+import SupportCard from "./SupportCard";
 
 export const BADGE_ICONS = {
   first_sighting: "📸",
@@ -75,6 +76,7 @@ export default function ImpactSection() {
           </li>
         ))}
       </ul>
+      <SupportCard placement="impact" dismissible />
     </section>
   );
 }

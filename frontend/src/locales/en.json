@@ -36,9 +36,10 @@
     "about": "About",
     "github": "GitHub",
     "privacy": "Privacy",
-    "analytics": "Anonymous usage analytics with your consent — no personal data collected.",
+    "analytics": "Cookie-free visit counts; Google Analytics only with your consent.",
     "mapCopyright": "Map ©",
-    "language": "Language"
+    "language": "Language",
+    "support": "Support CatMap"
   },
   "bottomNav": {
     "label": "Main navigation"
@@ -954,5 +955,54 @@
         "desc": "Look at cats spotted nearby every day and update your post. Many cats come home after weeks."
       }
     }
+  },
+  "safety": {
+    "title": "Keep your cat safe",
+    "titleAfter": "Keep them safe from now on",
+    "see": "See {{name}}",
+    "disclosure": "Affiliate links: CatMap may earn a small commission, at no extra cost to you. It helps keep CatMap free.",
+    "tips": {
+      "tracker": {
+        "title": "GPS tracker.",
+        "text": "On a safety collar it shows where your cat roams, and finds them fast if they don't come home.",
+        "product": "GPS trackers"
+      },
+      "chip": {
+        "title": "Microchip registration.",
+        "text": "Check that the chip is registered with your current phone number. It's the first thing a vet or shelter checks."
+      },
+      "catflap": {
+        "title": "Microchip cat flap.",
+        "text": "It only opens for your own cat, and can keep them in at night.",
+        "product": "microchip cat flaps"
+      },
+      "tag": {
+        "title": "ID tag.",
+        "text": "Your phone number on the collar lets a neighbour call you straight away.",
+        "product": "ID tags"
+      }
+    }
+  },
+  "support": {
+    "label": "Support CatMap",
+    "text": "CatMap is free and has no ads. If it helped you, a coffee keeps the servers running.",
+    "reunited": "Every one of these cats found its way home with help from neighbours on CatMap. A coffee keeps it free for the next one.",
+    "button": "Buy us a coffee",
+    "notNow": "Not now"
+  },
+  "reunion": {
+    "owner": {
+      "title": "Welcome home!",
+      "titleNamed": "Welcome home, {{name}}!",
+      "text": "That's the best news. Your post now shows that your cat is home, and everyone who helped can see it."
+    },
+    "finder": {
+      "title": "Back with its owner!",
+      "titleNamed": "{{name}} is back with its owner!",
+      "text": "Thank you for looking after this cat and finding its family. That's what CatMap is for."
+    },
+    "share": "Share the good news",
+    "support": "CatMap is free and has no ads. If it helped bring them home, a coffee keeps it running for the next cat.",
+    "done": "Done"
   }
 }

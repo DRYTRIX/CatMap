@@ -25,6 +25,8 @@ import MissingNearby from "./MissingNearby";
 import MissingMatches from "./MissingMatches";
 import OwnerChecklist from "./OwnerChecklist";
 import SearchSection from "./SearchSection";
+import ReunionCelebration from "./ReunionCelebration";
+import SafetyTips from "./SafetyTips";
 import ReportSheet from "./ReportSheet";
 import SimilarSheet from "./SimilarSheet";
 // Lazy-loaded: pulls jspdf / html-to-image / qrcode / map compositor out of the
@@ -106,6 +108,8 @@ export default function SightingSheet({
   const [linking, setLinking] = useState(false);
   const [address, setAddress] = useState(null);
   const [posterOpen, setPosterOpen] = useState(false);
+  // After closing a post with a happy ending: { name, finder }.
+  const [celebrate, setCelebrate] = useState(null);
   const mine = Boolean(data?.is_mine);
 
   useEffect(() => {
@@ -371,9 +375,19 @@ export default function SightingSheet({
           storyPublic: foundStoryPublic && happyOutcome,
         });
         track("sighting_found");
-        toast.success(t("sighting.foundSuccess"));
         onChanged?.();
-        onClose();
+        const finder = data?.kind === "found";
+        const reunited = finder
+          ? foundOutcome === "owner_found"
+          : foundOutcome === "returned_home" || foundOutcome === "found_by_others";
+        if (reunited) {
+          track("reunion_celebration", { role: finder ? "finder" : "owner" });
+          setBusy(false);
+          setCelebrate({ name: data?.cat_name || "", finder });
+        } else {
+          toast.success(t("sighting.foundSuccess"));
+          onClose();
+        }
       } else if (action === "delete") {
         await deleteSighting(id);
         track("sighting_delete");
@@ -457,6 +471,9 @@ export default function SightingSheet({
               onPoster={() => setPosterOpen(true)}
               onShare={onShare}
             />
+          )}
+          {isMissing && mine && isFound && data.found_outcome !== "deceased" && (
+            <SafetyTips placement="reunited_post" title={t("safety.titleAfter")} />
           )}
           {isMissing && !isFound && (
             <MissingNearby
@@ -769,6 +786,18 @@ export default function SightingSheet({
         onConfirm={handleConfirmAction}
         onCancel={() => setConfirmAction(null)}
       />
+
+      {celebrate && (
+        <ReunionCelebration
+          name={celebrate.name}
+          finder={celebrate.finder}
+          onShare={onShare}
+          onClose={() => {
+            setCelebrate(null);
+            onClose();
+          }}
+        />
+      )}
 
       {similarOpen && (
         <SimilarSheet
