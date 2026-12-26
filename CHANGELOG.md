@@ -5,6 +5,9 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Home page: the crawlable intro now links to *Lost and found cats by town* (`/lost-cats`), with a line for people looking for a missing cat, so search engines find the town pages from the home page and not only through the sitemap. The DryTrix links name Seam(De)Stress correctly and include PatternSoft.
+
 ### Added
 - Umami visit counting (self-hosted, cookieless, so no consent banner; respects Do Not Track) on the app, the About and Privacy pages and the town pages, next to the optional GA4. App events (`add_sighting_complete`, `donate_click`, `search_mark_add`, ...) go to Umami too, so Marketing-HUB can show CatMap's funnel. Set `UMAMI_WEBSITE_ID` on the frontend service; the script URL, CSP origin and domain default to the DryTrix Umami (`UMAMI_SCRIPT_URL`, `UMAMI_ORIGIN`, `UMAMI_DOMAINS`). Privacy page updated.
 - "What to do now" checklist for owners on their own missing-cat post: nine steps that find most lost cats (search the house, ask neighbours to check sheds, check the chip registration, call vets and shelters, posters, share, search at dusk, familiar smells, keep checking sightings), grouped *Right away / Today / Keep going*, with progress. "Make a poster" and "Share" open directly. Kept on the device.
