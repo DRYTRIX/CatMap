@@ -36,9 +36,10 @@
     "about": "À propos",
     "github": "GitHub",
     "privacy": "Confidentialité",
-    "analytics": "Analytique anonyme avec votre consentement — aucune donnée personnelle collectée.",
+    "analytics": "Visites comptées sans cookies ; Google Analytics seulement avec votre accord.",
     "mapCopyright": "Carte ©",
-    "language": "Langue"
+    "language": "Langue",
+    "support": "Soutenir CatMap"
   },
   "bottomNav": {
     "label": "Navigation principale"
@@ -954,5 +955,54 @@
         "desc": "Regardez chaque jour les chats vus aux alentours et mettez votre annonce à jour. Beaucoup de chats rentrent après des semaines."
       }
     }
+  },
+  "safety": {
+    "title": "Protégez votre chat",
+    "titleAfter": "Protégez-le à partir de maintenant",
+    "see": "Voir {{name}}",
+    "disclosure": "Liens affiliés : CatMap peut toucher une petite commission, sans frais pour vous. Cela aide à garder CatMap gratuit.",
+    "tips": {
+      "tracker": {
+        "title": "Traceur GPS.",
+        "text": "Sur un collier de sécurité, il montre où votre chat se promène, et le retrouve vite s'il ne rentre pas.",
+        "product": "traceurs GPS"
+      },
+      "chip": {
+        "title": "Enregistrement de la puce.",
+        "text": "Vérifiez que la puce est enregistrée avec votre numéro actuel. C'est la première chose que vérifie un vétérinaire ou un refuge."
+      },
+      "catflap": {
+        "title": "Chatière à puce.",
+        "text": "Elle ne s'ouvre que pour votre chat, et peut le garder à l'intérieur la nuit.",
+        "product": "chatières à puce"
+      },
+      "tag": {
+        "title": "Médaille d'identité.",
+        "text": "Votre numéro sur le collier permet à un voisin de vous appeler tout de suite.",
+        "product": "médailles d'identité"
+      }
+    }
+  },
+  "support": {
+    "label": "Soutenir CatMap",
+    "text": "CatMap est gratuit et sans publicité. S'il vous a aidé, un café fait tourner les serveurs.",
+    "reunited": "Tous ces chats sont rentrés chez eux grâce à des voisins sur CatMap. Un café le garde gratuit pour le suivant.",
+    "button": "Offrez-nous un café",
+    "notNow": "Pas maintenant"
+  },
+  "reunion": {
+    "owner": {
+      "title": "Bienvenue à la maison !",
+      "titleNamed": "Bienvenue à la maison, {{name}} !",
+      "text": "La meilleure des nouvelles. Votre annonce indique maintenant que votre chat est rentré, et tous ceux qui ont aidé le voient."
+    },
+    "finder": {
+      "title": "De retour chez son propriétaire !",
+      "titleNamed": "{{name}} est de retour chez son propriétaire !",
+      "text": "Merci d'avoir pris soin de ce chat et d'avoir retrouvé sa famille. C'est pour ça que CatMap existe."
+    },
+    "share": "Partager la bonne nouvelle",
+    "support": "CatMap est gratuit et sans publicité. S'il a aidé à le ramener, un café le fait tourner pour le prochain chat.",
+    "done": "Terminé"
   }
 }

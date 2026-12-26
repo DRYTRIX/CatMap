@@ -74,6 +74,20 @@ services:
         value: CatMap <noreply@catmap.drytrix.com>
       - key: SESSION_TTL_DAYS
         value: "90"
+      # Affiliate partner links next to the "keep your cat safe" tips
+      # (https only; empty = tip without a link). Names are optional.
+      - key: PARTNER_TRACKER_URL
+        sync: false
+      - key: PARTNER_TRACKER_NAME
+        sync: false
+      - key: PARTNER_CATFLAP_URL
+        sync: false
+      - key: PARTNER_CATFLAP_NAME
+        sync: false
+      - key: PARTNER_TAG_URL
+        sync: false
+      - key: PARTNER_TAG_NAME
+        sync: false
 
   - type: web
     name: catmap-frontend

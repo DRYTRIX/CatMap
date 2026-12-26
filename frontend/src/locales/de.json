@@ -36,9 +36,10 @@
     "about": "Über uns",
     "github": "GitHub",
     "privacy": "Datenschutz",
-    "analytics": "Anonyme Nutzungsanalyse mit Ihrer Zustimmung — keine personenbezogenen Daten.",
+    "analytics": "Besuche werden ohne Cookies gezählt; Google Analytics nur mit deiner Zustimmung.",
     "mapCopyright": "Karte ©",
-    "language": "Sprache"
+    "language": "Sprache",
+    "support": "CatMap unterstützen"
   },
   "bottomNav": {
     "label": "Hauptnavigation"
@@ -954,5 +955,54 @@
         "desc": "Schau jeden Tag nach Katzen, die in der Nähe gesehen wurden, und aktualisiere deine Meldung. Viele Katzen kommen nach Wochen zurück."
       }
     }
+  },
+  "safety": {
+    "title": "So bleibt deine Katze sicher",
+    "titleAfter": "So bleibt sie ab jetzt sicher",
+    "see": "{{name}} ansehen",
+    "disclosure": "Affiliate-Links: CatMap erhält eventuell eine kleine Provision, ohne Mehrkosten für dich. Das hilft, CatMap kostenlos zu halten.",
+    "tips": {
+      "tracker": {
+        "title": "GPS-Tracker.",
+        "text": "Am Sicherheitshalsband zeigt er, wo deine Katze unterwegs ist, und findet sie schnell, wenn sie nicht heimkommt.",
+        "product": "GPS-Tracker"
+      },
+      "chip": {
+        "title": "Chip-Registrierung.",
+        "text": "Prüfe, ob der Chip mit deiner aktuellen Telefonnummer registriert ist. Das prüft ein Tierarzt oder Tierheim zuerst."
+      },
+      "catflap": {
+        "title": "Mikrochip-Katzenklappe.",
+        "text": "Sie öffnet sich nur für deine eigene Katze und kann sie nachts drinnen lassen.",
+        "product": "Mikrochip-Katzenklappen"
+      },
+      "tag": {
+        "title": "Adressanhänger.",
+        "text": "Deine Telefonnummer am Halsband, und ein Nachbar kann dich sofort anrufen.",
+        "product": "Adressanhänger"
+      }
+    }
+  },
+  "support": {
+    "label": "CatMap unterstützen",
+    "text": "CatMap ist kostenlos und werbefrei. Hat es dir geholfen? Ein Kaffee hält die Server am Laufen.",
+    "reunited": "Jede dieser Katzen fand mit Hilfe von Nachbarn auf CatMap nach Hause. Ein Kaffee hält es kostenlos für die nächste.",
+    "button": "Spendier uns einen Kaffee",
+    "notNow": "Nicht jetzt"
+  },
+  "reunion": {
+    "owner": {
+      "title": "Willkommen zu Hause!",
+      "titleNamed": "Willkommen zu Hause, {{name}}!",
+      "text": "Die beste Nachricht. Deine Meldung zeigt jetzt, dass deine Katze wieder da ist, und alle, die geholfen haben, sehen es."
+    },
+    "finder": {
+      "title": "Zurück bei den Besitzern!",
+      "titleNamed": "{{name}} ist zurück bei den Besitzern!",
+      "text": "Danke, dass du dich um diese Katze gekümmert und ihre Familie gefunden hast. Genau dafür gibt es CatMap."
+    },
+    "share": "Die gute Nachricht teilen",
+    "support": "CatMap ist kostenlos und werbefrei. Hat es geholfen, sie heimzubringen? Ein Kaffee hält es am Laufen für die nächste Katze.",
+    "done": "Fertig"
   }
 }

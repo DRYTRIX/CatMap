@@ -3053,3 +3053,88 @@ input[type="range"] {
     transition: none;
   }
 }
+
+/* ---------- Safety tips (affiliate partners) and support cards ---------- */
+.safety-tips {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md, 12px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.safety-tips h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.safety-tips ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.safety-tips li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.safety-icon {
+  flex: none;
+  width: 1.5em;
+  text-align: center;
+}
+.safety-link {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.safety-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.support-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--amber-600, #d97706);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+.support-card-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.support-card-body p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.support-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.support-card-actions .btn {
+  text-decoration: none;
+}
+
+.reunion-hero {
+  font-size: 2.6rem;
+  text-align: center;
+  margin: 4px 0 8px;
+}
+.reunion-text {
+  text-align: center;
+  margin: 0 0 12px;
+}
+.reunion-share {
+  margin-bottom: 4px;
+}
+.reunion-actions {
+  margin-top: 8px;
+}

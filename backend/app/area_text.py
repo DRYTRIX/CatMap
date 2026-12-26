@@ -55,6 +55,13 @@ T = {
         "unnamed": "Missing cat",
         "a_cat": "Cat",
         "osm": "Place names © OpenStreetMap contributors",
+        "safe_title": "Keep your cat safe",
+        "safe": {"tracker": "A GPS tracker on a safety collar shows where your cat roams, and finds them fast if they don't come home.", "chip": "Check that the microchip is registered, with your current phone number. It's the first thing a vet or shelter checks.", "catflap": "A microchip cat flap only opens for your own cat, and can keep them in at night.", "tag": "A collar tag with your phone number lets a neighbour call you straight away."},
+        "partner_default": {"tracker": "GPS trackers", "catflap": "Microchip cat flaps", "tag": "ID tags"},
+        "partner_see": "See {name}",
+        "partner_note": "Affiliate links: CatMap may earn a small commission, at no extra cost to you. It helps keep CatMap free.",
+        "support": "CatMap is free and has no ads.",
+        "support_link": "Buy us a coffee",
     },
     "nl": {
         "title": "Vermiste en gevonden katten in {place}",
@@ -91,6 +98,13 @@ T = {
         "unnamed": "Vermiste kat",
         "a_cat": "Kat",
         "osm": "Plaatsnamen © OpenStreetMap-bijdragers",
+        "safe_title": "Hou je kat veilig",
+        "safe": {"tracker": "Een gps-tracker aan een veiligheidshalsband toont waar je kat rondzwerft, en vindt ze snel terug als ze niet thuiskomen.", "chip": "Controleer of de chip geregistreerd is, met je huidige telefoonnummer. Dat is het eerste wat een dierenarts of asiel nakijkt.", "catflap": "Een kattenluik met chipherkenning gaat alleen open voor je eigen kat, en kan ze 's nachts binnenhouden.", "tag": "Een penning met je telefoonnummer aan de halsband laat een buur je meteen bellen."},
+        "partner_default": {"tracker": "Gps-trackers", "catflap": "Kattenluiken met chip", "tag": "Naampenningen"},
+        "partner_see": "Bekijk {name}",
+        "partner_note": "Affiliatelinks: CatMap kan een kleine commissie krijgen, zonder extra kosten voor jou. Zo blijft CatMap gratis.",
+        "support": "CatMap is gratis en zonder advertenties.",
+        "support_link": "Trakteer ons op een koffie",
     },
     "fr": {
         "title": "Chats perdus et trouvés à {place}",
@@ -127,6 +141,13 @@ T = {
         "unnamed": "Chat perdu",
         "a_cat": "Chat",
         "osm": "Noms de lieux © contributeurs OpenStreetMap",
+        "safe_title": "Protégez votre chat",
+        "safe": {"tracker": "Un traceur GPS sur un collier de sécurité montre où votre chat se promène, et le retrouve vite s'il ne rentre pas.", "chip": "Vérifiez que la puce est enregistrée, avec votre numéro de téléphone actuel. C'est la première chose que vérifie un vétérinaire ou un refuge.", "catflap": "Une chatière à puce ne s'ouvre que pour votre chat, et peut le garder à l'intérieur la nuit.", "tag": "Une médaille avec votre numéro de téléphone permet à un voisin de vous appeler tout de suite."},
+        "partner_default": {"tracker": "Traceurs GPS", "catflap": "Chatières à puce", "tag": "Médailles d'identité"},
+        "partner_see": "Voir {name}",
+        "partner_note": "Liens affiliés : CatMap peut toucher une petite commission, sans frais pour vous. Cela aide à garder CatMap gratuit.",
+        "support": "CatMap est gratuit et sans publicité.",
+        "support_link": "Offrez-nous un café",
     },
     "de": {
         "title": "Vermisste und gefundene Katzen in {place}",
@@ -163,6 +184,13 @@ T = {
         "unnamed": "Vermisste Katze",
         "a_cat": "Katze",
         "osm": "Ortsnamen © OpenStreetMap-Mitwirkende",
+        "safe_title": "So bleibt deine Katze sicher",
+        "safe": {"tracker": "Ein GPS-Tracker am Sicherheitshalsband zeigt, wo deine Katze unterwegs ist, und findet sie schnell, wenn sie nicht heimkommt.", "chip": "Prüfe, ob der Mikrochip registriert ist, mit deiner aktuellen Telefonnummer. Das prüft ein Tierarzt oder Tierheim zuerst.", "catflap": "Eine Mikrochip-Katzenklappe öffnet sich nur für deine Katze und kann sie nachts drinnen lassen.", "tag": "Eine Marke mit deiner Telefonnummer am Halsband, und ein Nachbar kann dich sofort anrufen."},
+        "partner_default": {"tracker": "GPS-Tracker", "catflap": "Mikrochip-Katzenklappen", "tag": "Adressanhänger"},
+        "partner_see": "{name} ansehen",
+        "partner_note": "Affiliate-Links: CatMap erhält eventuell eine kleine Provision, ohne Mehrkosten für dich. Das hilft, CatMap kostenlos zu halten.",
+        "support": "CatMap ist kostenlos und werbefrei.",
+        "support_link": "Spendier uns einen Kaffee",
     },
 }
 
@@ -190,6 +218,8 @@ h2{margin:1.6em 0 .6em;font-size:1.25rem}
 .card p{margin:4px 0 0;font-size:14px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .card .quote{font-style:italic}
 .tips{padding-left:1.2em}.tips li{margin:.4em 0}
+.safe{padding-left:1.2em}.safe li{margin:.4em 0}.safe a{font-weight:600;white-space:nowrap}
+.note{color:var(--muted);font-size:13px}
 .towns{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .towns li{border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .towns a{color:var(--ink);font-weight:600}.towns small{color:var(--muted)}

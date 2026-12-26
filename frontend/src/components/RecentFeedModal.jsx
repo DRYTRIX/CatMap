@@ -10,6 +10,7 @@ import Modal from "./Modal";
 import { useToast } from "./Toast";
 import { sightingTitle } from "../lib/sightingTitle";
 import KindBadge from "./KindBadge";
+import SupportCard from "./SupportCard";
 
 const TABS = [
   { id: "all", kind: "", status: "active" },
@@ -193,6 +194,9 @@ export default function RecentFeedModal({ onClose, onSelect }) {
           <span aria-hidden="true">🏠 </span>
           {t("recentFeed.reunitedCount", { count: reunited })}
         </p>
+      )}
+      {tab === "reunited" && reunited > 0 && (
+        <SupportCard placement="reunited_feed" dismissible message={t("support.reunited")} />
       )}
 
       {items === null && (

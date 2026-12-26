@@ -36,9 +36,10 @@
     "about": "Over ons",
     "github": "GitHub",
     "privacy": "Privacy",
-    "analytics": "Anonieme gebruiksstatistieken met jouw toestemming — geen persoonsgegevens verzameld.",
+    "analytics": "Bezoeken tellen zonder cookies; Google Analytics alleen met je toestemming.",
     "mapCopyright": "Kaart ©",
-    "language": "Taal"
+    "language": "Taal",
+    "support": "Steun CatMap"
   },
   "bottomNav": {
     "label": "Hoofdnavigatie"
@@ -954,5 +955,54 @@
         "desc": "Bekijk elke dag de katten die in de buurt gezien zijn en werk je melding bij. Veel katten komen na weken terug."
       }
     }
+  },
+  "safety": {
+    "title": "Hou je kat veilig",
+    "titleAfter": "Hou ze vanaf nu veilig",
+    "see": "Bekijk {{name}}",
+    "disclosure": "Affiliatelinks: CatMap kan een kleine commissie krijgen, zonder extra kosten voor jou. Zo blijft CatMap gratis.",
+    "tips": {
+      "tracker": {
+        "title": "Gps-tracker.",
+        "text": "Aan een veiligheidshalsband toont hij waar je kat rondzwerft, en vind je ze snel terug als ze niet thuiskomen.",
+        "product": "gps-trackers"
+      },
+      "chip": {
+        "title": "Chipregistratie.",
+        "text": "Controleer of de chip geregistreerd is met je huidige telefoonnummer. Dat is het eerste wat een dierenarts of asiel nakijkt."
+      },
+      "catflap": {
+        "title": "Kattenluik met chip.",
+        "text": "Het gaat alleen open voor je eigen kat, en kan ze 's nachts binnenhouden.",
+        "product": "kattenluiken met chip"
+      },
+      "tag": {
+        "title": "Naampenning.",
+        "text": "Je telefoonnummer aan de halsband laat een buur je meteen bellen.",
+        "product": "naampenningen"
+      }
+    }
+  },
+  "support": {
+    "label": "Steun CatMap",
+    "text": "CatMap is gratis en zonder advertenties. Heeft het je geholpen? Met een koffie blijven de servers draaien.",
+    "reunited": "Al deze katten vonden de weg naar huis met hulp van buren op CatMap. Met een koffie blijft het gratis voor de volgende.",
+    "button": "Trakteer ons op een koffie",
+    "notNow": "Niet nu"
+  },
+  "reunion": {
+    "owner": {
+      "title": "Welkom thuis!",
+      "titleNamed": "Welkom thuis, {{name}}!",
+      "text": "Het beste nieuws. Je melding toont nu dat je kat weer thuis is, en iedereen die hielp kan het zien."
+    },
+    "finder": {
+      "title": "Terug bij de eigenaar!",
+      "titleNamed": "{{name}} is terug bij de eigenaar!",
+      "text": "Bedankt om voor deze kat te zorgen en zijn familie te vinden. Daar is CatMap voor."
+    },
+    "share": "Deel het goede nieuws",
+    "support": "CatMap is gratis en zonder advertenties. Hielp het om ze thuis te krijgen? Met een koffie blijft het draaien voor de volgende kat.",
+    "done": "Klaar"
   }
 }

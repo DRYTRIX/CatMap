@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { track } from "../analytics";
+import { DONATE_URL, canAskForSupport } from "../lib/support";
 
 const SITE_URL = "https://drytrix.com";
 const GITHUB_URL = "https://github.com/DRYTRIX/CatMap";
@@ -30,6 +32,21 @@ export default function Footer() {
           ·
         </span>
         <a href="/privacy.html">{t("footer.privacy")}</a>
+        {canAskForSupport() && (
+          <>
+            <span className="site-footer-sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("footer_coffee")}
+            >
+              {t("footer.support")}
+            </a>
+          </>
+        )}
         {/* Hidden on phones: the consent banner and privacy page say the same. */}
         <span className="site-footer-sep site-footer-wide" aria-hidden="true">
           ·

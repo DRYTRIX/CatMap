@@ -7,6 +7,7 @@ import { getTheme, setTheme, watchSystemTheme } from "../lib/theme";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faPiggyBank, faSun, faMoon, faBell, faGear } from "@fortawesome/free-solid-svg-icons";
+import { canAskForSupport } from "../lib/support";
 
 /** Solid site header: brand + counts, search, and the Add action. */
 export default function Header({
@@ -103,13 +104,13 @@ export default function Header({
         >
           <FontAwesomeIcon icon={theme === "dark" ? faSun : faMoon} />
         </button>
-        {donateURL && (
+        {donateURL && canAskForSupport() && (
           <button
             type="button"
             className="btn btn-primary add-btn donate-btn"
             aria-label={t("header.donate")}
             onClick={() => {
-              track("donate_click");
+              track("donate_click", { placement: "header" });
               window.open(donateURL, "_blank", "noopener,noreferrer");
             }}
           >

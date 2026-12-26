@@ -28,6 +28,7 @@ from .routers import (
     hearts,
     issues,
     notifications,
+    partners,
     search,
     share,
     sightings,
@@ -142,6 +143,7 @@ for api_prefix, in_schema in (("/api", True), ("/api/v1", False)):
     app.include_router(cats.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(care.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(search.router, prefix=api_prefix, include_in_schema=in_schema)
+    app.include_router(partners.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(watches.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(hearts.router, prefix=api_prefix, include_in_schema=in_schema)
     app.include_router(auth.router, prefix=api_prefix, include_in_schema=in_schema)
