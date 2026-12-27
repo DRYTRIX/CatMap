@@ -1,5 +1,7 @@
 """Area pages (/lost-cats), the sitemap and the town lookup."""
 
+from xml.etree import ElementTree
+
 import httpx
 
 from app import places
@@ -107,6 +109,13 @@ def test_index_and_sitemap(client):
     assert "/lost-cats/lier-be</loc>" in xml.text
     assert "3 cats" in index and "1 cat<" in index
     assert "duffel-be" not in xml.text  # too few posts to list
+    # every language version is listed, with hreflang alternates
+    assert "/lost-cats/lier-be?lang=nl</loc>" in xml.text
+    assert "/lost-cats?lang=fr</loc>" in xml.text
+    de_links = xml.text.count('hreflang="de" href="')
+    assert de_links >= 8 and de_links % 4 == 0  # each translated page: 4 entries, 4 alternates
+    assert "/about?lang=" not in xml.text  # only the area pages are translated server-side
+    ElementTree.fromstring(xml.text)  # well-formed
 
 
 def test_moving_a_post_clears_its_town(client):
