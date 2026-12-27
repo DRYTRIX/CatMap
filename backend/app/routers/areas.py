@@ -401,21 +401,35 @@ def area_index(
 @router.get("/sitemap.xml")
 def sitemap(db: Session = Depends(get_db)) -> Response:
     site = _site()
-    urls = [(f"{site}/", "daily", "1.0"), (f"{site}/about", "monthly", "0.7"),
-            (f"{site}/lost-cats", "daily", "0.8"), (f"{site}/privacy.html", "monthly", "0.3")]
-    urls += [
-        (f"{site}/lost-cats/{a['slug']}", "daily", "0.7")
+    # (path, changefreq, priority, has a page per language)
+    pages = [("/", "daily", "1.0", False), ("/about", "monthly", "0.7", False),
+             ("/lost-cats", "daily", "0.8", True), ("/privacy.html", "monthly", "0.3", False)]
+    pages += [
+        (f"/lost-cats/{a['slug']}", "daily", "0.7", True)
         for a in sorted(_areas(db), key=lambda a: -a["count"])
         if a["count"] >= INDEX_MIN_POSTS
     ]
-    body = "".join(
-        f"  <url><loc>{esc(loc)}</loc><changefreq>{freq}</changefreq>"
-        f"<priority>{prio}</priority></url>\n"
-        for loc, freq, prio in urls
-    )
+
+    def lang_url(path: str, code: str) -> str:
+        return f"{site}{path}" + ("" if code == "en" else f"?lang={code}")
+
+    body = ""
+    for path, freq, prio, per_lang in pages:
+        # Area pages exist in every language (?lang=xx); list each one with its alternates
+        # so search engines find the Dutch, French and German pages, not only English.
+        alternates = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{code}" href="{esc(lang_url(path, code))}"/>'
+            for code in LANGS
+        ) if per_lang else ""
+        for code in (LANGS if per_lang else ("en",)):
+            body += (
+                f"  <url><loc>{esc(lang_url(path, code))}</loc>{alternates}"
+                f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>\n"
+            )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         f"{body}</urlset>\n"
     )
     return Response(xml, media_type="application/xml", headers={"Cache-Control": CACHE})
