@@ -14,8 +14,9 @@ export default function Footer() {
       <div className="site-footer-inner">
         <span>
           {t("footer.by")}{" "}
-          <a href={SITE_URL} target="_blank" rel="noopener noreferrer">
-            DRYTRIX
+          <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="site-footer-brand">
+            <img src="/drytrix-mark.svg" alt="" width="16" height="16" />
+            DryTrix
           </a>
         </span>
         <span className="site-footer-sep" aria-hidden="true">

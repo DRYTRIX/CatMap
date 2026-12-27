@@ -617,6 +617,15 @@ a.btn {
   text-decoration: none;
   font-weight: 600;
 }
+.site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.site-footer-brand img {
+  display: block;
+  border-radius: 3px;
+}
 .site-footer a:hover {
   text-decoration: underline;
 }
