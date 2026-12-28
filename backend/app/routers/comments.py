@@ -20,6 +20,7 @@ from ..config import get_settings
 from ..database import get_db
 from ..deps import no_cache
 from ..identity import Identity, optional_identity, writable_identity
+from ..location_privacy import shown_position
 from ..models import Comment, CommentReport, Sighting
 from ..notifications import notify_comment_reported
 from ..ratelimit import limiter
@@ -51,15 +52,18 @@ def _clean_text(text: str | None) -> str:
 
 
 def _comment_out(c: Comment, tokens: frozenset[str] | None) -> CommentOut:
+    is_mine = bool(tokens and c.device_token in tokens)
+    # A tip's spot is blurred for everyone but its author, like a post's.
+    lat, lng = shown_position(c, is_mine=is_mine)
     return CommentOut(
         id=c.id,
         sighting_id=c.sighting_id,
         text=c.text,
-        lat=c.lat,
-        lng=c.lng,
+        lat=lat,
+        lng=lng,
         created_at=c.created_at,
         edited_at=c.edited_at,
-        is_mine=bool(tokens and c.device_token in tokens),
+        is_mine=is_mine,
     )
 
 

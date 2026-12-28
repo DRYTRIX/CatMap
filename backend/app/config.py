@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     rate_limit_export: str = "20/hour"
     max_export_rows: int = 5000
 
+    # Location privacy: the public map shows each post this many metres (at most, and
+    # at least a third of it) away from the real spot, so nobody can walk up to a cat
+    # or a poster's home. The poster and moderators still see the real spot. 0 = off.
+    location_blur_meters: int = 250
+
     # Moderation: hide a sighting once it reaches this many distinct reports.
     auto_hide_threshold: int = 3
 

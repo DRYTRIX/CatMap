@@ -627,7 +627,7 @@
     "typeFound": "Chats trouvés"
   },
   "locationPicker": {
-    "hint": "Touchez la carte ou faites glisser le repère pour définir le lieu.",
+    "hint": "Touchez la carte ou faites glisser le repère pour définir le lieu. Les autres voient l’endroit décalé de 250 m au plus, pour protéger le chat.",
     "locating": "Localisation…",
     "myLocation": "Ma position",
     "selected": "Sélectionné : {{lat}}, {{lng}}"

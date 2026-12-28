@@ -627,7 +627,7 @@
     "typeFound": "Gefundene Katzen"
   },
   "locationPicker": {
-    "hint": "Tippe auf die Karte oder ziehe die Nadel, um den Ort festzulegen.",
+    "hint": "Tippe auf die Karte oder ziehe die Nadel, um den Ort festzulegen. Andere sehen den Ort um bis zu 250 m verschoben, damit die Katze sicher bleibt.",
     "locating": "Standort wird ermittelt…",
     "myLocation": "Mein Standort",
     "selected": "Ausgewählt: {{lat}}, {{lng}}"

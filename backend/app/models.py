@@ -34,6 +34,10 @@ class Sighting(Base):
     )
     lat: Mapped[float] = mapped_column(Float, nullable=False)
     lng: Mapped[float] = mapped_column(Float, nullable=False)
+    # Where the public map shows it: the real spot moved up to LOCATION_BLUR_METERS
+    # (set automatically, see app/location_privacy.py).
+    public_lat: Mapped[float] = mapped_column(Float, nullable=False)
+    public_lng: Mapped[float] = mapped_column(Float, nullable=False)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     photo: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
@@ -135,6 +139,8 @@ class Sighting(Base):
     __table_args__ = (
         Index("ix_sightings_lat", "lat"),
         Index("ix_sightings_lng", "lng"),
+        Index("ix_sightings_public_lat", "public_lat"),
+        Index("ix_sightings_public_lng", "public_lng"),
         Index("ix_sightings_status", "status"),
         Index("ix_sightings_kind", "kind"),
         Index("ix_sightings_created_at", "created_at"),
@@ -273,6 +279,8 @@ class Comment(Base):
     text: Mapped[str] = mapped_column(Text, nullable=False)
     lat: Mapped[float | None] = mapped_column(Float, nullable=True)
     lng: Mapped[float | None] = mapped_column(Float, nullable=True)
+    public_lat: Mapped[float | None] = mapped_column(Float, nullable=True)
+    public_lng: Mapped[float | None] = mapped_column(Float, nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="visible", nullable=False)
     reports_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
@@ -661,3 +669,8 @@ class SearchMark(Base):
     )
 
     __table_args__ = (Index("ix_search_marks_sighting_time", "sighting_id", "created_at"),)
+
+
+from .location_privacy import register as _register_location_privacy  # noqa: E402
+
+_register_location_privacy(Sighting, Comment)

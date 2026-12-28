@@ -127,8 +127,8 @@ def _profile(
         "sightings": [
             CatProfileSighting(
                 id=s.id,
-                lat=s.lat,
-                lng=s.lng,
+                lat=s.public_lat,
+                lng=s.public_lng,
                 description=s.description,
                 created_at=s.created_at,
                 seen_at=s.seen_at,
@@ -205,10 +205,10 @@ def list_cats(
     if near_lat is not None and near_lng is not None and radius_km:
         deg = radius_km / 111.0
         stmt = stmt.where(
-            Sighting.lat >= near_lat - deg,
-            Sighting.lat <= near_lat + deg,
-            Sighting.lng >= near_lng - deg,
-            Sighting.lng <= near_lng + deg,
+            Sighting.public_lat >= near_lat - deg,
+            Sighting.public_lat <= near_lat + deg,
+            Sighting.public_lng >= near_lng - deg,
+            Sighting.public_lng <= near_lng + deg,
         )
 
     stmt = stmt.order_by(latest_subq.c.max_created_at.desc()).offset(offset).limit(limit)
@@ -219,7 +219,9 @@ def list_cats(
         if near_lat is not None and near_lng is not None and radius_km:
             from ..user_notifications import _haversine_km
 
-            if _haversine_km(near_lat, near_lng, sighting.lat, sighting.lng) > radius_km:
+            if _haversine_km(
+                near_lat, near_lng, sighting.public_lat, sighting.public_lng
+            ) > radius_km:
                 continue
         sighting_count = db.execute(
             select(func.count())
@@ -230,8 +232,8 @@ def list_cats(
             {
                 "id": cat.id,
                 "name": cat.name,
-                "lat": sighting.lat,
-                "lng": sighting.lng,
+                "lat": sighting.public_lat,
+                "lng": sighting.public_lng,
                 "thumbnail_url": _thumb_url(sighting.id),
                 "sighting_count": sighting_count,
                 "last_seen_at": sighting.last_seen_at or sighting.created_at,
