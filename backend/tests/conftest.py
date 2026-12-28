@@ -26,6 +26,8 @@ os.environ["CORS_ORIGINS"] = "*"
 os.environ["CAT_DETECTION_ENABLED"] = "false"
 os.environ["CAT_MATCH_ENABLED"] = "false"
 os.environ["PLACES_ENABLED"] = "false"
+# Most tests check the exact spot they posted; test_location_privacy.py turns the blur on.
+os.environ["LOCATION_BLUR_METERS"] = "0"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

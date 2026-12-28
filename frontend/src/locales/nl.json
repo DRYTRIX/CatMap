@@ -627,7 +627,7 @@
     "typeFound": "Gevonden katten"
   },
   "locationPicker": {
-    "hint": "Tik op de kaart of sleep de pin om de locatie in te stellen.",
+    "hint": "Tik op de kaart of sleep de pin om de locatie in te stellen. Anderen zien de plek tot 250 m verschoven, zodat de kat veilig blijft.",
     "locating": "Locatie bepalen…",
     "myLocation": "Mijn locatie",
     "selected": "Geselecteerd: {{lat}}, {{lng}}"

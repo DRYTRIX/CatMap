@@ -25,6 +25,7 @@ from ..database import get_db
 from ..deps import no_cache
 from ..identity import Identity, identity, optional_identity, writable_identity
 from ..images import InvalidImageError, extract_gps, process_upload
+from ..location_privacy import shown_position
 from ..matching import index_post
 from ..models import Confirmation, Heart, Photo, Report, Sighting, Watch
 from ..notifications import notify_sighting_created, notify_sighting_reported
@@ -168,10 +169,12 @@ def _detail(
     contact_public = bool(getattr(s, "contact_public", False))
     # Hide contact from the public unless the owner opted in; always show to owner.
     contact = s.contact if (is_mine or contact_public) else None
+    # Only the poster sees the real spot; everyone else the blurred public one.
+    lat, lng = shown_position(s, is_mine=is_mine)
     return {
         "id": s.id,
-        "lat": s.lat,
-        "lng": s.lng,
+        "lat": lat,
+        "lng": lng,
         "description": s.description,
         "confirmations_count": s.confirmations_count,
         "created_at": s.created_at,
@@ -266,20 +269,20 @@ def _bbox_filter_conditions(
     """
     conditions = [
         Sighting.status == "active",
-        Sighting.lat >= min_lat,
-        Sighting.lat <= max_lat,
+        Sighting.public_lat >= min_lat,
+        Sighting.public_lat <= max_lat,
     ]
     if min_lng <= max_lng:
         conditions.extend(
             [
-                Sighting.lng >= min_lng,
-                Sighting.lng <= max_lng,
+                Sighting.public_lng >= min_lng,
+                Sighting.public_lng <= max_lng,
             ]
         )
     else:
         # View crosses the antimeridian (e.g. Fiji / Pacific): lng is in
         # [min_lng, 180] ∪ [-180, max_lng].
-        conditions.append(or_(Sighting.lng >= min_lng, Sighting.lng <= max_lng))
+        conditions.append(or_(Sighting.public_lng >= min_lng, Sighting.public_lng <= max_lng))
     if since is not None:
         # Date filters go by when the cat was seen, not when it was posted.
         conditions.append(func.coalesce(Sighting.seen_at, Sighting.created_at) >= since)
@@ -369,8 +372,8 @@ def list_sightings(
     stmt = (
         select(
             Sighting.id,
-            Sighting.lat,
-            Sighting.lng,
+            Sighting.public_lat.label("lat"),
+            Sighting.public_lng.label("lng"),
             Sighting.confirmations_count,
             Sighting.description,
             Sighting.created_at,
@@ -437,8 +440,8 @@ def cluster_sightings(
         )
 
     cell = settings.cluster_base_degrees / (2**zoom)
-    lat_key = func.round(Sighting.lat / cell)
-    lng_key = func.round(Sighting.lng / cell)
+    lat_key = func.round(Sighting.public_lat / cell)
+    lng_key = func.round(Sighting.public_lng / cell)
 
     conditions = _bbox_filter_conditions(
         min_lat, max_lat, min_lng, max_lng,
@@ -450,13 +453,13 @@ def cluster_sightings(
     # on the real sightings and clicking flies to the right place.
     stmt = (
         select(
-            func.avg(Sighting.lat).label("c_lat"),
-            func.avg(Sighting.lng).label("c_lng"),
+            func.avg(Sighting.public_lat).label("c_lat"),
+            func.avg(Sighting.public_lng).label("c_lng"),
             func.count().label("n"),
-            func.min(Sighting.lat).label("min_lat"),
-            func.max(Sighting.lat).label("max_lat"),
-            func.min(Sighting.lng).label("min_lng"),
-            func.max(Sighting.lng).label("max_lng"),
+            func.min(Sighting.public_lat).label("min_lat"),
+            func.max(Sighting.public_lat).label("max_lat"),
+            func.min(Sighting.public_lng).label("min_lng"),
+            func.max(Sighting.public_lng).label("max_lng"),
         )
         .where(*conditions)
         .group_by(lat_key, lng_key)
@@ -650,8 +653,9 @@ async def create_sighting(
         background_tasks.add_task(
             notify_nearby_sighting,
             sighting_id=sighting.id,
-            lat=sighting.lat,
-            lng=sighting.lng,
+            # Area alerts go by the public spot, like everything else people can see.
+            lat=sighting.public_lat,
+            lng=sighting.public_lng,
             description=sighting.description,
             kind=post_kind,
             exclude_tokens=ident.tokens,
@@ -713,10 +717,10 @@ def recent_sightings(
     if near_lat is not None and near_lng is not None and radius_km:
         deg = radius_km / 111.0
         conditions.extend([
-            Sighting.lat >= near_lat - deg,
-            Sighting.lat <= near_lat + deg,
-            Sighting.lng >= near_lng - deg,
-            Sighting.lng <= near_lng + deg,
+            Sighting.public_lat >= near_lat - deg,
+            Sighting.public_lat <= near_lat + deg,
+            Sighting.public_lng >= near_lng - deg,
+            Sighting.public_lng <= near_lng + deg,
         ])
 
     stmt = (
@@ -735,7 +739,7 @@ def recent_sightings(
         rows = [
             s
             for s in rows
-            if _haversine_km(near_lat, near_lng, s.lat, s.lng) <= radius_km
+            if _haversine_km(near_lat, near_lng, s.public_lat, s.public_lng) <= radius_km
         ]
 
     return [_detail(s) for s in rows]
@@ -798,8 +802,8 @@ def export_sightings(
     def props(s: Sighting) -> dict:
         return {
             "id": s.id,
-            "lat": s.lat,
-            "lng": s.lng,
+            "lat": s.public_lat,
+            "lng": s.public_lng,
             "description": s.description,
             "kind": s.kind,
             "color": s.color,
@@ -888,10 +892,10 @@ def similar_sightings(
     conditions = [
         Sighting.status == "active",
         Sighting.id != sighting_id,
-        Sighting.lat >= sighting.lat - SIMILAR_RADIUS_DEG,
-        Sighting.lat <= sighting.lat + SIMILAR_RADIUS_DEG,
-        Sighting.lng >= sighting.lng - SIMILAR_RADIUS_DEG,
-        Sighting.lng <= sighting.lng + SIMILAR_RADIUS_DEG,
+        Sighting.public_lat >= sighting.public_lat - SIMILAR_RADIUS_DEG,
+        Sighting.public_lat <= sighting.public_lat + SIMILAR_RADIUS_DEG,
+        Sighting.public_lng >= sighting.public_lng - SIMILAR_RADIUS_DEG,
+        Sighting.public_lng <= sighting.public_lng + SIMILAR_RADIUS_DEG,
     ]
     if sighting.color:
         conditions.append(Sighting.color == sighting.color)
@@ -899,8 +903,8 @@ def similar_sightings(
     stmt = (
         select(
             Sighting.id,
-            Sighting.lat,
-            Sighting.lng,
+            Sighting.public_lat.label("lat"),
+            Sighting.public_lng.label("lng"),
             Sighting.confirmations_count,
             Sighting.description,
             Sighting.created_at,
@@ -972,6 +976,8 @@ def nearby_since_missing(
             Sighting.last_seen_at,
             Sighting.kind,
             Sighting.hearts_count,
+            Sighting.public_lat.label("plat"),
+            Sighting.public_lng.label("plng"),
         )
         .where(
             Sighting.kind.in_(("sighting", "found")),
@@ -1005,13 +1011,15 @@ def nearby_since_missing(
     for r in rows:  # still newest first
         if r.id not in keep:
             continue
-        dist = dist_of[r.id]
         score = scores.get(r.id)
+        # Matching uses the real spots; what we show uses the public ones, so the
+        # distance can't be used to work out where the cat really is.
+        dist = _haversine_km(missing.public_lat, missing.public_lng, r.plat, r.plng)
         out.append(
             NearbyDot(
                 id=r.id,
-                lat=r.lat,
-                lng=r.lng,
+                lat=r.plat,
+                lng=r.plng,
                 confirmations_count=r.confirmations_count,
                 description=r.description,
                 created_at=r.created_at,
@@ -1063,6 +1071,8 @@ def missing_matches(
             Sighting.id,
             Sighting.lat,
             Sighting.lng,
+            Sighting.public_lat.label("plat"),
+            Sighting.public_lng.label("plng"),
             Sighting.cat_name,
             Sighting.created_at,
             Sighting.seen_at,
@@ -1090,7 +1100,10 @@ def missing_matches(
             id=r.id,
             cat_name=r.cat_name,
             thumbnail_url=_thumb_url(r.id),
-            distance_km=round(dist, 1),
+            # Shown distance between the public spots (matching above used the real ones).
+            distance_km=round(
+                _haversine_km(spotted.public_lat, spotted.public_lng, r.plat, r.plng), 1
+            ),
             similarity=score,
             looks_alike=score >= MATCH_STRONG,
             created_at=r.created_at,

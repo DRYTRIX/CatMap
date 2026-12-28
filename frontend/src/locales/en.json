@@ -632,7 +632,7 @@
     "typeFound": "Found cats"
   },
   "locationPicker": {
-    "hint": "Tap the map or drag the pin to set the location.",
+    "hint": "Tap the map or drag the pin to set the location. Others see it up to 250 m off, to keep the cat safe.",
     "locating": "Locating…",
     "myLocation": "My location",
     "selected": "Selected: {{lat}}, {{lng}}"

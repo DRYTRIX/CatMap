@@ -983,7 +983,11 @@ def send_weekly_digest(now: datetime | None = None) -> int:
 
             recent = db.execute(
                 select(
-                    Sighting.id, Sighting.lat, Sighting.lng, Sighting.kind, Sighting.description
+                    Sighting.id,
+                    Sighting.public_lat.label("lat"),
+                    Sighting.public_lng.label("lng"),
+                    Sighting.kind,
+                    Sighting.description,
                 )
                 .where(Sighting.status == "active", Sighting.created_at >= since)
                 .order_by(Sighting.created_at.desc())

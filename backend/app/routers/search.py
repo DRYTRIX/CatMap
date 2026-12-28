@@ -106,7 +106,9 @@ def add_search_mark(
         raise HTTPException(status_code=409, detail="This cat has been found.")
     if kind not in SEARCH_KINDS:
         raise HTTPException(status_code=422, detail="Unknown kind of search.")
-    if _haversine_km(sighting.lat, sighting.lng, lat, lng) > MAX_DISTANCE_KM:
+    # Measured from the public spot: helpers only know that one, and measuring from
+    # the real spot would let someone narrow it down by trial and error.
+    if _haversine_km(sighting.public_lat, sighting.public_lng, lat, lng) > MAX_DISTANCE_KM:
         raise HTTPException(
             status_code=422,
             detail=f"Pick a spot within {MAX_DISTANCE_KM:g} km of where the cat went missing.",

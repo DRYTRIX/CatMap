@@ -89,8 +89,8 @@ def _areas(db: Session) -> list[dict]:
             Sighting.place_slug,
             func.min(Sighting.place_name),
             func.min(Sighting.place_country),
-            func.avg(Sighting.lat),
-            func.avg(Sighting.lng),
+            func.avg(Sighting.public_lat),
+            func.avg(Sighting.public_lng),
             func.count(Sighting.id),
         )
         .where(Sighting.place_slug.is_not(None), visible)

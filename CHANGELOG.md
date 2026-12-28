@@ -6,6 +6,7 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Location privacy: the map, lists, cat profiles, town pages, exports, area alerts and tip locations show every post up to 250 m (at least about 80 m) from where it was really posted, in a random direction chosen once per post, so nobody can walk up to a cat or a poster's home. The poster and moderators still see the exact spot, and missing-cat matching still uses it. Map queries and the search-map distance check use the public spot, so the real one can't be narrowed down with small boxes. `LOCATION_BLUR_METERS` (default 250, 0 = off); migration 0030 adds `public_lat`/`public_lng` and fills them for existing posts and comments. The location picker and the privacy page say so.
 - The sitemap lists every language version of the *Lost and found cats* pages (`?lang=nl`, `fr`, `de`) with hreflang alternates, so search engines find the Dutch, French and German town pages, not only the English ones.
 - Home page title and description name what people search for: a free cat map, for sightings and lost cats.
 - Home page: the crawlable intro now links to *Lost and found cats by town* (`/lost-cats`), with a line for people looking for a missing cat, so search engines find the town pages from the home page and not only through the sitemap. The DryTrix links name Seam(De)Stress correctly and include PatternSoft.
