@@ -5,6 +5,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-30
+
 ### Fixed
 - Android app matches the website's look: the status bar and navigation bar icons follow the app's light/dark theme (they were white on the cream header, so the clock and battery were invisible), using Capacitor's SystemBars with correct safe-area insets on every Android WebView. The Android 12+ splash screen, window background and launcher icon background are navy instead of the system default and white. The old StatusBar plugin is removed.
 - The search box showed "search.placeholder" instead of "Search places or cats…" (and had no screen-reader label) in every language since the "Search together" texts replaced those keys. A new test fails when the code uses a translation key that doesn't exist.
