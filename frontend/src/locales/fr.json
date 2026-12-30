@@ -39,7 +39,8 @@
     "analytics": "Visites comptées sans cookies ; Google Analytics seulement avec votre accord.",
     "mapCopyright": "Carte ©",
     "language": "Langue",
-    "support": "Soutenir CatMap"
+    "support": "Soutenir CatMap",
+    "android": "Appli Android"
   },
   "bottomNav": {
     "label": "Navigation principale"
@@ -1004,5 +1005,40 @@
     "share": "Partager la bonne nouvelle",
     "support": "CatMap est gratuit et sans publicité. S'il a aidé à le ramener, un café le fait tourner pour le prochain chat.",
     "done": "Terminé"
+  },
+  "testers": {
+    "title": "Aidez-nous à lancer CatMap sur Android",
+    "intro": "CatMap arrive bientôt sur le Google Play Store. Avant d'accepter une nouvelle appli, Google demande qu'au moins 12 personnes la testent pendant 14 jours d'affilée. Voulez-vous en faire partie ? C'est gratuit et ça prend deux minutes.",
+    "why": "Vous recevez la vraie appli CatMap sur votre téléphone, avec la même carte et les mêmes annonces que le site, et une alerte quand un chat disparaît près de chez vous.",
+    "steps": {
+      "group": {
+        "title": "Rejoignez le groupe de testeurs",
+        "text": "Utilisez le compte Google de votre téléphone Android. C'est ce qui vous donne l'accès.",
+        "action": "Rejoindre le groupe"
+      },
+      "optin": {
+        "title": "Acceptez l'invitation au test",
+        "text": "Ouvrez ce lien sur votre téléphone et touchez « Devenir testeur ».",
+        "action": "Devenir testeur"
+      },
+      "install": {
+        "title": "Installez CatMap depuis Google Play",
+        "text": "Après l'acceptation, l'appli peut mettre quelques minutes à apparaître.",
+        "action": "Ouvrir Google Play"
+      },
+      "keep": {
+        "title": "Gardez-la 14 jours",
+        "text": "Laissez l'appli installée et ouvrez-la de temps en temps : regardez la carte ou signalez un chat que vous voyez. C'est tout ce qu'il faut à Google."
+      }
+    },
+    "note": "Vos annonces dans l'appli de test sont réelles et visibles par tous sur la carte. Vous pouvez quitter le test à tout moment via le même lien d'invitation.",
+    "iphone": "Vous avez un iPhone ? L'appli iPhone arrive un peu plus tard. En attendant, le site fonctionne sur votre téléphone et vous pouvez l'ajouter à votre écran d'accueil.",
+    "share": "Vous connaissez quelqu'un avec un téléphone Android ? Partagez cette page",
+    "shareTitle": "Aidez à lancer CatMap sur Android : devenez testeur",
+    "bannerLabel": "Devenir testeur de l'appli Android",
+    "bannerTitle": "Aidez-nous à lancer l'appli Android",
+    "bannerText": "Il nous faut quelques testeurs pendant 14 jours. Ça prend deux minutes.",
+    "bannerAction": "J'aide",
+    "bannerDismiss": "Pas maintenant"
   }
 }

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { isNativePlatform } from "../lib/platform";
 import { track } from "../analytics";
 import { DONATE_URL, canAskForSupport } from "../lib/support";
 
@@ -33,6 +34,14 @@ export default function Footer() {
           ·
         </span>
         <a href="/privacy.html">{t("footer.privacy")}</a>
+        {!isNativePlatform() && (
+          <>
+            <span className="site-footer-sep" aria-hidden="true">
+              ·
+            </span>
+            <a href="/testers">{t("footer.android")}</a>
+          </>
+        )}
         {canAskForSupport() && (
           <>
             <span className="site-footer-sep" aria-hidden="true">

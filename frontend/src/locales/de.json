@@ -39,7 +39,8 @@
     "analytics": "Besuche werden ohne Cookies gezählt; Google Analytics nur mit deiner Zustimmung.",
     "mapCopyright": "Karte ©",
     "language": "Sprache",
-    "support": "CatMap unterstützen"
+    "support": "CatMap unterstützen",
+    "android": "Android-App"
   },
   "bottomNav": {
     "label": "Hauptnavigation"
@@ -1004,5 +1005,40 @@
     "share": "Die gute Nachricht teilen",
     "support": "CatMap ist kostenlos und werbefrei. Hat es geholfen, sie heimzubringen? Ein Kaffee hält es am Laufen für die nächste Katze.",
     "done": "Fertig"
+  },
+  "testers": {
+    "title": "Hilf uns, CatMap auf Android zu bringen",
+    "intro": "CatMap ist fast im Google Play Store. Bevor Google eine neue App zulässt, müssen mindestens 12 Personen sie 14 Tage am Stück testen. Machst du mit? Es ist kostenlos und dauert zwei Minuten.",
+    "why": "Du bekommst die echte CatMap-App aufs Handy, mit derselben Karte und denselben Meldungen wie die Website, und eine Benachrichtigung, wenn in deiner Nähe eine Katze vermisst wird.",
+    "steps": {
+      "group": {
+        "title": "Tritt der Testgruppe bei",
+        "text": "Nimm das Google-Konto, das auf deinem Android-Handy ist. Darüber bekommst du Zugang.",
+        "action": "Gruppe beitreten"
+      },
+      "optin": {
+        "title": "Nimm die Testeinladung an",
+        "text": "Öffne diesen Link auf deinem Handy und tippe auf „Tester werden“.",
+        "action": "Tester werden"
+      },
+      "install": {
+        "title": "Installiere CatMap über Google Play",
+        "text": "Nach dem Annehmen kann es ein paar Minuten dauern, bis die App erscheint.",
+        "action": "Google Play öffnen"
+      },
+      "keep": {
+        "title": "Behalte sie 14 Tage",
+        "text": "Lass die App installiert und öffne sie ab und zu: schau auf die Karte oder melde eine Katze, die du siehst. Mehr braucht Google nicht."
+      }
+    },
+    "note": "Deine Meldungen in der Test-App sind echt und für alle auf der Karte sichtbar. Du kannst den Test jederzeit über denselben Einladungslink verlassen.",
+    "iphone": "Du hast ein iPhone? Die iPhone-App kommt etwas später. Bis dahin funktioniert die Website auf deinem Handy, und du kannst sie zum Startbildschirm hinzufügen.",
+    "share": "Kennst du jemanden mit Android-Handy? Teile diese Seite",
+    "shareTitle": "Hilf mit, CatMap auf Android zu starten: werde Tester",
+    "bannerLabel": "Tester für die Android-App werden",
+    "bannerTitle": "Hilf uns, die Android-App zu starten",
+    "bannerText": "Wir brauchen ein paar Tester für 14 Tage. Es dauert zwei Minuten.",
+    "bannerAction": "Ich helfe",
+    "bannerDismiss": "Nicht jetzt"
   }
 }

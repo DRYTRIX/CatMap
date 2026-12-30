@@ -8,6 +8,7 @@ import BottomNav from "./components/BottomNav";
 import MapControls from "./components/MapControls";
 import ActiveFiltersChip from "./components/ActiveFiltersChip";
 import InstallPrompt from "./components/InstallPrompt";
+import TesterBanner from "./components/TesterBanner";
 import OnboardingHint from "./components/OnboardingHint";
 import IdentityBackupBanner from "./components/IdentityBackupBanner";
 import { ToastProvider, useToast } from "./components/Toast";
@@ -22,6 +23,7 @@ const FavoritesModal = lazy(() => import("./components/FavoritesModal"));
 const MySightingsModal = lazy(() => import("./components/MySightingsModal"));
 const RecentFeedModal = lazy(() => import("./components/RecentFeedModal"));
 const StatsModal = lazy(() => import("./components/StatsModal"));
+const TestersModal = lazy(() => import("./components/TestersModal"));
 const ReportIssueModal = lazy(() => import("./components/ReportIssueModal"));
 const CatProfileSheet = lazy(() => import("./components/CatProfileSheet"));
 const OfflineQueueModal = lazy(() => import("./components/OfflineQueueModal"));
@@ -56,6 +58,7 @@ const SCREENS = new Set([
   "offlineQueue",
   "watches",
   "catDirectory",
+  "testers",
 ]);
 
 function AppShell() {
@@ -214,6 +217,10 @@ function AppShell() {
     const id = pathMatch?.[1] ?? params.get("s");
     if (pathMatch) params.set("s", id);
 
+    // /testers (shared in posts and on posters): the Android tester screen.
+    const testersPath = /^\/testers\/?$/.test(window.location.pathname);
+    if (testersPath) params.set("screen", "testers");
+
     const catId = params.get("c");
     const screenParam = params.get("screen");
     const verify = params.get("verify");
@@ -249,7 +256,7 @@ function AppShell() {
       params.set("screen", "account");
     }
 
-    if (pathMatch || id || catId || screenParam || verify || reset) {
+    if (pathMatch || testersPath || id || catId || screenParam || verify || reset) {
       // Landing on a deep link (often a shared link opened from another app):
       // put the plain map underneath it in history, so closing the sheet or
       // pressing back returns to the map instead of leaving CatMap.
@@ -607,10 +614,13 @@ function AppShell() {
       {screen === "catDirectory" && (
         <CatDirectoryModal onClose={closeScreen} onSelect={openCat} />
       )}
+
+      {screen === "testers" && <TestersModal onClose={closeScreen} />}
       </Suspense>
 
       <OnboardingHint />
       <InstallPrompt />
+      <TesterBanner onOpen={() => openScreen("testers")} />
       <IdentityBackupBanner
         refreshKey={refreshKey}
         onBackup={() => openScreen("settings")}

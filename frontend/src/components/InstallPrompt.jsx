@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { track } from "../analytics";
 import { isNativePlatform } from "../lib/platform";
+import { isAndroidBrowser, testerProgramActive } from "../lib/testers";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import BrandMark from "./BrandMark";
 
@@ -30,6 +31,9 @@ export default function InstallPrompt() {
 
   useEffect(() => {
     if (isNativePlatform() || localStorage.getItem(DISMISS_KEY) || isStandalone()) return undefined;
+    // While Android testers are being recruited, Android browsers get the
+    // "become a tester" banner (the real app) instead of the web-app install.
+    if (testerProgramActive() && isAndroidBrowser()) return undefined;
 
     function onBeforeInstall(e) {
       e.preventDefault();

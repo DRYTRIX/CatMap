@@ -31,7 +31,8 @@ ENV PORT=80 \
     UMAMI_WEBSITE_ID="" \
     UMAMI_SCRIPT_URL="https://ops.tail3f8cc5.ts.net:10000/script.js" \
     UMAMI_ORIGIN="https://ops.tail3f8cc5.ts.net:10000" \
-    UMAMI_DOMAINS="catmap.drytrix.com"
+    UMAMI_DOMAINS="catmap.drytrix.com" \
+    TESTER_GROUP_URL=""
 EXPOSE 80
 # env-config.js carries the runtime settings to the browser; UMAMI_ORIGIN goes into the CSP.
-CMD ["sh", "-c", "printf 'window.__CATMAP_ENV__={gaMeasurementId:\"%s\",sentryDsn:\"%s\",umamiWebsiteId:\"%s\",umamiScriptUrl:\"%s\",umamiDomains:\"%s\"};\\n' \"${VITE_GA_MEASUREMENT_ID}\" \"${VITE_SENTRY_DSN}\" \"${UMAMI_WEBSITE_ID}\" \"${UMAMI_SCRIPT_URL}\" \"${UMAMI_DOMAINS}\" > /usr/share/nginx/html/env-config.js && envsubst '${PORT} ${BACKEND_URL} ${BACKEND_HOST} ${UMAMI_ORIGIN}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"]
+CMD ["sh", "-c", "printf 'window.__CATMAP_ENV__={gaMeasurementId:\"%s\",sentryDsn:\"%s\",umamiWebsiteId:\"%s\",umamiScriptUrl:\"%s\",umamiDomains:\"%s\",testerGroupUrl:\"%s\"};\\n' \"${VITE_GA_MEASUREMENT_ID}\" \"${VITE_SENTRY_DSN}\" \"${UMAMI_WEBSITE_ID}\" \"${UMAMI_SCRIPT_URL}\" \"${UMAMI_DOMAINS}\" \"${TESTER_GROUP_URL}\" > /usr/share/nginx/html/env-config.js && envsubst '${PORT} ${BACKEND_URL} ${BACKEND_HOST} ${UMAMI_ORIGIN}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"]
