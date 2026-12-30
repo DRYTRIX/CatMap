@@ -12,6 +12,8 @@ jobs:
       version_code: ${{ steps.parse.outputs.version_code }}
       tag: ${{ steps.parse.outputs.tag }}
     steps:
+      - uses: actions/checkout@v7
+
       - name: Validate semver tag
         id: parse
         run: |
@@ -21,6 +23,13 @@ jobs:
             exit 1
           fi
           VERSION="${TAG#v}"
+          # The code must say the same version as the tag (bump both before tagging).
+          WEB=$(node -p "require('./frontend/package.json').version")
+          API=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' backend/app/__init__.py)
+          if [[ "$WEB" != "$VERSION" || "$API" != "$VERSION" ]]; then
+            echo "::error::Tag $TAG does not match the code: frontend/package.json says $WEB, backend/app/__init__.py says $API. Bump both to $VERSION, merge, then tag."
+            exit 1
+          fi
           IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
           VERSION_CODE=$((MAJOR * 1000000 + MINOR * 1000 + PATCH))
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
