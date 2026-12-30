@@ -54,6 +54,7 @@ import { AdminThumb, CapacityBar, formatBytes, formatConfidence, MetricCard, Pan
 import { timeAgo } from "../lib/time";
 import Lightbox from "../components/Lightbox";
 import ConfirmDialog from "../components/ConfirmDialog";
+import BrandMark from "../components/BrandMark";
 import { ToastProvider, useToast } from "../components/Toast";
 
 const TOKEN_KEY = "catmap_admin_token";
@@ -342,7 +343,12 @@ function AdminPanel() {
     return (
       <div className="admin-login">
         <form className="admin-login-card" onSubmit={signIn}>
-          <h1>CatMap Admin</h1>
+          <h1 className="admin-brand">
+            <BrandMark size={36} />
+            <span>
+              CatMap <span className="admin-tag">Admin</span>
+            </span>
+          </h1>
           {error && <div className="error">⚠️ {error}</div>}
           <label htmlFor="admin-token">Admin token</label>
           <input
@@ -364,7 +370,12 @@ function AdminPanel() {
   return (
     <div className="admin-app">
       <header className="admin-header">
-        <h1>CatMap Admin</h1>
+        <h1 className="admin-brand">
+          <BrandMark size={34} />
+          <span>
+            CatMap <span className="admin-tag">Admin</span>
+          </span>
+        </h1>
         <button className="btn btn-ghost" onClick={signOut}>
           Sign out
         </button>

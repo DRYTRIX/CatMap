@@ -21,7 +21,7 @@
 }
 .admin-login-card h1 {
   margin: 0 0 8px;
-  font-size: 20px;
+  font-size: 22px;
 }
 .admin-login-card label {
   font-size: 13px;
@@ -39,8 +39,8 @@
   color: var(--ink-700);
 }
 .admin-login-card input:focus {
-  border-color: var(--amber-500);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+  border-color: var(--ink-900);
+  box-shadow: 0 0 0 3px rgba(242, 179, 61, 0.15);
 }
 .admin-login-card .btn {
   margin-top: 6px;
@@ -62,8 +62,27 @@
   margin-bottom: 16px;
 }
 .admin-header h1 {
-  font-size: 20px;
+  font-size: 22px;
   margin: 0;
+}
+/* Logo + "CatMap" + an "Admin" tag, as in the app header. */
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-tag {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--ink-900);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  vertical-align: 3px;
+  margin-left: 4px;
 }
 .admin-controls {
   margin-bottom: 12px;
@@ -127,7 +146,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(27, 36, 64, 0.6);
   border-radius: var(--r-sm);
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -156,11 +175,11 @@
   text-transform: capitalize;
 }
 .admin-status--active {
-  background: rgba(22, 163, 74, 0.12);
+  background: rgba(46, 125, 79, 0.12);
   color: var(--success);
 }
 .admin-status--hidden {
-  background: rgba(220, 38, 38, 0.12);
+  background: rgba(200, 55, 45, 0.12);
   color: var(--danger);
 }
 .admin-actions {
@@ -192,7 +211,7 @@
   margin-bottom: 20px;
 }
 .admin-panel--overview {
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), var(--surface) 65%);
+  background: linear-gradient(180deg, rgba(242, 179, 61, 0.07), var(--surface) 65%);
 }
 .admin-panel-header {
   display: flex;
@@ -211,7 +230,7 @@
   gap: 8px;
 }
 .admin-panel-header h2 svg {
-  color: var(--amber-500);
+  color: var(--amber-600);
 }
 .admin-panel-badge {
   font-size: 12px;
@@ -238,15 +257,15 @@
   border-radius: var(--r-md);
 }
 .admin-stat-card--warn {
-  border-color: rgba(245, 158, 11, 0.4);
-  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(242, 179, 61, 0.4);
+  background: rgba(242, 179, 61, 0.08);
 }
 .admin-stat-card--danger {
-  border-color: rgba(220, 38, 38, 0.35);
-  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(200, 55, 45, 0.35);
+  background: rgba(200, 55, 45, 0.08);
 }
 .admin-stat-icon {
-  color: var(--amber-500);
+  color: var(--amber-600);
   font-size: 15px;
 }
 .admin-stat-card--warn .admin-stat-icon {
