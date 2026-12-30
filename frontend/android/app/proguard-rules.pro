@@ -19,3 +19,12 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# --- CatMap ---
+# Readable stack traces in Play Console (upload mapping.txt with each release).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+# Methods the web view calls through a JavaScript bridge.
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}

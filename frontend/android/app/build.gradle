@@ -37,7 +37,10 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
+            // R8: shrink, optimise and obfuscate (Play warns below 25% obfuscation).
+            // Capacitor and its plugins ship keep rules for what they load by reflection.
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             def keystorePropsFile = rootProject.file("keystore.properties")
             if (keystorePropsFile.exists()) {

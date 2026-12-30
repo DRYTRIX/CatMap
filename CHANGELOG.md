@@ -5,6 +5,10 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- Android push notifications show the white CatMap pin in the status bar (lamp-yellow tint) instead of a white square, which is how Android draws an icon with no transparency. The launcher icon has a monochrome layer for Android 13+ themed icons, and the dark-mode splash logo is the same size as the light one. `npm run cap:assets` keeps both (`scripts/finish-app-icons.mjs`).
+- Android release builds run R8 (shrinking, optimisation, obfuscation) and resource shrinking, which fixes Play Console's "DEX code optimisation: obfuscation 1%" warning: about 80% of classes and members are now obfuscated, and the APK is 20 MB instead of 33 MB. Stack traces keep line numbers. The AAB carries its R8 mapping for Play Console, and each GitHub release also gets `catmap-vX.Y.Z-mapping.txt`.
+
 ## [2.4.2] - 2026-12-30
 
 ### Fixed
