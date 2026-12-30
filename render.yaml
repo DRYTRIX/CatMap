@@ -116,3 +116,8 @@ services:
       # (see frontend/Dockerfile); override them here if it moves.
       - key: UMAMI_WEBSITE_ID
         sync: false
+      # Google Group that is the tester list of the Play closed test. Set it and
+      # the /testers page shows "Join the group", Android browsers get a
+      # "become a tester" banner. Empty = no recruiting.
+      - key: TESTER_GROUP_URL
+        sync: false

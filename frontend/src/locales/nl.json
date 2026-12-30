@@ -39,7 +39,8 @@
     "analytics": "Bezoeken tellen zonder cookies; Google Analytics alleen met je toestemming.",
     "mapCopyright": "Kaart ©",
     "language": "Taal",
-    "support": "Steun CatMap"
+    "support": "Steun CatMap",
+    "android": "Android-app"
   },
   "bottomNav": {
     "label": "Hoofdnavigatie"
@@ -1004,5 +1005,40 @@
     "share": "Deel het goede nieuws",
     "support": "CatMap is gratis en zonder advertenties. Hielp het om ze thuis te krijgen? Met een koffie blijft het draaien voor de volgende kat.",
     "done": "Klaar"
+  },
+  "testers": {
+    "title": "Help CatMap in de Play Store te krijgen",
+    "intro": "CatMap staat bijna in de Google Play Store. Voor Google een nieuwe app toelaat, moeten minstens 12 mensen hem 14 dagen na elkaar testen. Wil jij een van hen zijn? Het is gratis en duurt twee minuten.",
+    "why": "Je krijgt de echte CatMap-app op je telefoon, met dezelfde kaart en meldingen als de website, en een melding als er een kat vermist raakt bij jou in de buurt.",
+    "steps": {
+      "group": {
+        "title": "Word lid van de testgroep",
+        "text": "Gebruik het Google-account dat op je Android-telefoon staat. Zo krijg je toegang.",
+        "action": "Word lid van de groep"
+      },
+      "optin": {
+        "title": "Aanvaard de testuitnodiging",
+        "text": "Open deze link op je telefoon en tik op \"Tester worden\".",
+        "action": "Tester worden"
+      },
+      "install": {
+        "title": "Installeer CatMap via Google Play",
+        "text": "Na het aanvaarden kan het een paar minuten duren voor de app verschijnt.",
+        "action": "Open Google Play"
+      },
+      "keep": {
+        "title": "Hou hem 14 dagen",
+        "text": "Laat de app staan en open hem af en toe: bekijk de kaart, of meld een kat die je ziet. Meer heeft Google niet nodig."
+      }
+    },
+    "note": "Wat je in de testapp meldt is echt en staat voor iedereen op de kaart. Je kan op elk moment stoppen met testen via dezelfde uitnodigingslink.",
+    "iphone": "Heb je een iPhone? De iPhone-app komt iets later. Tot dan werkt de website op je telefoon, en je kan hem op je beginscherm zetten.",
+    "share": "Ken je iemand met een Android-telefoon? Deel deze pagina",
+    "shareTitle": "Help CatMap op Android te lanceren: word tester",
+    "bannerLabel": "Word tester van de Android-app",
+    "bannerTitle": "Help ons de Android-app te lanceren",
+    "bannerText": "We zoeken een paar testers voor 14 dagen. Het duurt twee minuten.",
+    "bannerAction": "Ik help",
+    "bannerDismiss": "Niet nu"
   }
 }

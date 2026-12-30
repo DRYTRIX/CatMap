@@ -39,7 +39,8 @@
     "analytics": "Cookie-free visit counts; Google Analytics only with your consent.",
     "mapCopyright": "Map ©",
     "language": "Language",
-    "support": "Support CatMap"
+    "support": "Support CatMap",
+    "android": "Android app"
   },
   "bottomNav": {
     "label": "Main navigation"
@@ -1004,5 +1005,40 @@
     "share": "Share the good news",
     "support": "CatMap is free and has no ads. If it helped bring them home, a coffee keeps it running for the next cat.",
     "done": "Done"
+  },
+  "testers": {
+    "title": "Help us launch CatMap on Android",
+    "intro": "CatMap is almost in the Google Play Store. Before Google lets a new app in, at least 12 people have to test it for 14 days in a row. Would you be one of them? It's free and takes two minutes.",
+    "why": "You get the real CatMap app on your phone, with the same map and posts as the website, plus alerts when a cat goes missing near you.",
+    "steps": {
+      "group": {
+        "title": "Join the tester group",
+        "text": "Use the Google account that's on your Android phone. This is what gives you access.",
+        "action": "Join the group"
+      },
+      "optin": {
+        "title": "Accept the test invitation",
+        "text": "Open this link on your phone and tap \"Become a tester\".",
+        "action": "Become a tester"
+      },
+      "install": {
+        "title": "Install CatMap from Google Play",
+        "text": "It can take a few minutes after accepting before the app shows up.",
+        "action": "Open Google Play"
+      },
+      "keep": {
+        "title": "Keep it for 14 days",
+        "text": "Leave the app installed and open it now and then: look at the map, or post a cat you see. That's all Google needs."
+      }
+    },
+    "note": "Your posts in the test app are real and show on the map for everyone. You can leave the test at any time from the same invitation link.",
+    "iphone": "On an iPhone? The iPhone app comes a bit later. Until then the website works on your phone, and you can add it to your home screen.",
+    "share": "Know someone with an Android phone? Share this page",
+    "shareTitle": "Help launch CatMap on Android: become a tester",
+    "bannerLabel": "Become a tester for the Android app",
+    "bannerTitle": "Help us launch the Android app",
+    "bannerText": "We need a few testers for 14 days. It takes two minutes.",
+    "bannerAction": "I'll help",
+    "bannerDismiss": "Not now"
   }
 }
