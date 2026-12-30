@@ -639,6 +639,8 @@
     "selected": "Selected: {{lat}}, {{lng}}"
   },
   "search": {
+    "placeholder": "Search places or cats…",
+    "ariaLabel": "Search for a place or cat",
     "title": "Search together",
     "empty": "No one has marked a search yet. Searched somewhere, put up a poster or asked the neighbours? Add it, so others can cover other streets.",
     "helpers_one": "{{count}} person helping",

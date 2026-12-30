@@ -634,6 +634,8 @@
     "selected": "Geselecteerd: {{lat}}, {{lng}}"
   },
   "search": {
+    "placeholder": "Zoek een plaats…",
+    "ariaLabel": "Zoek een plaats",
     "title": "Samen zoeken",
     "empty": "Nog niemand heeft een zoektocht aangeduid. Ergens gezocht, een affiche opgehangen of de buren aangesproken? Voeg het toe, dan kunnen anderen andere straten doen.",
     "helpers_one": "{{count}} persoon helpt",

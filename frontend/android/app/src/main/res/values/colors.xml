@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CatMap "Porch Light" colours, the same as the web app's CSS tokens. -->
+<resources>
+    <color name="colorPrimary">#1B2440</color>
+    <color name="colorPrimaryDark">#1B2440</color>
+    <color name="colorAccent">#F2B33D</color>
+    <!-- Behind the web view, e.g. under the status bar before the page paints. -->
+    <color name="catmap_window">#FFFDF8</color>
+    <color name="catmap_splash">#1B2440</color>
+</resources>

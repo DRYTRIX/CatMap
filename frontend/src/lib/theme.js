@@ -1,3 +1,5 @@
+import { syncSystemBars } from "./nativeInit";
+
 const STORAGE_KEY = "catmap_theme";
 
 export function getTheme() {
@@ -8,6 +10,7 @@ export function getTheme() {
 
 export function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  syncSystemBars(theme);
 }
 
 export function setTheme(theme) {
