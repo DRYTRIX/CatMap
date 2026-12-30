@@ -342,7 +342,7 @@ function AdminPanel() {
     return (
       <div className="admin-login">
         <form className="admin-login-card" onSubmit={signIn}>
-          <h1>🐱 CatMap Admin</h1>
+          <h1>CatMap Admin</h1>
           {error && <div className="error">⚠️ {error}</div>}
           <label htmlFor="admin-token">Admin token</label>
           <input
@@ -364,7 +364,7 @@ function AdminPanel() {
   return (
     <div className="admin-app">
       <header className="admin-header">
-        <h1>🐱 CatMap Admin</h1>
+        <h1>CatMap Admin</h1>
         <button className="btn btn-ghost" onClick={signOut}>
           Sign out
         </button>

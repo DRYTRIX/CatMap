@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import BrandMark from "./BrandMark";
 
 // Fixed A4 portrait canvas at ~96dpi (794x1123 ≈ 210x297mm). The node is
 // rasterised at this exact size and dropped full-page into the PDF, so the
@@ -6,10 +7,10 @@ import { forwardRef } from "react";
 // a print artifact and must always render light, never inheriting app theme.
 const A4_W = 794;
 const A4_H = 1123;
-const AMBER = "#f59e0b";
-const INK = "#0f172a";
-const RED = "#dc2626";
-const GREEN = "#15803d";
+const AMBER = "#f2b33d";
+const INK = "#1b2440";
+const RED = "#c8372d";
+const GREEN = "#2e7d4f";
 
 // Vertical budget (A4_H minus padding/border ≈ 1081px). Text blocks have a
 // fixed size (flexShrink 0). The photo is 380px but gives up height (down to
@@ -22,7 +23,7 @@ const S = {
     boxSizing: "border-box",
     background: "#ffffff",
     color: INK,
-    fontFamily: "'Segoe UI', system-ui, -apple-system, Arial, sans-serif",
+    fontFamily: "'Inter Variable', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif",
     display: "flex",
     flexDirection: "column",
     padding: "30px 36px 0",
@@ -35,7 +36,8 @@ const S = {
     background: RED,
     color: "#ffffff",
     textAlign: "center",
-    fontWeight: 900,
+    fontFamily: "'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif",
+    fontWeight: 800,
     fontSize: 64,
     letterSpacing: 4,
     lineHeight: 1.05,
@@ -45,6 +47,7 @@ const S = {
   name: {
     flexShrink: 0,
     textAlign: "center",
+    fontFamily: "'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif",
     fontWeight: 800,
     fontSize: 40,
     lineHeight: 1.15,
@@ -55,16 +58,16 @@ const S = {
     minHeight: 280,
     width: "100%",
     marginBottom: 12,
-    background: "#f1f5f9",
+    background: "#f3ecdc",
     borderRadius: 10,
     overflow: "hidden",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    border: `2px solid #e2e8f0`,
+    border: `2px solid #e7dfcc`,
   },
   photo: { width: "100%", height: "100%", objectFit: "cover" },
-  photoPlaceholder: { color: "#94a3b8", fontSize: 22 },
+  photoPlaceholder: { color: "#7a7f99", fontSize: 22 },
   detailGrid: {
     flexShrink: 0,
     display: "grid",
@@ -75,7 +78,7 @@ const S = {
     marginBottom: 8,
   },
   detailFull: { gridColumn: "1 / -1" },
-  label: { fontWeight: 700, color: "#475569" },
+  label: { fontWeight: 700, color: "#4d5574" },
   desc: {
     flexShrink: 0,
     fontSize: 19,
@@ -88,7 +91,7 @@ const S = {
   },
   // Takes the leftover height (may be small; hidden entirely with tear-offs).
   mapWrap: { flex: "1 1 0", minHeight: 0, marginBottom: 10, overflow: "hidden", borderRadius: 10 },
-  map: { width: "100%", height: "100%", objectFit: "cover", border: "2px solid #e2e8f0", borderRadius: 10 },
+  map: { width: "100%", height: "100%", objectFit: "cover", border: "2px solid #e7dfcc", borderRadius: 10 },
   spacer: { flex: "1 1 0", minHeight: 0 },
   reward: {
     flexShrink: 0,
@@ -113,12 +116,15 @@ const S = {
   contactHeading: { fontWeight: 800, fontSize: 22, marginBottom: 4 },
   contactValue: { fontSize: 28, fontWeight: 800, color: RED, wordBreak: "break-word" },
   qr: { width: 140, height: 140, display: "block" },
-  qrCaption: { fontSize: 12, textAlign: "center", color: "#475569", maxWidth: 150, marginTop: 2 },
+  qrCaption: { fontSize: 12, textAlign: "center", color: "#4d5574", maxWidth: 150, marginTop: 2 },
   brand: {
     flexShrink: 0,
-    textAlign: "center",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
     fontSize: 12,
-    color: "#94a3b8",
+    color: "#666c88",
     margin: "8px 0",
     letterSpacing: 2,
   },
@@ -128,11 +134,11 @@ const S = {
     display: "flex",
     height: 136,
     margin: "0 -36px",
-    borderTop: "2px dashed #64748b",
+    borderTop: "2px dashed #666c88",
   },
   tear: {
     flex: 1,
-    borderLeft: "2px dashed #94a3b8",
+    borderLeft: "2px dashed #7a7f99",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -147,7 +153,7 @@ const S = {
     lineHeight: 1.2,
     overflowWrap: "anywhere",
   },
-  tearName: { fontSize: 12, fontWeight: 700, color: "#475569" },
+  tearName: { fontSize: 12, fontWeight: 700, color: "#4d5574" },
   tearPhone: { fontSize: 14, fontWeight: 800, color: INK },
 };
 
@@ -206,7 +212,7 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
         {photoDataUrl ? (
           <img src={photoDataUrl} alt={catName || "cat"} style={S.photo} />
         ) : (
-          <span style={S.photoPlaceholder}>🐱</span>
+          <span style={S.photoPlaceholder}><BrandMark size={96} /></span>
         )}
       </div>
 
@@ -274,7 +280,9 @@ const MissingPoster = forwardRef(function MissingPoster(props, ref) {
         )}
       </div>
 
-      <div style={S.brand}>CatMap · catmap.drytrix.com</div>
+      <div style={S.brand}>
+        <BrandMark size={18} /> CatMap · catmap.drytrix.com
+      </div>
 
       {showTears && (
         <div style={S.tearRow} data-testid="tear-offs">

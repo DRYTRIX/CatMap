@@ -58,7 +58,7 @@ export default function SimilarSheet({ similar, linking, onClose, onPick }) {
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">{sightingTitle(s, t)}</p>
                 <p className="sighting-list-meta">
-                  🐱 {timeAgo(seenTime(s))} · {t("sighting.linkSameCat")}
+                  {timeAgo(seenTime(s))} · {t("sighting.linkSameCat")}
                 </p>
               </div>
             </button>

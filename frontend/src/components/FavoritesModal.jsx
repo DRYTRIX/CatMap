@@ -84,7 +84,7 @@ export default function FavoritesModal({ onClose, onSelect }) {
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">{sightingTitle(d, t)}</p>
                 <p className="sighting-list-meta">
-                  🐱 {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
+                  {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
                 </p>
               </div>
             </button>

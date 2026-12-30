@@ -146,7 +146,8 @@ def _page(*, lang: str, title: str, description: str, path: str, body: str,
   <script src="/umami.js"></script>
 </head>
 <body>
-  <header class="top"><a class="brand" href="/">🐱 CatMap</a></header>
+  <header class="top"><a class="brand" href="/">
+    <img src="/favicon.svg" alt="" width="28" height="28" />CatMap</a></header>
   <main>
 {body}
   </main>

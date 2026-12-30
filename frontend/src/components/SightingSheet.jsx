@@ -422,7 +422,7 @@ export default function SightingSheet({
     <Modal onClose={onClose} labelledBy="sheet-title" className="sheet detail-sheet">
       <div className="sheet-handle" aria-hidden="true" />
       <div className="wizard-head">
-        <h2 id="sheet-title">🐱 {t(titleKey)}</h2>
+        <h2 id="sheet-title">{t(titleKey)}</h2>
         <button className="icon-btn" aria-label={t("common.close")} onClick={onClose}>
           <FontAwesomeIcon icon={faXmark} />
         </button>
@@ -535,7 +535,6 @@ export default function SightingSheet({
           )}
 
           <div className="card-meta">
-            🐱{" "}
             {isMissing
               ? t("sighting.missingSince", { time: timeAgo(seenTime(data)) })
               : isFoundCat

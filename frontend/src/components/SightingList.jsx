@@ -44,7 +44,7 @@ export default function SightingList({
               {sightingTitle(d, t)}
             </p>
             <p className="sighting-list-meta">
-              🐱 {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
+              {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
               {d.hearts_count > 0 ? ` · ♥ ${d.hearts_count}` : ""}
             </p>
           </div>

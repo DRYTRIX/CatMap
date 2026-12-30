@@ -246,7 +246,7 @@ export default function RecentFeedModal({ onClose, onSelect }) {
                   </>
                 ) : (
                   <p className="sighting-list-meta">
-                    🐱 {timeAgo(seenTime(d))} ·{" "}
+                    {timeAgo(seenTime(d))} ·{" "}
                     {t("common.confirmations", { count: d.confirmations_count })}
                   </p>
                 )}
