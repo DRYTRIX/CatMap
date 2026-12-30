@@ -16,7 +16,7 @@
     "cap:sync": "npm run build:mobile:clean",
     "cap:open": "node node_modules/@capacitor/cli/bin/capacitor open android",
     "cap:open:ios": "node node_modules/@capacitor/cli/bin/capacitor open ios",
-    "cap:assets": "npm run generate:icons && node node_modules/@capacitor/assets/bin/capacitor-assets generate --android --ios --iconBackgroundColor '#1b2440' --iconBackgroundColorDark '#1b2440' --splashBackgroundColor '#1b2440' --splashBackgroundColorDark '#1b2440'",
+    "cap:assets": "npm run generate:icons && node node_modules/@capacitor/assets/bin/capacitor-assets generate --android --ios --iconBackgroundColor '#1b2440' --iconBackgroundColorDark '#1b2440' --splashBackgroundColor '#1b2440' --splashBackgroundColorDark '#1b2440' && node scripts/finish-app-icons.mjs",
     "android:debug": "bash scripts/build-android-debug.sh",
     "android:release": "bash scripts/build-android-release.sh",
     "ios:archive": "bash scripts/build-ios-archive.sh",
