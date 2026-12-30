@@ -1,10 +1,12 @@
 from tests.conftest import create_sighting
+from app import __version__
 
 
 def test_health(client):
     r = client.get("/healthz")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
+    assert r.json()["version"] == __version__
 
 
 def test_dynamic_endpoints_are_no_cache(client):

@@ -12,6 +12,7 @@ from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
+from . import __version__
 from .cat_detection import get_detection_status
 from .config import get_settings
 from .database import engine, run_migrations
@@ -79,7 +80,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="CatMap API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="CatMap API", version=__version__, lifespan=lifespan)
 
 # Rate limiting (slowapi).
 app.state.limiter = limiter
@@ -168,11 +169,11 @@ def healthz() -> JSONResponse:
             conn.execute(text("SELECT 1"))
         return JSONResponse(
             {"status": "ok", "db": "ok", "cat_detection": cat_detection,
-             "cat_matching": cat_matching}
+             "cat_matching": cat_matching, "version": __version__}
         )
     except Exception:  # noqa: BLE001
         return JSONResponse(
             status_code=503,
             content={"status": "degraded", "db": "down", "cat_detection": cat_detection,
-                     "cat_matching": cat_matching},
+                     "cat_matching": cat_matching, "version": __version__},
         )

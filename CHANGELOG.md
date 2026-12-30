@@ -5,12 +5,25 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-30
+
+Everything since 1.0.0. The 2.0.x–2.4.0 releases were tagged without their
+own sections here; their GitHub release notes list the pull requests.
+From now on each release gets its own section, and the release workflow checks
+that the tag matches the version in the code.
+
 ### Changed
+- Releases: one version for the whole app (`frontend/package.json` and `backend/app/__init__.py`, now 2.4.1). The API reports it in `/healthz` and in its OpenAPI docs, and a release tag that doesn't match the code is refused.
 - New look ("Porch Light"): a new logo (a map pin with cat ears) used as the favicon, the app icons for the web, Android and iOS, the header, the posters and the map markers. Night navy, lamp yellow and cream replace the amber gradients and slate greys, in light and dark mode; Bricolage Grotesque headings and Inter text, self-hosted (no Google Fonts requests); fully rounded buttons with dark text on yellow for contrast. Map pins are the logo shape: blue sightings, red missing (with "!"), green found (with "✓"), so they differ by more than colour. Cat emoji in titles are gone, so the app looks the same on every phone. Town pages, About and Privacy follow the new palette. The admin console follows it too: logo with an "Admin" tag on the sign-in card and header, palette tints and darker gold icons.
 - Location privacy: the map, lists, cat profiles, town pages, exports, area alerts and tip locations show every post up to 250 m (at least about 80 m) from where it was really posted, in a random direction chosen once per post, so nobody can walk up to a cat or a poster's home. The poster and moderators still see the exact spot, and missing-cat matching still uses it. Map queries and the search-map distance check use the public spot, so the real one can't be narrowed down with small boxes. `LOCATION_BLUR_METERS` (default 250, 0 = off); migration 0030 adds `public_lat`/`public_lng` and fills them for existing posts and comments. The location picker and the privacy page say so.
 - The sitemap lists every language version of the *Lost and found cats* pages (`?lang=nl`, `fr`, `de`) with hreflang alternates, so search engines find the Dutch, French and German town pages, not only the English ones.
 - Home page title and description name what people search for: a free cat map, for sightings and lost cats.
 - Home page: the crawlable intro now links to *Lost and found cats by town* (`/lost-cats`), with a line for people looking for a missing cat, so search engines find the town pages from the home page and not only through the sitemap. The DryTrix links name Seam(De)Stress correctly and include PatternSoft.
+- Smaller first load on the website (about 1,055 KB to 769 KB of JavaScript): the Capacitor geolocation plugin is loaded only inside the native app, and only the visitor's language is downloaded (English stays bundled as the fallback). The first paint is already in the right language.
+- Privacy policy documents contact fields, comments, watches, push/FCM, and Sentry.
+- de / fr / nl locales catch up with English (watches, private tips, onboarding).
+- Mobile apps move to Capacitor 9: Android now needs 8.0+ (minSdk 26) and targets SDK 37 (AGP 9.4, Gradle 9); iOS boots from a SwiftUI app entry point.
+- Dependency refresh: FastAPI 0.165, SQLAlchemy 2.1.9, Pillow 13, sentry-sdk 3, firebase 13, i18next 27, vite-plugin-pwa 2, and more. CI now tests the backend on Python 3.14, matching the Docker image.
 
 ### Added
 - Android testers wanted: a "Help us launch CatMap on Android" screen at `/testers` (all four languages) that walks people through the Play closed test (join the tester Google Group, accept the invitation, install from Google Play, keep it 14 days), with a share button. Android phone browsers get a "become a tester" banner (hidden for 30 days with "Not now") instead of the web-app install prompt, and the footer links to it. Set `TESTER_GROUP_URL` on the frontend service to the tester group; without it the group step and the banner are off. Umami events `tester_page_view`, `tester_step`, `tester_banner_*`.
@@ -91,13 +104,6 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Lists and map markers show a cat's name when it has one, instead of only the description or a generic "Missing cat".
 - The statistics chart says when there were no new sightings instead of showing an empty box.
 - The search fields in Recent sightings, the cat directory and "Same cat?" share the app's input styling and have accessible labels.
-
-### Changed
-- Smaller first load on the website (about 1,055 KB to 769 KB of JavaScript): the Capacitor geolocation plugin is loaded only inside the native app, and only the visitor's language is downloaded (English stays bundled as the fallback). The first paint is already in the right language.
-- Privacy policy documents contact fields, comments, watches, push/FCM, and Sentry.
-- de / fr / nl locales catch up with English (watches, private tips, onboarding).
-- Mobile apps move to Capacitor 9: Android now needs 8.0+ (minSdk 26) and targets SDK 37 (AGP 9.4, Gradle 9); iOS boots from a SwiftUI app entry point.
-- Dependency refresh: FastAPI 0.165, SQLAlchemy 2.1.9, Pillow 13, sentry-sdk 3, firebase 13, i18next 27, vite-plugin-pwa 2, and more. CI now tests the backend on Python 3.14, matching the Docker image.
 
 ## [1.0.0] - 2026-08-13
 
