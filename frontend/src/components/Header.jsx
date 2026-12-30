@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import SearchBar from "./SearchBar";
+import BrandMark from "./BrandMark";
 import { fetchStats } from "../api";
 import { track } from "../analytics";
 import { getTheme, setTheme, watchSystemTheme } from "../lib/theme";
@@ -51,9 +52,7 @@ export default function Header({
   return (
     <header className="site-header">
       <div className="brand">
-        <span className="brand-badge" aria-hidden="true">
-          🐱
-        </span>
+        <BrandMark size={34} />
         <h1 className="brand-name">{t("header.brand")}</h1>
         {globalTotal !== null && (
           <span className="brand-count brand-count-global">

@@ -5,6 +5,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { track } from "../analytics";
 import { isNativePlatform } from "../lib/platform";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import BrandMark from "./BrandMark";
 
 const DISMISS_KEY = "catmap_install_dismissed";
 
@@ -81,7 +82,7 @@ export default function InstallPrompt() {
       aria-label={t("install.ariaLabel")}
       tabIndex={-1}
     >
-      <span className="install-icon">🐱</span>
+      <span className="install-icon"><BrandMark size={30} /></span>
       <div className="install-text">
         <strong>{t("install.title")}</strong>
         <span>{iosHint ? t("install.iosHint") : t("install.body")}</span>

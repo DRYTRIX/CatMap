@@ -60,7 +60,7 @@ export default function MySightingsModal({ onClose, onSelect }) {
     <Modal onClose={onClose} labelledBy="my-sightings-title" className="sheet">
       <div className="sheet-handle" aria-hidden="true" />
       <div className="wizard-head">
-        <h2 id="my-sightings-title">🐱 {t("mySightings.title")}</h2>
+        <h2 id="my-sightings-title">{t("mySightings.title")}</h2>
         <button className="icon-btn" aria-label={t("common.close")} onClick={onClose}>
           <FontAwesomeIcon icon={faXmark} />
         </button>
@@ -97,7 +97,7 @@ export default function MySightingsModal({ onClose, onSelect }) {
               <div className="sighting-list-body">
                 <p className="sighting-list-desc">{sightingTitle(d, t)}</p>
                 <p className="sighting-list-meta">
-                  🐱 {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
+                  {timeAgo(seenTime(d))} · {t("common.confirmations", { count: d.confirmations_count })}
                   {(d.kind === "missing" || d.kind === "found") && d.status !== "found" && (
                     <>
                       {" · "}

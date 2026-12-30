@@ -171,7 +171,7 @@ export default function SearchSection({ sightingId, lat, lng, catName }) {
           <Circle
             center={[lat, lng]}
             radius={SEARCH_RADIUS_M}
-            pathOptions={{ color: "#2a6f6f", weight: 2, dashArray: "6 6", fillOpacity: 0.05 }}
+            pathOptions={{ color: "#1b2440", weight: 2, dashArray: "6 6", fillOpacity: 0.05 }}
             interactive={false}
           />
           <Marker position={[lat, lng]} icon={pinIcon} interactive={false} keyboard={false} />

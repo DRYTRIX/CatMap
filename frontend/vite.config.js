@@ -40,8 +40,8 @@ export default defineConfig(({ mode }) => ({
           name: "CatMap — Cat Sightings",
           short_name: "CatMap",
           description: "Anonymously geotag and confirm cat sightings worldwide.",
-          theme_color: "#f59e0b",
-          background_color: "#0f172a",
+          theme_color: "#1b2440",
+          background_color: "#1b2440",
           display: "standalone",
           start_url: "/",
           icons: [

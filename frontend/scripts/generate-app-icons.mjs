@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
- * Generate 1024x1024 icon and splash PNGs from public/favicon.svg
- * for @capacitor/assets. Requires: npm i -D sharp (devDependency).
+ * Generate the app icons from public/favicon.svg (the brand mark):
+ * - resources/icon.png + splash.png for @capacitor/assets (Android/iOS),
+ * - public/icon-192.png + icon-512.png for the PWA manifest and link previews.
+ * PNG icons are full-bleed squares: the OS rounds or masks them itself.
+ * Requires: npm i -D sharp (devDependency).
  */
 import { readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,7 +13,10 @@ import sharp from "sharp";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
-const svg = readFileSync(join(root, "public/favicon.svg"));
+// Square corners for the PNGs (the favicon keeps its rounded tile).
+const svg = Buffer.from(
+  readFileSync(join(root, "public/favicon.svg"), "utf8").replace(/ rx="\d+"/, ""),
+);
 
 const resources = join(root, "resources");
 mkdirSync(resources, { recursive: true });
@@ -24,7 +30,7 @@ const splashBg = await sharp({
     width: 2732,
     height: 2732,
     channels: 4,
-    background: { r: 15, g: 23, b: 42, alpha: 1 },
+    background: { r: 27, g: 36, b: 64, alpha: 1 },
   },
 })
   .png()
@@ -36,4 +42,8 @@ await sharp(splashBg)
   .png()
   .toFile(join(resources, "splash.png"));
 
-console.log("Wrote resources/icon.png and resources/splash.png");
+for (const size of [192, 512]) {
+  await sharp(icon).resize(size, size).png().toFile(join(root, `public/icon-${size}.png`));
+}
+
+console.log("Wrote resources/icon.png, resources/splash.png and public/icon-{192,512}.png");

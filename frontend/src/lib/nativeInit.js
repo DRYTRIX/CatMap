@@ -11,7 +11,7 @@ export function initNativeApp({ onBackButton }) {
     try {
       await StatusBar.setOverlaysWebView({ overlay: false });
       await StatusBar.setStyle({ style: Style.Dark });
-      await StatusBar.setBackgroundColor({ color: "#0f172a" });
+      await StatusBar.setBackgroundColor({ color: "#1b2440" });
     } catch {
       /* plugin unavailable */
     }

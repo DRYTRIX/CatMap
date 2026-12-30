@@ -4,6 +4,7 @@ import { faShare, faXmark } from "@fortawesome/free-solid-svg-icons";
 import Modal from "./Modal";
 import SafetyTips from "./SafetyTips";
 import SupportCard from "./SupportCard";
+import BrandMark from "./BrandMark";
 
 /**
  * Shown once, right after a post is closed with a happy ending: the owner
@@ -24,7 +25,7 @@ export default function ReunionCelebration({ name, finder = false, onShare, onCl
         </button>
       </div>
       <div className="reunion-hero" aria-hidden="true">
-        🎉🐱🏠
+        <BrandMark size={72} />
       </div>
       <p className="reunion-text">{t(`reunion.${who}.text`)}</p>
       {onShare && (

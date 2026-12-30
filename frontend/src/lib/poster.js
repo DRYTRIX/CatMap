@@ -114,7 +114,7 @@ export async function captureMapSnapshot(lat, lng, { width = 700, height = 200, 
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#e5e7eb";
+    ctx.fillStyle = "#e8e1cf";
     ctx.fillRect(0, 0, width, height);
     for (const { img, dx, dy } of tiles) {
       if (img) ctx.drawImage(img, dx, dy, TILE_SIZE, TILE_SIZE);
@@ -125,7 +125,7 @@ export async function captureMapSnapshot(lat, lng, { width = 700, height = 200, 
     const py = height / 2;
     ctx.beginPath();
     ctx.arc(px, py, 9, 0, Math.PI * 2);
-    ctx.fillStyle = "#dc2626";
+    ctx.fillStyle = "#c8372d";
     ctx.fill();
     ctx.lineWidth = 3;
     ctx.strokeStyle = "#ffffff";

@@ -177,7 +177,7 @@ export default function CommentThread({
             <TileLayer {...OSM_TILE_PROPS} />
             <OsmCredit />
             {trail.length > 1 && (
-              <Polyline positions={trail} pathOptions={{ color: "#c45c26", weight: 2 }} />
+              <Polyline positions={trail} pathOptions={{ color: "#9a6708", weight: 2 }} />
             )}
             {mapPoints.map((p, i) => (
               <Marker

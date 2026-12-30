@@ -179,7 +179,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
     <Modal onClose={onClose} labelledBy="cat-profile-title" className="sheet detail-sheet">
       <div className="sheet-handle" aria-hidden="true" />
       <div className="wizard-head">
-        <h2 id="cat-profile-title">🐱 {data?.name || t("catProfile.title")}</h2>
+        <h2 id="cat-profile-title">{data?.name || t("catProfile.title")}</h2>
         <button className="icon-btn" aria-label={t("common.close")} onClick={onClose}>
           <FontAwesomeIcon icon={faXmark} />
         </button>
@@ -298,7 +298,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                 <TileLayer {...OSM_TILE_PROPS} />
                 <OsmCredit />
                 {trail.length > 1 && (
-                  <Polyline positions={trail} pathOptions={{ color: "#2a6f6f", weight: 2 }} />
+                  <Polyline positions={trail} pathOptions={{ color: "#1b2440", weight: 2 }} />
                 )}
                 {data.sightings.map((s) => (
                   <Marker
@@ -329,7 +329,7 @@ export default function CatProfileSheet({ id, onClose, onSelectSighting, onOpenC
                   <div className="sighting-list-body">
                     <p className="sighting-list-desc">{s.description || t("common.catSighting")}</p>
                     <p className="sighting-list-meta">
-                      🐱 {timeAgo(seenTime(s))} ·{" "}
+                      {timeAgo(seenTime(s))} ·{" "}
                       {t("common.confirmations", { count: s.confirmations_count })}
                     </p>
                   </div>
