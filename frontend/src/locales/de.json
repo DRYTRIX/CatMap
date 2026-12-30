@@ -634,6 +634,8 @@
     "selected": "Ausgewählt: {{lat}}, {{lng}}"
   },
   "search": {
+    "placeholder": "Ort suchen…",
+    "ariaLabel": "Nach einem Ort suchen",
     "title": "Gemeinsam suchen",
     "empty": "Noch hat niemand eine Suche eingetragen. Irgendwo gesucht, ein Plakat aufgehängt oder die Nachbarn gefragt? Trag es ein, damit andere andere Straßen übernehmen.",
     "helpers_one": "{{count}} Person hilft",

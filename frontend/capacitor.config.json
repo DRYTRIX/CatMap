@@ -13,9 +13,10 @@
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false
     },
-    "StatusBar": {
-      "style": "DARK",
-      "backgroundColor": "#1b2440"
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
     },
     "PushNotifications": {
       "presentationOptions": [

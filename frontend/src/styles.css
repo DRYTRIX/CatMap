@@ -19,6 +19,9 @@
   --accent: #f2b33d;
   /* Text and icons on lamp yellow (white on yellow is unreadable). */
   --on-brand: #1b2440;
+  /* Dark chips on a light page (banners, toasts); flips in dark mode. */
+  --inverse-bg: #1b2440;
+  --inverse-fg: #fffdf8;
   --focus: #1b2440;
   /* Map pins and status colours: they differ in lightness too. */
   --pin-sighting: #3b63c4;
@@ -42,8 +45,10 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 0.28s;
 
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* In the app, Capacitor's SystemBars injects --safe-area-inset-* (correct even
+     on Android WebViews older than Chromium 140, where env() reads 0). */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --footer-h: 40px;
   --bottomnav-h: 56px;
 
@@ -54,6 +59,8 @@
 
 [data-theme="dark"] {
   --amber-600: #f6c55f;
+  --inverse-bg: #f4efe4;
+  --inverse-fg: #1b2440;
   --ink-900: #f4efe4;
   --ink-700: #e6dfcf;
   --ink-500: #c4c3d3;
@@ -541,9 +548,9 @@ a.btn {
   font-size: 18px;
 }
 .map-ctrl-menu.is-open {
-  background: var(--ink-900);
-  color: #fff;
-  border-color: var(--ink-900);
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  border-color: var(--inverse-bg);
 }
 .map-menu {
   position: absolute;
@@ -832,8 +839,8 @@ a.btn {
   justify-content: center;
   gap: 4px 10px;
   text-align: center;
-  background: var(--ink-900);
-  color: #fff;
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
   padding: 9px 16px;
   border-radius: var(--r-lg);
   font-size: 13px;
@@ -904,8 +911,8 @@ a.btn {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--ink-900);
-  color: #fff;
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
   padding: 8px 8px 8px 16px;
   border-radius: var(--r-lg);
   font-size: 13px;
@@ -915,12 +922,12 @@ a.btn {
 }
 .map-error-banner .btn {
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
 .map-error-banner .btn:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: color-mix(in srgb, currentColor 26%, transparent);
 }
 
 /* ---------- Sighting list (feed) view ---------- */
@@ -1773,8 +1780,8 @@ input[type="range"] {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--ink-900);
-  color: #fff;
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
   padding: 12px 16px;
   border-radius: var(--r-md);
   font-size: 14px;
@@ -1784,10 +1791,12 @@ input[type="range"] {
   animation: toast-in var(--dur) var(--ease) both;
 }
 .toast-success {
-  background: linear-gradient(135deg, #16a34a, var(--pin-found));
+  background: var(--pin-found);
+  color: #fff;
 }
 .toast-error {
-  background: linear-gradient(135deg, var(--pin-missing), #a82b22);
+  background: var(--pin-missing);
+  color: #fff;
 }
 .toast-icon {
   font-size: 16px;
@@ -2395,8 +2404,8 @@ input[type="range"] {
 }
 
 .kind-badge--pending {
-  background: #f59e0b33;
-  color: #8a5a00;
+  background: var(--tint-lamp);
+  color: var(--amber-600);
 }
 .tip-map {
   margin-bottom: 10px;
